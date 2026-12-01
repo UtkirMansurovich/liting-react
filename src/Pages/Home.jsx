@@ -17,7 +17,6 @@ import StartFooter from "../components/StartFooter";
 // import LoginRegister from "../components/LoginRegister";
 import StartBanner from "../components/StartBanner";
 import {
-  sliderClient,
   SliderOurCategory,
   ourMentors,
   cheifEngineers,
