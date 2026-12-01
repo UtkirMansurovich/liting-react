@@ -4,7 +4,7 @@
 // Kirill harfi bor so'zlar o'zgarmaydi (ruscha matn aralashgan bo'lsa).
 
 const APOS = "['‘’ʻ`ʼ′]";
-const SKIP = /(<[^>]*>|&[a-zA-Z]+;|&#\d+;|https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+)/;
+const SKIP = /(<[^>]*>|&[a-zA-Z]+;|&#\d+;|https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[\w.+-]+@[\w-]+\.[\w.]+)/;
 const WORD = /[A-Za-zÀ-ɏЀ-ӿ'‘’ʻ`ʼ]+/g;
 const CYRILLIC = /[Ѐ-ӿ]/;
 
@@ -40,12 +40,17 @@ const FORM = "(?:PJSC|JSC|[OО][AА][OО]|[AА][OО]|[AА][JЖ]|[AА][KК])";
 const OPEN_Q = `(?:«|"|“|„|&laquo;|&quot;|&ldquo;|&bdquo;|&#171;)`;
 const CLOSE_Q = `(?:»|"|”|“|&raquo;|&quot;|&rdquo;|&ldquo;|&#187;)`;
 const LETTER = "A-Za-z\\u00C0-\\u024F\\u0400-\\u04FFʼ'‘’";
+// Nom va shakl orasida bo'sh joy yoki inline HTML teglar bo'lishi mumkin:
+//   "O‘ZLITINEFTGAZ"</font><span>&nbsp;AJ Boshqaruvi  (blok teglar — td, p, div — hisobga olinmaydi)
+const INLINE_TAG = "<\\/?(?:span|font|b|strong|i|em|u|a|sup|sub)\\b[^>]*>";
+const GAP = `(?:\\s|&nbsp;|${INLINE_TAG})+`;
 // [AO ]["]ÖZLITINEFTGAZ["][da][ AJ(da)]
 const COMPANY_PHRASE = new RegExp(
-  `(?<![${LETTER}])(?:(${FORM})(?:\\s|&nbsp;)+)?(?:(${OPEN_Q})(?:\\s|&nbsp;)*)?ÖZLITINEFTGAZ(?:(?:\\s|&nbsp;)*(${CLOSE_Q})([${LETTER}]*))?` +
-    `(?:(?:\\s|&nbsp;)+(${FORM})([${LETTER}]*))?(?![A-Za-z\\u00C0-\\u024F\\u0400-\\u04FF])`,
+  `(?<![${LETTER}])(?:(${FORM})(${GAP}))?(?:(${OPEN_Q})(?:\\s|&nbsp;)*)?ÖZLITINEFTGAZ(?:(?:\\s|&nbsp;)*(${CLOSE_Q})([${LETTER}]*))?` +
+    `(?:(${GAP})(${FORM})([${LETTER}]*))?(?![A-Za-z\\u00C0-\\u024F\\u0400-\\u04FF])`,
   "g"
 );
+const tagsOf = (gap) => ((gap || "").match(/<[^>]*>/g) || []).join("");
 
 // Nom atrofidagi matn qaysi tilda ekanini aniqlaydi (maydon tili — asosiy, gap boshqa tilda bo'lsa o'shani oladi)
 const contextLang = (fieldLang, around) => {
@@ -75,19 +80,23 @@ export const fixCompanyName = (text, lang = "oz") => {
     .split(SKIP)
     .map((part, i) => (i % 2 === 1 ? part : part.replace(COMPANY, "ÖZLITINEFTGAZ")))
     .join("");
-  return named.replace(COMPANY_PHRASE, (m, formBefore, openQ, closeQ, glued, formAfter, formSuffix, offset, all) => {
+  return named.replace(COMPANY_PHRASE, (m, formBefore, gapBefore, openQ, closeQ, glued, gapAfter, formAfter, formSuffix, offset, all) => {
     // shaklsiz va qo'shtirnoqsiz nom (masalan "ÖZLITINEFTGAZ ilmiy kengashi") o'zgarmaydi
     if (!formBefore && !formAfter && !(openQ && closeQ)) return m;
     // qo'shtirnoqqa yopishgan qo'shimcha ("ÖZLITINEFTGAZ"da) va keyin yana shakl kelsa — tegmaymiz
     if (glued && formAfter) return m;
-    const suffix = glued || formSuffix;
+    // qo'shtirnoqqa yopishgan shakl: “O‘ZLITINEFTGAZ”AJ da → shakl, qo'shimcha emas
+    const gluedForm = glued && glued.match(new RegExp(`^${FORM}`));
+    if (gluedForm) formAfter = gluedForm[0];
+    const suffix = gluedForm ? glued.slice(gluedForm[0].length) : glued || formSuffix;
     // atrofdagi ko'rinadigan matn (HTML teglar va ularning kesilgan bo'laklari olib tashlanadi)
     const before = all.slice(Math.max(0, offset - 1500), offset).replace(/<[^>]*>/g, " ").replace(/^[^<]*>/, "");
     const after = all.slice(offset + m.length, offset + m.length + 1500).replace(/<[^>]*>/g, " ").replace(/<[^>]*$/, "");
     const l = contextLang(lang, before.slice(-120) + " " + after.slice(0, 120));
-    const full = COMPANY_FULL[l];
-    if (suffix) return /^(uz|oz)$/.test(l) ? full + suffix : m;
-    return full;
+    // shakl bilan nom orasidagi HTML teglar saqlanadi (faqat matn qismi almashtiriladi)
+    const full = tagsOf(gapBefore) + COMPANY_FULL[l];
+    if (suffix) return /^(uz|oz)$/.test(l) ? full + suffix + tagsOf(gapAfter) : m;
+    return full + tagsOf(gapAfter);
   });
 };
 
