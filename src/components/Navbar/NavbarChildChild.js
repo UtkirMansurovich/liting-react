@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import NavChildChildChild from "./NavChildChildChild";
+import { toNewLatin, fixUzbekWords } from "../../utills/newLatin";
 
 const NavbarChildChild = ({
   sub,
@@ -39,12 +40,12 @@ const NavbarChildChild = ({
         onClick={handlerTop}
       >
         {getCookie?.i18next === "en"
-          ? sub?.name_en
+          ? fixUzbekWords(sub?.name_en, "en")
           : getCookie?.i18next === "uz"
-          ? sub?.name_uz
+          ? fixUzbekWords(sub?.name_uz, "uz")
           : getCookie?.i18next === "oz"
-          ? sub?.name_oz
-          : sub?.name_ru}
+          ? toNewLatin(sub?.name_oz)
+          : fixUzbekWords(sub?.name_ru, "ru")}
       </Link>
       <ul
         style={openTogChild ? { display: "block" } : { display: "none" }}

@@ -13,6 +13,7 @@ import Reloading from '../images/pre-loader-1.svg'
 import '../index.css';
 import PreComLoader from "./PreComLoader";
 import Preloader from "./Preloader";
+import { toNewLatin, fixUzbekWords } from "../utills/newLatin";
 
 const BlogPagesCom = (props) => {
 
@@ -79,10 +80,10 @@ const BlogPagesCom = (props) => {
                                 <div className="breadcrumb-wrapper">
                                     <div className="page-title">
                                         <h1 className="text-theme fw-500 text-justify">
-                                            {blogs[0] && getCookie?.i18next === "en" ? blogs[0]?.category?.name_en :
-                                                blogs[0] && getCookie?.i18next === "oz" ? blogs[0]?.category?.name_oz :
-                                                    blogs[0] && getCookie?.i18next === "uz" ? blogs[0]?.category?.name_uz :
-                                                        blogs[0] && getCookie?.i18next === "ru" ? blogs[0]?.category?.name_ru : ""}
+                                            {blogs[0] && getCookie?.i18next === "en" ? fixUzbekWords(blogs[0]?.category?.name_en, "en") :
+                                                blogs[0] && getCookie?.i18next === "oz" ? toNewLatin(blogs[0]?.category?.name_oz) :
+                                                    blogs[0] && getCookie?.i18next === "uz" ? fixUzbekWords(blogs[0]?.category?.name_uz, "uz") :
+                                                        blogs[0] && getCookie?.i18next === "ru" ? fixUzbekWords(blogs[0]?.category?.name_ru, "ru") : ""}
                                         </h1>
                                     </div>
                                     <ul className="custom breadcrumb">
@@ -90,10 +91,10 @@ const BlogPagesCom = (props) => {
                                             <Link to="/">{t("BlogPageCom.home")}</Link>
                                         </li>
                                         <li className={selectFontBig ? "fs-26 active" : selectFontSmall ? "active" : "fs-20 active"}>
-                                            {blogs[0] && getCookie?.i18next === "en" ? blogs[0]?.category?.name_en :
-                                                blogs[0] && getCookie?.i18next === "oz" ? blogs[0]?.category?.name_oz :
-                                                    blogs[0] && getCookie?.i18next === "uz" ? blogs[0]?.category?.name_uz :
-                                                        blogs[0] && getCookie?.i18next === "ru" ? blogs[0]?.category?.name_ru : ""}
+                                            {blogs[0] && getCookie?.i18next === "en" ? fixUzbekWords(blogs[0]?.category?.name_en, "en") :
+                                                blogs[0] && getCookie?.i18next === "oz" ? toNewLatin(blogs[0]?.category?.name_oz) :
+                                                    blogs[0] && getCookie?.i18next === "uz" ? fixUzbekWords(blogs[0]?.category?.name_uz, "uz") :
+                                                        blogs[0] && getCookie?.i18next === "ru" ? fixUzbekWords(blogs[0]?.category?.name_ru, "ru") : ""}
                                         </li>
                                     </ul>
                                 </div>
@@ -124,21 +125,21 @@ const BlogPagesCom = (props) => {
                                     </div>
                                     <div className="blogCats">
                                         <p className="cats-office m-0">
-                                            {getCookie?.i18next === "en" ? blogs[0]?.category?.name_en :
-                                                getCookie?.i18next === "oz" ? blogs[0]?.category?.name_oz :
-                                                    getCookie?.i18next === "uz" ? blogs[0]?.category?.name_uz : blogs[0]?.category?.name_ru}
+                                            {getCookie?.i18next === "en" ? fixUzbekWords(blogs[0]?.category?.name_en, "en") :
+                                                getCookie?.i18next === "oz" ? toNewLatin(blogs[0]?.category?.name_oz) :
+                                                    getCookie?.i18next === "uz" ? fixUzbekWords(blogs[0]?.category?.name_uz, "uz") : fixUzbekWords(blogs[0]?.category?.name_ru, "ru")}
                                         </p>
                                     </div>
                                     <div className="card-body blogsBody">
                                         <h5 className={selectFontBig ? "fs-26 card-title" : selectFontSmall ? "card-title" : "fs-20 card-title"}>
-                                            {getCookie?.i18next === "en" ? texts?.title_en :
-                                                getCookie?.i18next === "oz" ? texts?.title_oz :
-                                                    getCookie?.i18next === "uz" ? texts?.title_uz : texts?.title_ru}
+                                            {getCookie?.i18next === "en" ? fixUzbekWords(texts?.title_en, "en") :
+                                                getCookie?.i18next === "oz" ? toNewLatin(texts?.title_oz) :
+                                                    getCookie?.i18next === "uz" ? fixUzbekWords(texts?.title_uz, "uz") : fixUzbekWords(texts?.title_ru, "ru")}
                                         </h5>
                                         <div className={selectFontBig ? "fs-26 card-text cardText" : selectFontSmall ? "card-text cardText" : "fs-20 card-text cardText"}>
-                                            {getCookie?.i18next === "en" ? texts?.anons_en :
-                                                getCookie?.i18next === "oz" ? texts?.anons_oz :
-                                                    getCookie?.i18next === "uz" ? texts?.anons_uz :texts?.anons_ru}
+                                            {getCookie?.i18next === "en" ? fixUzbekWords(texts?.anons_en, "en") :
+                                                getCookie?.i18next === "oz" ? toNewLatin(texts?.anons_oz) :
+                                                    getCookie?.i18next === "uz" ? fixUzbekWords(texts?.anons_uz, "uz") :fixUzbekWords(texts?.anons_ru, "ru")}
                                         </div>
                                     </div>
                                     <div className="post-link d-flex justify-content-between w-100" style={{padding:'1.25rem'}}>

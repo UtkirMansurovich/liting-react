@@ -7,6 +7,7 @@ import {BASE_URL_PHOTO} from "../utills/constant";
 import {Link} from 'react-router-dom';
 import {useTranslation} from "react-i18next";
 import Preloader from "./Preloader";
+import { toNewLatin, fixUzbekWords } from "../utills/newLatin";
 
 function SampleNextArrow (props) {
     const { className, style, onClick } = props;
@@ -85,22 +86,22 @@ const StartBanner = () => {
                             <h1 className="titleLogo">{t("Title")}</h1>
                             <div className="divText" >
                                 <h1 className="slideH1">
-                                    {getCookie.i18next === 'en' ? slide.title_en
-                                        : getCookie.i18next === 'uz' ? slide.title_uz
-                                        : getCookie.i18next === 'oz' ? slide.title_oz : shortLetters(slide.title_ru)}
+                                    {getCookie.i18next === 'en' ? fixUzbekWords(slide.title_en, "en")
+                                        : getCookie.i18next === 'uz' ? fixUzbekWords(slide.title_uz, "uz")
+                                        : getCookie.i18next === 'oz' ? toNewLatin(slide.title_oz) : shortLetters(fixUzbekWords(slide.title_ru, "ru"))}
                                 </h1>
                                 <p className={selectFontBig ? "fs-26 slideP" : selectFontSmall ? 'slideP' : 'fs-20 slideP'}>
-                                    {getCookie.i18next === 'en' ? slide.anons_en :
-                                      getCookie.i18next === 'uz' ? slide.anons_uz :
-                                        getCookie.i18next === 'oz' ? slide.anons_oz : slide.anons_ru }
+                                    {getCookie.i18next === 'en' ? fixUzbekWords(slide.anons_en, "en") :
+                                      getCookie.i18next === 'uz' ? fixUzbekWords(slide.anons_uz, "uz") :
+                                        getCookie.i18next === 'oz' ? toNewLatin(slide.anons_oz) : fixUzbekWords(slide.anons_ru, "ru") }
                                 </p>
                             </div>
                             <div>
                                 <Link to={/blogs/+slide.category.id+'/'+slide.id} className={selectFontBig ? "fs-26 btn-first btn-submit text-custom-white mr-3 mt-4" : selectFontSmall ? 'btn-first btn-submit text-custom-white mr-3 mt-4' : 'fs-20 btn-first btn-submit text-custom-white mr-3 mt-4'}>{t("StartBanner.readMore")}</Link>
                                 <Link to={/blogs/+slide.category.id} className={selectFontBig ? "fs-26 btn-first btn-border mt-4" : selectFontSmall ? 'btn-first btn-border mt-4' : "fs-20 btn-first btn-border mt-4"}>
-                                    {getCookie.i18next === 'en' ? slide.category.name_en :
-                                      getCookie.i18next === 'uz' ? slide.category.name_uz :
-                                        getCookie.i18next === 'oz' ? slide.category.name_oz : slide.category.name_ru }
+                                    {getCookie.i18next === 'en' ? fixUzbekWords(slide.category.name_en, "en") :
+                                      getCookie.i18next === 'uz' ? fixUzbekWords(slide.category.name_uz, "uz") :
+                                        getCookie.i18next === 'oz' ? toNewLatin(slide.category.name_oz) : fixUzbekWords(slide.category.name_ru, "ru") }
                                 </Link>
                             </div>
                         </div>

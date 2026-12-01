@@ -11,6 +11,7 @@ import axios from "axios";
 import AntDesingStyle from "./AntDesingStyle";
 import {Spin} from "antd";
 import SearchNotFound from "./SearchNotFound";
+import { toNewLatin, fixUzbekWords } from "../utills/newLatin";
 
 function SearchPageCom() {
     const {getCookie, selectFontBig, selectFontSmall} = useContext(AppContext);
@@ -103,21 +104,21 @@ function SearchPageCom() {
                                             </div>
                                             <div className="blogCats">
                                                 <p className="cats-office m-0">
-                                                    {getCookie?.i18next === "en" ? texts.category?.name_en :
-                                                        getCookie?.i18next === "oz" ? texts.category?.name_oz :
-                                                            getCookie?.i18next === "uz" ? texts.category?.name_uz : texts.category?.name_ru}
+                                                    {getCookie?.i18next === "en" ? fixUzbekWords(texts.category?.name_en, "en") :
+                                                        getCookie?.i18next === "oz" ? toNewLatin(texts.category?.name_oz) :
+                                                            getCookie?.i18next === "uz" ? fixUzbekWords(texts.category?.name_uz, "uz") : fixUzbekWords(texts.category?.name_ru, "ru")}
                                                 </p>
                                             </div>
                                             <div className="card-body blogsBody">
                                                 <h5 className={selectFontBig ? "fs-26 card-title" : selectFontSmall ? "card-title" : "fs-20 card-title"}>
-                                                    {getCookie?.i18next === "en" ? texts?.title_en :
-                                                        getCookie?.i18next === "oz" ? texts?.title_oz :
-                                                            getCookie?.i18next === "uz" ? texts?.title_uz : texts?.title_ru}
+                                                    {getCookie?.i18next === "en" ? fixUzbekWords(texts?.title_en, "en") :
+                                                        getCookie?.i18next === "oz" ? toNewLatin(texts?.title_oz) :
+                                                            getCookie?.i18next === "uz" ? fixUzbekWords(texts?.title_uz, "uz") : fixUzbekWords(texts?.title_ru, "ru")}
                                                 </h5>
                                                 <p className={selectFontBig ? "fs-26 card-text" : selectFontSmall ? "card-text" : "fs-20 card-text"}>
-                                                    {getCookie?.i18next === "en" ? texts?.anons_en :
-                                                        getCookie?.i18next === "oz" ? texts?.anons_oz :
-                                                            getCookie?.i18next === "uz" ? texts?.anons_uz : texts?.anons_ru}
+                                                    {getCookie?.i18next === "en" ? fixUzbekWords(texts?.anons_en, "en") :
+                                                        getCookie?.i18next === "oz" ? toNewLatin(texts?.anons_oz) :
+                                                            getCookie?.i18next === "uz" ? fixUzbekWords(texts?.anons_uz, "uz") : fixUzbekWords(texts?.anons_ru, "ru")}
                                                 </p>
                                             </div>
                                             <div className="post-link d-flex justify-content-between w-100"

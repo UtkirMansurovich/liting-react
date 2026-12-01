@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Link} from "react-router-dom";
 import NavChildChildChildChild from "./NavChildChildChildChild";
+import { toNewLatin, fixUzbekWords } from "../../utills/newLatin";
 
 const NavChildChildChild = ({subChild, getCookie, setToggle, handlerTop, selectFontBig, selectFontSmall}) => {
 
@@ -21,9 +22,9 @@ const NavChildChildChild = ({subChild, getCookie, setToggle, handlerTop, selectF
                         ? "#"
                         : "" }
                         className={selectFontBig ? "fs-26 text-theme" : selectFontSmall ? 'text-theme' : 'fs-20 text-theme'} onClick={handlerTop}>
-                {getCookie?.i18next === 'en' ? subChild?.name_en :
-                    getCookie?.i18next === 'uz' ? subChild?.name_uz :
-                        getCookie?.i18next === 'oz' ? subChild?.name_oz : subChild?.name_ru }
+                {getCookie?.i18next === 'en' ? fixUzbekWords(subChild?.name_en, "en") :
+                    getCookie?.i18next === 'uz' ? fixUzbekWords(subChild?.name_uz, "uz") :
+                        getCookie?.i18next === 'oz' ? toNewLatin(subChild?.name_oz) : fixUzbekWords(subChild?.name_ru, "ru") }
             </Link>
             <ul style={openTogChildChild ? {display:'block'} : {display: 'none'}} className='custom sub-menu'>
                 {subChild?.children && subChild?.children.map((lastChild, lastChildNumber) =>

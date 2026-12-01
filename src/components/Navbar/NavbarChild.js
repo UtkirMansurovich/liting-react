@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import NavbarChildChild from "./NavbarChildChild";
 import { AppContext } from "../../context";
+import { toNewLatin, fixUzbekWords } from "../../utills/newLatin";
 
 const NavbarChild = ({ navText, setToggle, handlerTop }) => {
   const { getCookie, selectFontBig, selectFontSmall } = useContext(AppContext);
@@ -35,12 +36,12 @@ const NavbarChild = ({ navText, setToggle, handlerTop }) => {
         onClick={handlerTop}
       >
         {getCookie?.i18next === "en"
-          ? navText?.name_en
+          ? fixUzbekWords(navText?.name_en, "en")
           : getCookie?.i18next === "uz"
-          ? navText?.name_uz
+          ? fixUzbekWords(navText?.name_uz, "uz")
           : getCookie?.i18next === "oz"
-          ? navText?.name_oz
-          : navText?.name_ru}
+          ? toNewLatin(navText?.name_oz)
+          : fixUzbekWords(navText?.name_ru, "ru")}
       </Link>
       <ul
         className={openTog ? "custom sub-menu openNavChild" : "custom sub-menu"}

@@ -8,6 +8,7 @@ import {Link} from 'react-router-dom';
 import {BASE_URL_PHOTO} from "../utills/constant";
 import lazyImage from "../images/training.jpg";
 import {LazyLoadImage} from "react-lazy-load-image-component";
+import { toNewLatin, fixUzbekWords } from "../utills/newLatin";
 
 function SampleNextArrow(props){
     const { className, style, onClick } = props;
@@ -103,9 +104,9 @@ const Laboratory = () => {
                                         <div>
                                             <div className="cats">
                                                 <Link to={/blogs/+slides?.category?.id} className="cats-office">{
-                                                       getCookie?.i18next === "en" ? slides?.category?.name_en.slice(0,20) :
-                                                           getCookie?.i18next === "uz" ? slides?.category?.name_uz.slice(0, 20) :
-                                                               getCookie?.i18next === "oz" ? slides?.category?.name_oz.slice(0, 20) : slides?.category?.name_ru.slice(0, 20)
+                                                       getCookie?.i18next === "en" ? fixUzbekWords(slides?.category?.name_en, "en")?.slice(0,20) :
+                                                           getCookie?.i18next === "uz" ? fixUzbekWords(slides?.category?.name_uz, "uz")?.slice(0, 20) :
+                                                               getCookie?.i18next === "oz" ? toNewLatin(slides?.category?.name_oz)?.slice(0, 20) : fixUzbekWords(slides?.category?.name_ru, "ru")?.slice(0, 20)
                                                    }...</Link> 
                                                 {/* <a href="#" className="cats-rent">{slides?.rent}</a> */}
                                             </div>
@@ -113,15 +114,15 @@ const Laboratory = () => {
                                         <div className="post-title-parent">
                                             <h2 className={selectFontBig ? "fs-26 post-title" : selectFontSmall ? "post-title" : "post-title fs-20"}>
                                                 <Link to={/blogs/+slides?.category?.id+'/'+slides?.id} href="#" className="text-theme">{
-                                                            getCookie?.i18next === "en" ? slides?.title_en :
-                                                                getCookie?.i18next === "uz" ? slides?.title_uz :
-                                                                    getCookie?.i18next === "oz" ? slides?.title_oz : slides?.title_ru
+                                                            getCookie?.i18next === "en" ? fixUzbekWords(slides?.title_en, "en") :
+                                                                getCookie?.i18next === "uz" ? fixUzbekWords(slides?.title_uz, "uz") :
+                                                                    getCookie?.i18next === "oz" ? toNewLatin(slides?.title_oz) : fixUzbekWords(slides?.title_ru, "ru")
                                                     }</Link>
                                             </h2>
                                             <p className={selectFontBig ? "fs-26 text-light-white no-margin" : selectFontSmall ? "text-light-white no-margin" : "text-light-white no-margin fs-20"}>{
-                                                    getCookie?.i18next === "en" ? slides?.anons_en :
-                                                        getCookie?.i18next === "uz" ? slides?.anons_uz :
-                                                            getCookie?.i18next === "oz" ? slides?.anons_oz : slides?.anons_ru
+                                                    getCookie?.i18next === "en" ? fixUzbekWords(slides?.anons_en, "en") :
+                                                        getCookie?.i18next === "uz" ? fixUzbekWords(slides?.anons_uz, "uz") :
+                                                            getCookie?.i18next === "oz" ? toNewLatin(slides?.anons_oz) : fixUzbekWords(slides?.anons_ru, "ru")
                                             }</p>
                                         </div>
                                         <div className="blog-footer-meta bg-custom-white padding-20">

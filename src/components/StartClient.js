@@ -7,6 +7,7 @@ import {useTranslation} from "react-i18next";
 import {BASE_URL_PHOTO} from "../utills/constant";
 import lazyImage from "../images/training.jpg";
 import {LazyLoadImage} from "react-lazy-load-image-component";
+import { toNewLatin, fixUzbekWords } from "../utills/newLatin";
 
 function SampleNextArrow (props) {
     const { className, style, onClick } = props;
@@ -90,14 +91,14 @@ const StartClient = ({sliderClient}) => {
                                                             <div className="author d-flex justify-content-between align-items-center">
                                                                 <div className="name">
                                                                     <h5 className={selectFontBig ? "fs-26" : selectFontSmall ? "" : "fs-20"} style={{textTransform: 'capitalize'}}>
-                                                                        {getCookie.i18next === 'en' ? slides?.title_en :
-                                                                            getCookie.i18next === "uz" ? slides?.title_uz :
-                                                                                getCookie.i18next === "oz" ? slides?.title_oz : slides?.title_ru}
+                                                                        {getCookie.i18next === 'en' ? fixUzbekWords(slides?.title_en, "en") :
+                                                                            getCookie.i18next === "uz" ? fixUzbekWords(slides?.title_uz, "uz") :
+                                                                                getCookie.i18next === "oz" ? toNewLatin(slides?.title_oz) : fixUzbekWords(slides?.title_ru, "ru")}
                                                                     </h5>
                                                                     <p className={selectFontBig ? "fs-26 designation" : selectFontSmall ? "designation" : "fs-20 designation"}>
-                                                                        {getCookie.i18next === "en" ? slides?.anons_en :
-                                                                            getCookie.i18next === "uz" ? slides?.anons_uz :
-                                                                                getCookie.i18next === "oz" ? slides?.anons_oz : slides?.anons_ru}
+                                                                        {getCookie.i18next === "en" ? fixUzbekWords(slides?.anons_en, "en") :
+                                                                            getCookie.i18next === "uz" ? fixUzbekWords(slides?.anons_uz, "uz") :
+                                                                                getCookie.i18next === "oz" ? toNewLatin(slides?.anons_oz) : fixUzbekWords(slides?.anons_ru, "ru")}
                                                                     </p>
                                                                 </div>
                                                                 <ul className="rating d-flex">
@@ -111,9 +112,9 @@ const StartClient = ({sliderClient}) => {
                                                             <div className={selectFontBig ? "fs-26" : selectFontSmall ? "" : "fs-20"}
                                                                  dangerouslySetInnerHTML={{
                                                                     __html:
-                                                                    getCookie?.i18next === "en" ? slides?.text_en :
-                                                                        getCookie?.i18next === "oz" ? slides?.text_oz :
-                                                                            getCookie?.i18next === "uz" ? slides?.text_uz : slides?.text_ru}}
+                                                                    getCookie?.i18next === "en" ? fixUzbekWords(slides?.text_en, "en") :
+                                                                        getCookie?.i18next === "oz" ? toNewLatin(slides?.text_oz) :
+                                                                            getCookie?.i18next === "uz" ? fixUzbekWords(slides?.text_uz, "uz") : fixUzbekWords(slides?.text_ru, "ru")}}
                                                             />
                                                             {/* <img src={slides.signature} alt="Signature"/> */}
                                                         </div>

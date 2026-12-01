@@ -7,8 +7,8 @@ import MinistryEmergy from '../images/partner_logo/Favqulodda_vaziyat_vazirligi.
 export const UsefulResourcesData = [
     {
         logo: GovernmentPortal,
-        name_oz: "O'ZBEKISTON RESPUBLIKASI HUKUMAT PORTALI",
-        name_uz: "ЎЗБEКИСТОН РEСПУБЛИКАСИ ҲУКУМАТ ПОРТАЛИ",
+        name_oz: "ÖZBEKISTON RESPUBLIKASI HUKUMAT PORTALI",
+        name_uz: "ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ҲУКУМАТ ПОРТАЛИ",
         name_ru: "ПРАВИТЕЛЬСТВЕННЫЙ ПОРТАЛ РЕСПУБЛИКИ УЗБЕКИСТАН",
         name_en: "GOVERNMENT PORTAL OF THE REPUBLIC OF UZBEKISTAN",
         link_oz: "https://gov.uz/",
@@ -43,8 +43,8 @@ export const UsefulResourcesData = [
     },
     {
         logo: OzResEnergy,
-        name_oz: "O‘ZBEKISTON RESPUBLIKASI ENERGETIKA VAZIRLIGI",
-        name_uz: "ЎЗБEКИСТОН РEСПУБЛИКАСИ ЭНЕРГEТИКА ВАЗИРЛИГИ",
+        name_oz: "ÖZBEKISTON RESPUBLIKASI ENERGETIKA VAZIRLIGI",
+        name_uz: "ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ЭНЕРГЕТИКА ВАЗИРЛИГИ",
         name_ru: "МИНИСТЕРСТВО ЭНЕРГЕТИКИ РЕСПУБЛИКИ УЗБЕКИСТАН",
         name_en: "MINISTRY OF ENERGY OF THE REPUBLIC OF UZBEKISTAN",
         link_oz: "https://minenergy.uz/uz",
@@ -55,7 +55,7 @@ export const UsefulResourcesData = [
     },
     {
         logo: OzResBuilding,
-        name_oz: "O‘ZBЕKISTON RЕSPUBLIKASI QURILISH VA UY-JOY KOMMUNAL XO‘JALIGI VAZIRLIGI",
+        name_oz: "ÖZBEKISTON RESPUBLIKASI QURILIŞ VA UY-JOY KOMMUNAL XÖJALIGI VAZIRLIGI",
         name_uz: "ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ҚУРИЛИШ ВА УЙ-ЖОЙ КОММУНАЛ ХЎЖАЛИГИ ВАЗИРЛИГИ",
         name_ru: "МИНИСТЕРСТВО СТРОИТЕЛЬСТВА И ЖИЛИЩНО-КОММУНАЛЬНОГО ХОЗЯЙСТВА РЕСПУБЛИКИ УЗБЕКИСТАН",
         name_en: "МИНИСТЕРСТВО СТРОИТЕЛЬСТВА И ЖИЛИЩНО-КОММУНАЛЬНОГО ХОЗЯЙСТВА РЕСПУБЛИКИ УЗБЕКИСТАН",
@@ -67,7 +67,7 @@ export const UsefulResourcesData = [
     },
     {
         logo: MinistryEmergy,
-        name_oz: "O‘ZBЕKISTОN RЕSPUBLIKАSI FAVQULODDA VAZIYATLAR VAZIRLIGI",
+        name_oz: "ÖZBEKISTON RESPUBLIKASI FAVQULODDA VAZIYATLAR VAZIRLIGI",
         name_uz: "ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ФАВҚУЛОДДА ВАЗИЯТЛАР ВАЗИРЛИГИ",
         name_ru: "МИНИСТЕРСТВО ПО ЧРЕЗВЫЧАЙНЫМ СИТУАЦИЯМ РЕСПУБЛИКИ УЗБЕКИСТАН",
         name_en: "MINISTRY OF EMERGENCY SITUATIONS OF THE REPUBLIC OF UZBEKISTAN",

@@ -1,5 +1,5 @@
 {
-  "Title": "JSC «O‘ZLITINEFTGAZ»",
+  "Title": "JSC «ÖZLITINEFTGAZ»",
   "TopBar": {
     "address": "Uzbekistan, Tashkent, st. T.Shevchenko, 2"
   },
@@ -16,7 +16,7 @@
     "project": "2000+ successfully completed projects",
     "about": "About Us",
     "history": "Our history",
-    "text": "JSC \"O'ZLITINEFTGAZ\" is an integrated scientific, technological and design company that provides support for the construction and operation of production facilities of the oil and gas complex, including oil and gas processing systems, natural gas transportation.",
+    "text": "JSC «ÖZLITINEFTGAZ» is an integrated scientific, technological and design company that provides support for the construction and operation of production facilities of the oil and gas complex, including oil and gas processing systems, natural gas transportation.",
     "design": "Design and survey work",
     "development": "Research work",
     "automation": "Automation"
@@ -24,7 +24,7 @@
   "StartOurCategory": {
     "ourCategory": "OUR DIVISIONS",
     "ourLevel": "Our world-class engineering category",
-    "text": "JSC \"O'ZLITINEFTGAZ\" has 4 departments, AUP and general divisions.",
+    "text": "JSC «ÖZLITINEFTGAZ» has 4 departments, AUP and general divisions.",
     "service": "Employees",
     "construction": "Patents",
     "restructured": "Executed works",
@@ -33,8 +33,8 @@
   "StartFullWidth": {
     "believe": "Trust",
     "playVideo": "Play video",
-    "title": "SCIENTIFIC COUNCIL DSC.23/25.08.2021.T.136.01 ON AWARDING ACADEMIC DEGREES AT O‘ZLITINEFTGAZ JSC",
-    "text": "To ensure the fulfillment of the tasks defined by the Decree of the President of the Republic of Uzbekistan dated October 29, 2020 No. UP-6097 \"On approval of the Concept for the development of science until 2030\", in accordance with the resolution of the Higher Attestation Commission (HAC) under the Cabinet of Ministers of the Republic of Uzbekistan No. 369 dated August 25, 2021 A specialized scientific council (DSc.23/25.08.2021.T.136.01) has been established in JSC \"O'ZLITINEFTGAZ\" to award the academic degrees of Doctor of Philosophy (PhD) and Doctor of Science (DSc) in the specialty 04.00.13 \"Development and operation of oil and gas fields\". The creation of this council will contribute to the training of highly qualified scientific and engineering personnel and their orientation towards scientific activities, ensuring a technological breakthrough in oil and gas operations and, taking into account the availability of qualified personnel, for accelerated training and involvement in scientific and technological activities of specialists, as well as for the accelerated formation and development of scientific directions.",
+    "title": "SCIENTIFIC COUNCIL DSC.23/25.08.2021.T.136.01 ON AWARDING ACADEMIC DEGREES AT JSC «ÖZLITINEFTGAZ»",
+    "text": "To ensure the fulfillment of the tasks defined by the Decree of the President of the Republic of Uzbekistan dated October 29, 2020 No. UP-6097 \"On approval of the Concept for the development of science until 2030\", in accordance with the resolution of the Higher Attestation Commission (HAC) under the Cabinet of Ministers of the Republic of Uzbekistan No. 369 dated August 25, 2021 A specialized scientific council (DSc.23/25.08.2021.T.136.01) has been established in JSC «ÖZLITINEFTGAZ» to award the academic degrees of Doctor of Philosophy (PhD) and Doctor of Science (DSc) in the specialty 04.00.13 \"Development and operation of oil and gas fields\". The creation of this council will contribute to the training of highly qualified scientific and engineering personnel and their orientation towards scientific activities, ensuring a technological breakthrough in oil and gas operations and, taking into account the availability of qualified personnel, for accelerated training and involvement in scientific and technological activities of specialists, as well as for the accelerated formation and development of scientific directions.",
     "cardTitleFirst": "High quality construction",
     "cardTextFirst": "it is just a fictitious text of the printing and typesetting industry.",
     "cardTitleSecond": "You can learn anything",
@@ -669,7 +669,7 @@
     "readMore": "Read more"
   },
   "Laboratory": {
-    "Title": "ИСПЫТАТЕЛЬНАЯ БАЗА AO \"O'ZLITINEFTGAZ\"",
+    "Title": "TEST BASE OF JSC «ÖZLITINEFTGAZ»",
     "Text": "The quality of a product can already be judged during its testing. Our mission is to provide the highest quality; we subject our products to rigorous testing and rigorous testing to ensure they meet the relevant standards. To do this, we use the professional services of our own testing laboratories, which are also ready to provide services for other companies.",
     "Text-2": "Verification and confirmation of effectiveness. Many manufacturers use our facilities to cost-effectively test their products. This allows them to save on the cost of setting up and maintaining their own laboratories. At the same time, they receive constant access to professional testing equipment and the services of qualified personnel."
   },
@@ -745,7 +745,7 @@
   "StartFooter": {
     "link": "Links",
     "linkOne": "Ministry of Energy of the Republic of Uzbekistan",
-    "linkTwo": "АО \"UZLITINEFTGAZ\"",
+    "linkTwo": "JSC «ÖZLITINEFTGAZ»",
     "linkThree": "Government Portal of the Republic of Uzbekistan",
     "linkFour": "Unified Portal of Interactive Public Services",
     "map": "Map",
@@ -760,7 +760,7 @@
     "phone": "Telephone",
     "workTime": "Mon - Fri",
     "footerBelowCopyRight": "Copyright",
-    "footerBelowText": "UZLITINEFTGAZ",
+    "footerBelowText": "JSC «ÖZLITINEFTGAZ»",
     "footerBelowTextOne": "All rights reserved",
     "footerBelowTextTwo": "When copying materials from this site link to the source is required"
   },
@@ -791,7 +791,7 @@
     "title": "Useful resources"
   },
   "LoadingText" : {
-    "title": "JSC «O‘ZLITINEFTGAZ»",
+    "title": "JSC «ÖZLITINEFTGAZ»",
     "text": "Scientific and engineering company"
   },
   "SearchCertificate": {
@@ -809,7 +809,7 @@
     "aboutTraining": "About advanced training",
     "textCertificate": "CERTIFICATE",
     "kmoNumber": "KMO NO",
-    "underAuspices": "Under the auspices of “O‘ZLITINEFTGAZ” JSC",
+    "underAuspices": "Under the auspices of JSC «ÖZLITINEFTGAZ»",
     "trainingResearch": "“NEFTGAZ-MALAKA” Training and Research Center",
     "all": "in total",
     "hours": "hours",

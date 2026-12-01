@@ -27,12 +27,12 @@ const CertificatePdf = ({
 
                         <h2 className="title">
                             {/*{t("SearchCertificate.republic")}*/}
-                            O‘ZBEKISTON RESPUBLIKASI
+                            ÖZBEKISTON RESPUBLIKASI
                         </h2>
 
                         <h3 className="subtitle">
                             {/*{t("SearchCertificate.aboutTraining")}*/}
-                            Malaka oshirish haqida
+                            Malaka oşiriş haqida
                         </h3>
                         <h1 className="red">
                             {/*{t("SearchCertificate.textCertificate")}*/}
@@ -63,18 +63,18 @@ const CertificatePdf = ({
                                 {/*{dayjs(data?.endedAt).format(cfg.format).toLowerCase()}*/}
                                 {/*{lang === "oz" && "gacha"}*/}
                                 {/*{lang === "uz" && "гача"}*/}
-                                {dayjs(data?.endedAt).format("YYYY [yil] D MMMM")}gacha
+                                {dayjs(data?.endedAt).format("YYYY [yil] D MMMM")}gaça
                             </p>
                         </div>
 
                         <h4 className="center">
                             {/*{t("SearchCertificate.underAuspices")}*/}
-                            “O‘ZLITINEFTGAZ” AJ qoshidagi
+                            «ÖZLITINEFTGAZ» AJ qoşidagi
                         </h4>
 
                         <h4 className="center">
                             {/*{t("SearchCertificate.trainingResearch")}*/}
-                            “NEFTGAZ-MALAKA” o‘quv-tadqiqot markazi
+                            “NEFTGAZ-MALAKA” öquv-tadqiqot markazi
                         </h4>
 
                         <p className="center">
@@ -88,7 +88,7 @@ const CertificatePdf = ({
 
                         <p className="center">
                             {/*{t("SearchCertificate.trainingIn")}*/}
-                            bo‘yicha malaka oshirdi
+                            böyiça malaka oşirdi
                         </p>
 
                         <div className="footer-certificate">

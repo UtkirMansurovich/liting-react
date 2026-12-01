@@ -210,13 +210,13 @@ const ModalOfCertificate = ({openModal, setOpenModal, certificateNum}) => {
             doc.setFont("DejaVu", "bold");
             doc.text(
                 // t("SearchCertificate.republic")
-                "O‘ZBEKISTON RESPUBLIKASI", centerX, 57, { align: "center" });
+                "ÖZBEKISTON RESPUBLIKASI", centerX, 57, { align: "center" });
 
             doc.setFontSize(20);
             doc.setFont("DejaVu", "bold");
             doc.text(
                 // t("SearchCertificate.aboutTraining")
-                "Malaka oshirish haqida", centerX, 80, { align: "center" });
+                "Malaka oşiriş haqida", centerX, 80, { align: "center" });
 
             // ===== CERTIFICATE =====
             doc.setFont("DejaVu", "bold");
@@ -247,15 +247,15 @@ const ModalOfCertificate = ({openModal, setOpenModal, certificateNum}) => {
                 `${dayjs(data?.startedAt).format("YYYY [yil] D MMMM")}dan`, centerX - 15, 155, { align: "right" });
             doc.text(
                 // formatEndDate(data?.endedAt, lang, cfg)
-                `${dayjs(data?.endedAt).format("YYYY [yil] D MMMM")}gacha`, centerX + 15, 155, { align: "left" });
+                `${dayjs(data?.endedAt).format("YYYY [yil] D MMMM")}gaça`, centerX + 15, 155, { align: "left" });
 
             // ===== TASHKILOT =====
             doc.text(
                 // t("SearchCertificate.underAuspices")
-                "“O‘ZLITINEFTGAZ” AJ qoshidagi", centerX, 167, { align: "center" });
+                "«ÖZLITINEFTGAZ» AJ qoşidagi", centerX, 167, { align: "center" });
             doc.text(
                 // t("SearchCertificate.trainingResearch")
-                "“NEFTGAZ-MALAKA” o‘quv-tadqiqot markazi", centerX, 179, { align: "center" });
+                "“NEFTGAZ-MALAKA” öquv-tadqiqot markazi", centerX, 179, { align: "center" });
 
             // ===== SOAT =====
             // doc.text(getAllHours(data?.hour), centerX, 191, { align: "center" });
@@ -265,7 +265,7 @@ const ModalOfCertificate = ({openModal, setOpenModal, certificateNum}) => {
             doc.text(data?.courseName, centerX, 203, { align: "center" });
             doc.text(
                 // t("SearchCertificate.trainingIn")
-                "bo‘yicha malaka oshirdi", centerX, 215, { align: "center" });
+                "böyiça malaka oşirdi", centerX, 215, { align: "center" });
 
             // ===== QR =====
             if (data?.qrCodeBase64) {

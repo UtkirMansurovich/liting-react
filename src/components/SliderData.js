@@ -3,7 +3,7 @@ export const SliderOurCategory = [
     image: "../assets/images/services/design.jpg",
     title_ru: "Департамент проектирования объектов",
     title_uz: "Объэктни лойиҳалаш бўлими",
-    title_oz: "Ob'ektni loyihalash bo'limi",
+    title_oz: "Obʼektni loyihalaş bölimi",
     title_en: "Object Design Department",
     text_ru: "подробнее...",
     text_uz: "батафсил...",
@@ -14,7 +14,7 @@ export const SliderOurCategory = [
     image: "../assets/images/services/geology.jpg",
     title_ru: "Департамент геологии и разработки месторождений",
     title_uz: "Геология ва конларни ўзлаштириш бўлими",
-    title_oz: "Geologiya va konlarni o'zlashtirish bo'limi",
+    title_oz: "Geologiya va konlarni özlaştiriş bölimi",
     title_en: "Department of Geology and Field Development",
     text_ru: "подробнее...",
     text_uz: "батафсил...",
@@ -25,7 +25,7 @@ export const SliderOurCategory = [
     image: "../assets/images/services/oil.jpg",
     title_ru: "Департамент подготовки и углублённой переработки нефти и газа",
     title_uz: "Нефт ва газни тайёрлаш ва чуқур қайта ишлаш бошқармаси",
-    title_oz: "Neft va gazni tayyorlash va chuqur qayta ishlash boshqarmasi",
+    title_oz: "Neft va gazni tayyorlaş va çuqur qayta işlaş boşqarmasi",
     title_en: "Department of preparation and deep processing of oil and gas",
     text_ru: "подробнее...",
     text_uz: "батафсил...",
@@ -36,7 +36,7 @@ export const SliderOurCategory = [
     image: "../assets/images/services/economic.jpeg",
     title_ru: "Департамент экономики и финансов",
     title_uz: "Иқтисодиёт ва молия кафедраси",
-    title_oz: "Iqtisodiyot va moliya bo'limi",
+    title_oz: "Iqtisodiyot va moliya bölimi",
     title_en: "Department of Economics and Finance",
     text_ru: "подробнее...",
     text_uz: "батафсил...",
@@ -47,7 +47,7 @@ export const SliderOurCategory = [
     image: "../assets/images/services/general.jpg",
     title_ru: "Подразделения по общим вопросам",
     title_uz: "Умумий ишлар бўлимлари",
-    title_oz: "Umumiy ishlar bo'limlari",
+    title_oz: "Umumiy işlar bölimlari",
     title_en: "General Affairs Units",
     text_ru: "подробнее...",
     text_uz: "батафсил...",
@@ -58,7 +58,7 @@ export const SliderOurCategory = [
     image: "../assets/images/services/administration.jpg",
     title_ru: "Аппарат управления и вспомогательные подразделения",
     title_uz: "Маъмурият ва қўллаб-қувватлаш бўлинмалари",
-    title_oz: "Ma'muriyat va qo'llab-quvvatlash bo'linmalari",
+    title_oz: "Maʼmuriyat va qöllab-quvvatlaş bölinmalari",
     title_en: "Administration and support units",
     text_ru: "подробнее...",
     text_uz: "батафсил...",
@@ -67,10 +67,10 @@ export const SliderOurCategory = [
   },
   {
     image: "../assets/images/services/test.jpg",
-    title_ru: "Испытательная база АО «O‘ZLITINEFTGAZ»",
-    title_uz: "АО «ЎЗЛИТИНEФТГАЗ» синов базаси",
-    title_oz: "АО «O‘ZLITINEFTGAZ» sinov bazasi",
-    title_en: 'Test base AO "O\'ZLITINEFTGAZ"',
+    title_ru: "Испытательная база АО «ÖZLITINEFTGAZ»",
+    title_uz: "«ÖZLITINEFTGAZ» АЖ синов базаси",
+    title_oz: "«ÖZLITINEFTGAZ» AJ sinov bazasi",
+    title_en: 'Test base of JSC «ÖZLITINEFTGAZ»',
     text_ru: "подробнее...",
     text_uz: "батафсил...",
     text_oz: "batafsil...",
@@ -83,11 +83,11 @@ export const ourMentors = [
     image: "../assets/images/homepage-1/pens-1.jpg",
     fullName_ru: "Шафиев Рустам Умарович",
     fullName_uz: "Шафиев Рустам Умарович",
-    fullName_oz: "Shafiyev Rustam Umarovich",
+    fullName_oz: "Şafiyev Rustam Umaroviç",
     fullName_en: "Shafiev Rustam Umarovich",
     position_ru: "Консультант-секретарь НТС",
     position_uz: "НТС маслаҳатчиси-котиби",
-    position_oz: "NTS maslahatchisi-kotibi",
+    position_oz: "NTS maslahatçisi-kotibi",
     position_en: "Consultant-Secretary of the NTS",
   },
   {
@@ -98,20 +98,20 @@ export const ourMentors = [
     fullName_en: "Khurtinova Natalia Anatolievna",
     position_ru: "Начальник Отдела управления контрактами",
     position_uz: "Шартномаларни бошқариш бўлими бошлиғи",
-    position_oz: "Shartnomalarni boshqarish bo'limi boshlig'i",
+    position_oz: "Şartnomalarni boşqariş bölimi boşliği",
     position_en: "Head of Contract Management Department",
   },
   {
     image: "../assets/images/homepage-1/pens-3.jpg",
     fullName_ru: "Ли Роберт  Чанирович",
     fullName_uz: "Ли Роберт  Чанирович",
-    fullName_oz: "Li Robert Chanirovich",
+    fullName_oz: "Li Robert Çaniroviç",
     fullName_en: "Lee Robert Chanirovich",
     position_ru:
       "Главный научный сотрудник Отдела сбора, подготовки и транспорта газа",
     position_uz: "Газни йиғиш, қайта ишлаш ва ташиш бўлими бош илмий ходими",
     position_oz:
-      "Gazni yig‘ish, qayta ishlash va tashish bo‘limi bosh ilmiy xodimi",
+      "Gazni yiğiş, qayta işlaş va taşiş bölimi boş ilmiy xodimi",
     position_en:
       "Chief Researcher of the Department of Gathering, Treatment and Transportation of Gas",
   },
@@ -125,7 +125,7 @@ export const ourMentors = [
       "Старший научный сотрудник Отдела переработки газа и газохимии",
     position_uz: "Газни қайта ишлаш ва газ кимёси кафедраси катта илмий ходими",
     position_oz:
-      "Gazni qayta ishlash va gaz kimyosi kafedrasi katta ilmiy xodimi",
+      "Gazni qayta işlaş va gaz kimyosi kafedrasi katta ilmiy xodimi",
     position_en:
       "Senior Researcher, Department of Gas Processing and Gas Chemistry",
   },
@@ -133,25 +133,25 @@ export const ourMentors = [
   //   image: "../assets/images/homepage-1/pens-5.jpg",
   //   fullName_ru: "Атальянц Владимир Аршакович",
   //   fullName_uz: "Атальянц Владимир Аршакович",
-  //   fullName_oz: "Atal'yants Vladimir Arshakovich",
+  //   fullName_oz: "Atalʼyants Vladimir Arşakoviç",
   //   fullName_en: "Atal'yants Vladimir Arshakovich",
-  //   position_ru: "Главный консультант АО «O‘ZLITINEFTGAZ»",
-  //   position_uz: "“ЎЗЛИТИНEФТГАЗ” АЖ бош маслаҳатчиси",
-  //   position_oz: "“O‘ZLITINEFTGAZ” AJ bosh maslahatchisi",
-  //   position_en: "Chief Consultant of O‘ZLITINEFTGAZ JSC",
+  //   position_ru: "Главный консультант АО «ÖZLITINEFTGAZ»",
+  //   position_uz: "«ÖZLITINEFTGAZ» АЖ бош маслаҳатчиси",
+  //   position_oz: "«ÖZLITINEFTGAZ» AJ boş maslahatçisi",
+  //   position_en: "Chief Consultant of JSC «ÖZLITINEFTGAZ»",
   // },
   {
     image: "../assets/images/homepage-1/pens-6.jpg",
     fullName_ru: "Шин Алексей",
     fullName_uz: "Шин Алексей",
-    fullName_oz: "Shin Aleksey",
+    fullName_oz: "Şin Aleksey",
     fullName_en: "Shin Alexey",
     position_ru:
       "Старший научный сотрудник Отдела газодинамических и газоконденсатных исследований и интенсификации добычи нефти и газа",
     position_uz:
       "Газ динамикаси ва газ конденсатини тадқиқ этиш ва нефт ва газ қазиб олишни интенсивлаштириш бўлими катта илмий ходими",
     position_oz:
-      "Gaz dinamikasi va gaz kondensatini tadqiq etish va neft va gaz qazib olishni intensivlashtirish bo‘limi katta ilmiy xodimi",
+      "Gaz dinamikasi va gaz kondensatini tadqiq etiş va neft va gaz qazib olişni intensivlaştiriş bölimi katta ilmiy xodimi",
     position_en:
       "Senior Researcher, Department of Gas Dynamic and Gas Condensate Research and Oil and Gas Production Intensification",
   },
@@ -163,7 +163,7 @@ export const ourMentors = [
     fullName_en: "Salidzhanova Nafisa Sagdullaevna",
     position_ru: "Главный научный сотрудник Группа антикорозийной защиты",
     position_uz: "Коррозияга қарши ҳимоя гуруҳининг бош тадқиқотчиси",
-    position_oz: "Korroziyaga qarshi himoya guruhining bosh tadqiqotchisi",
+    position_oz: "Korroziyaga qarşi himoya guruhining boş tadqiqotçisi",
     position_en: "Chief Researcher Anti-Corrosion Protection Group",
   },
   {
@@ -177,7 +177,7 @@ export const ourMentors = [
     position_uz:
       "Устюрт ГДУнинг Углеводород конларини лойиҳалаш ва ўзлаштириш мониторинги бошқармасининг конларни ўзлаштириш гуруҳи раҳбари",
     position_oz:
-      "Ustyurt GDUning Uglevodorod konlarini loyihalash va o‘zlashtirish monitoringi boshqarmasining konlarni o‘zlashtirish guruhi rahbari",
+      "Ustyurt GDUning Uglevodorod konlarini loyihalaş va özlaştiriş monitoringi boşqarmasining konlarni özlaştiriş guruhi rahbari",
     position_en:
       "Head of the Field Development Group of the Ustyurt GDU of the Department for Design and Monitoring of the Development of Hydrocarbon Fields",
   },
@@ -192,7 +192,7 @@ export const ourMentors = [
     position_uz:
       "Углеводород аралашмаларини физик-кимёвий тадқиқотлар лабораторияси мудири",
     position_oz:
-      "Uglevodorod aralashmalarini fizik-kimyoviy tadqiqotlar laboratoriyasi mudiri",
+      "Uglevodorod aralaşmalarini fizik-kimyoviy tadqiqotlar laboratoriyasi mudiri",
     position_en:
       "Head of the Laboratory for Physical and Chemical Research of Hydrocarbon Mixtures",
   },
@@ -200,14 +200,14 @@ export const ourMentors = [
     image: "../assets/images/homepage-1/pens-10.jpg",
     fullName_ru: "Шевцов Владимир Михайлович",
     fullName_uz: "Шевцов Владимир Михайлович",
-    fullName_oz: "Shevtsov Vladimir Mixaylovich",
+    fullName_oz: "Şevtsov Vladimir Mixayloviç",
     fullName_en: "Shevtsov Vladimir Mikhailovich",
     position_ru:
       "Ведущий научный сотрудник Отдела проектирования и мониторинга разработки месторождений углеводородов",
     position_uz:
       "Углеводород конларини лойиҳалаш ва ўзлаштириш мониторинги бўлими етакчи илмий ходими",
     position_oz:
-      "Uglevodorod konlarini loyihalash va o‘zlashtirish monitoringi bo‘limi yetakchi ilmiy xodimi",
+      "Uglevodorod konlarini loyihalaş va özlaştiriş monitoringi bölimi yetakçi ilmiy xodimi",
     position_en:
       "Leading Researcher of the Department for Design and Monitoring of Development of Hydrocarbon Fields",
   },
@@ -215,7 +215,7 @@ export const ourMentors = [
     image: "../assets/images/homepage-1/pens-11.jpg",
     fullName_ru: "Муминов Анвар Султанович",
     fullName_uz: "Муминов Анвар Султанович",
-    fullName_oz: "Muminov Anvar Sultanovich",
+    fullName_oz: "Muminov Anvar Sultanoviç",
     fullName_en: "Muminov Anvar Sultanovich",
     position_ru: "Заведующий лабораторией петрофизических исследований",
     position_uz: "Петрофизика тадқиқотлари лабораторияси мудири",
@@ -230,7 +230,7 @@ export const ourMentors = [
   //   fullName_en: "Prokopenko Ludmila Alekseevna",
   //   position_ru: "Заведующий  группой Отдела управления контрактами",
   //   position_uz: "Жамоа раҳбари, шартномаларни бошқариш бўлими",
-  //   position_oz: "Jamoa rahbari, shartnomalarni boshqarish bo'limi",
+  //   position_oz: "Jamoa rahbari, şartnomalarni boşqariş bölimi",
   //   position_en: "Team Leader, Contract Management Department",
   // },
 ];
@@ -240,7 +240,7 @@ export const cheifEngineers = [
   //   image: "../assets/images/services/gipi-1.jpg",
   //   fullName_ru: "Гаифов Жуманазар Хужаназарович",
   //   fullName_uz: "Гаифов Жуманазар Хужаназарович",
-  //   fullName_oz: "Gaifov Jumanazar Khujanazarovich",
+  //   fullName_oz: "Gaifov Jumanazar Khujanazaroviç",
   //   fullName_en: "Gaifov Zhumanazar Khujanazarovich",
   //   position_ru: "Заместитель ГИПа",
   //   position_uz: "Заместитель ГИПа",
@@ -248,7 +248,7 @@ export const cheifEngineers = [
   //   position_en: "Заместитель ГИПа",
   //   text_ru:
   //     "<p>\
-  //                       <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
+  //                       <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
   //                   </p>\
   //                   <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //                   <ul>\
@@ -283,12 +283,12 @@ export const cheifEngineers = [
   //                       <li>«Расширение газотранспортной системы от БВН-2 месторождения Тайлок до газового коллектора Ǿ720х16 мм «Тайлок-УППГ Кумли» Газлийского НГДУ»;</li>\
   //                       <li>«Обустройство месторождения Гарбий Тегирмен скважины №№ 10, 11,12, 13, 14, 15»;</li>\
   //                       <li>«Обустройство месторождения Тегирмен скважины №№ 13, 14, 15, 16, 17»;</li>\
-  //                       <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistаn GTL» до ООО «Шуртанский ГХК».</li>\
+  //                       <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistan GTL» до ООО «Шуртанский ГХК».</li>\
   //                       <li>«Дообустройство месторождения Даяхатын скважина №106» и другие.</li>\
   //                   </ul>",
   //   text_uz:
   //     "<p>\
-  //                   <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
+  //                   <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
   //                   </p>\
   //                   <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //                   <ul>\
@@ -323,12 +323,12 @@ export const cheifEngineers = [
   //                       <li>«Расширение газотранспортной системы от БВН-2 месторождения Тайлок до газового коллектора Ǿ720х16 мм «Тайлок-УППГ Кумли» Газлийского НГДУ»;</li>\
   //                       <li>«Обустройство месторождения Гарбий Тегирмен скважины №№ 10, 11,12, 13, 14, 15»;</li>\
   //                       <li>«Обустройство месторождения Тегирмен скважины №№ 13, 14, 15, 16, 17»;</li>\
-  //                       <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistаn GTL» до ООО «Шуртанский ГХК».</li>\
+  //                       <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistan GTL» до ООО «Шуртанский ГХК».</li>\
   //                       <li>«Дообустройство месторождения Даяхатын скважина №106» и другие.</li>\
   //                   </ul>",
   //   text_oz:
   //     "<p>\
-  //                       <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
+  //                       <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
   //                   </p>\
   //                   <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //                   <ul>\
@@ -363,12 +363,12 @@ export const cheifEngineers = [
   //                       <li>«Расширение газотранспортной системы от БВН-2 месторождения Тайлок до газового коллектора Ǿ720х16 мм «Тайлок-УППГ Кумли» Газлийского НГДУ»;</li>\
   //                       <li>«Обустройство месторождения Гарбий Тегирмен скважины №№ 10, 11,12, 13, 14, 15»;</li>\
   //                       <li>«Обустройство месторождения Тегирмен скважины №№ 13, 14, 15, 16, 17»;</li>\
-  //                       <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistаn GTL» до ООО «Шуртанский ГХК».</li>\
+  //                       <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistan GTL» до ООО «Шуртанский ГХК».</li>\
   //                       <li>«Дообустройство месторождения Даяхатын скважина №106» и другие.</li>\
   //                   </ul>",
   //   text_en:
   //     "<p>\
-  //                   <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
+  //                   <strong>Гаифов Жуманазар Хожаназарович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с октября 2019 года до 2022 гг. С января 2022 года ведет свою деятельность в качестве Зам. Главного инженера проекта.\
   //               </p>\
   //               <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //               <ul>\
@@ -403,7 +403,7 @@ export const cheifEngineers = [
   //                   <li>«Расширение газотранспортной системы от БВН-2 месторождения Тайлок до газового коллектора Ǿ720х16 мм «Тайлок-УППГ Кумли» Газлийского НГДУ»;</li>\
   //                   <li>«Обустройство месторождения Гарбий Тегирмен скважины №№ 10, 11,12, 13, 14, 15»;</li>\
   //                   <li>«Обустройство месторождения Тегирмен скважины №№ 13, 14, 15, 16, 17»;</li>\
-  //                   <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistаn GTL» до ООО «Шуртанский ГХК».</li>\
+  //                   <li>«Монтажу паропровода высокого давления, трубопровода пароконденсата низкого давления и редукционно-охладительной  установки, железобетонной эстакады, от ООО «Uzbekistan GTL» до ООО «Шуртанский ГХК».</li>\
   //                   <li>«Дообустройство месторождения Даяхатын скважина №106» и другие.</li>\
   //               </ul>",
   //   id: 1,
@@ -412,7 +412,7 @@ export const cheifEngineers = [
     image: "../assets/images/services/gipi-2.jpg",
     fullName_ru: "Абдурашидов Акбар Абдурасулович",
     fullName_uz: "Абдурашидов Акбар Абдурасулович",
-    fullName_oz: "Abdurashidov Akbar Abdurasulovich",
+    fullName_oz: "Abduraşidov Akbar Abdurasuloviç",
     fullName_en: "Abdurashidov Akbar Abdurasulovich",
     position_ru: "ГИП",
     position_uz: "ГИП",
@@ -420,7 +420,7 @@ export const cheifEngineers = [
     position_en: "ГИП",
     text_ru:
       "<p>\
-          <strong>Абдурашидов Акбар Абдурасулович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2021 года.\
+          <strong>Абдурашидов Акбар Абдурасулович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2021 года.\
       </p>\
       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
       <ul>\
@@ -460,7 +460,7 @@ export const cheifEngineers = [
       </ul>",
     text_uz:
       '<p>\
-          <strong>Abdurashidov Akbar Abdurasulovich</strong> 2021-йил январ ойидан буён “ЎЗЛИТИНEФТГАЗ” АЖ бош лойиҳа муҳандиси лавозимида ишлаб келмоқда.\
+          <strong>Abdurashidov Akbar Abdurasulovich</strong> 2021-йил январ ойидан буён «ÖZLITINEFTGAZ» АЖ бош лойиҳа муҳандиси лавозимида ишлаб келмоқда.\
       </p>\
       <p>У раҳбарлик қилган даврда қуйидаги лойиҳалар муваффақиятли ишлаб чиқилди:</p>\
       <ul>\
@@ -500,15 +500,15 @@ export const cheifEngineers = [
       </ul> ',
     text_oz:
       '<p>\
-          <strong>Abdurashidov Akbar Abdurasulovich</strong> 2021-yil yanvar oyidan buyon “O‘ZLITINEFTGAZ” AJ bosh loyiha muhandisi lavozimida ishlab kelmoqda.\
+          <strong>Abduraşidov Akbar Abdurasuloviç</strong> 2021-yil yanvar oyidan buyon «ÖZLITINEFTGAZ» AJ boş loyiha muhandisi lavozimida işlab kelmoqda.\
       </p>\
-      <p>U rahbarlik qilgan davrda quyidagi loyihalar muvaffaqiyatli ishlab chiqildi:</p>\
+      <p>U rahbarlik qilgan davrda quyidagi loyihalar muvaffaqiyatli işlab çiqildi:</p>\
       <ul>\
-          <li>RP "Shumak konini rekonstruksiya qilish";</li>\
-          <li>“Janubiy Muborak konini rekonstruksiya qilish” RP;</li>\
-          <li>“Istmoq konini rekonstruksiya qilish” RP;</li>\
-          <li>“Uzunsho‘r konini rekonstruksiya qilish” RP;</li>\
-          <li>“Dultatepa konini o‘zlashtirish” RP;</li>\
+          <li>RP "Şumak konini rekonstruksiya qiliş";</li>\
+          <li>“Janubiy Muborak konini rekonstruksiya qiliş” RP;</li>\
+          <li>“Istmoq konini rekonstruksiya qiliş” RP;</li>\
+          <li>“Uzunşör konini rekonstruksiya qiliş” RP;</li>\
+          <li>“Dultatepa konini özlaştiriş” RP;</li>\
           <li>РП «Обустройство месторождения Ходжи-Хайрам»;</li>\
           <li>РП «Обустройство месторождения Янги Кызыл-Рабат»;</li>\
           <li>УТЭР «Модернизация ГНКС Келлог для выработки электроэнергии»;</li>\
@@ -540,7 +540,7 @@ export const cheifEngineers = [
       </ul>',
     text_en:
       '<p>\
-          <strong>Abdurashidov Akbar Abdurasulovich</strong> has been operating as the Chief Project Engineer of O‘ZLITINEFTGAZ JSC since January 2021.\
+          <strong>Abdurashidov Akbar Abdurasulovich</strong> has been operating as the Chief Project Engineer of JSC «ÖZLITINEFTGAZ» since January 2021.\
       </p>\
       <p>During the period of work under his leadership, the following projects have been successfully developed:</p>\
       <ul>\
@@ -592,7 +592,7 @@ export const cheifEngineers = [
     position_en: "ГИП",
     text_ru:
       "<p>\
-          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с 2001 года.\
+          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с 2001 года.\
       </p>\
       <p>За период работы под ее руководством успешно разработаны следующие проекты, по которым осуществлено строительство и введены в эксплуатацию следующие объекты:</p>\
       <ul>\
@@ -630,7 +630,7 @@ export const cheifEngineers = [
       </ul>",
     text_uz:
       "<p>\
-          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с 2001 года.\
+          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с 2001 года.\
       </p>\
       <p>За период работы под ее руководством успешно разработаны следующие проекты, по которым осуществлено строительство и введены в эксплуатацию следующие объекты:</p>\
       <ul>\
@@ -668,7 +668,7 @@ export const cheifEngineers = [
       </ul>",
     text_oz:
       "<p>\
-          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с 2001 года.\
+          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с 2001 года.\
       </p>\
       <p>За период работы под ее руководством успешно разработаны следующие проекты, по которым осуществлено строительство и введены в эксплуатацию следующие объекты:</p>\
       <ul>\
@@ -706,7 +706,7 @@ export const cheifEngineers = [
       </ul>",
     text_en:
       "<p>\
-          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с 2001 года.\
+          <strong>Хан Татьяна Браниславовна</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с 2001 года.\
       </p>\
       <p>За период работы под ее руководством успешно разработаны следующие проекты, по которым осуществлено строительство и введены в эксплуатацию следующие объекты:</p>\
       <ul>\
@@ -748,7 +748,7 @@ export const cheifEngineers = [
   //   image: "../assets/images/services/gipi-4.jpg",
   //   fullName_ru: "Акбаров Дилмурод Бахтиярович",
   //   fullName_uz: "Акбаров Дилмурод Бахтиярович",
-  //   fullName_oz: "Akbarov Dilmurod Baxtiyarovich",
+  //   fullName_oz: "Akbarov Dilmurod Baxtiyaroviç",
   //   fullName_en: "Akbarov Dilmurod Bakhtiyarovich",
   //   position_ru: "ГИП",
   //   position_uz: "ГИП",
@@ -756,7 +756,7 @@ export const cheifEngineers = [
   //   position_en: "ГИП",
   //   text_ru:
   //     "<p>\
-  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
   //               </p>\
   //               <p>За период работы под его руководством успешно разработаны следующие проекты: - РП «Обустройство скважин №1055, 1056, 1057, 1058 участка Хаузак и №1081 западной части участка Шады Денгизкульского месторождения»;</p>\
   //               <ul>\
@@ -777,7 +777,7 @@ export const cheifEngineers = [
   //               </ul>",
   //   text_uz:
   //     "<p>\
-  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
   //               </p>\
   //               <p>За период работы под его руководством успешно разработаны следующие проекты: - РП «Обустройство скважин №1055, 1056, 1057, 1058 участка Хаузак и №1081 западной части участка Шады Денгизкульского месторождения»;</p>\
   //               <ul>\
@@ -798,7 +798,7 @@ export const cheifEngineers = [
   //               </ul>",
   //   text_oz:
   //     "<p>\
-  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
   //               </p>\
   //               <p>За период работы под его руководством успешно разработаны следующие проекты: - РП «Обустройство скважин №1055, 1056, 1057, 1058 участка Хаузак и №1081 западной части участка Шады Денгизкульского месторождения»;</p>\
   //               <ul>\
@@ -819,7 +819,7 @@ export const cheifEngineers = [
   //               </ul>",
   //   text_en:
   //     "<p>\
-  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+  //                   <strong>Акбаров Дильмурод Бахтиярович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
   //               </p>\
   //               <p>За период работы под его руководством успешно разработаны следующие проекты: - РП «Обустройство скважин №1055, 1056, 1057, 1058 участка Хаузак и №1081 западной части участка Шады Денгизкульского месторождения»;</p>\
   //               <ul>\
@@ -844,7 +844,7 @@ export const cheifEngineers = [
     image: "../assets/images/services/gipi-8.jpg",
     fullName_ru: "Гозиев Ахмаджон Адхамджанович",
     fullName_uz: "Гозиев Ахмаджон Адхамджанович",
-    fullName_oz: "Goziyev Axmadjon Adhamdjanovich",
+    fullName_oz: "Goziyev Axmadjon Adhamdjanoviç",
     fullName_en: "Goziev Akhmadjon Adhamdzhanovich",
     position_ru: "ГИП",
     position_uz: "ГИП",
@@ -852,7 +852,7 @@ export const cheifEngineers = [
     position_en: "ГИП",
     text_ru:
         "<p>\
-            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2014 года.\
+            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2014 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -875,7 +875,7 @@ export const cheifEngineers = [
         </ul>",
     text_uz:
         "<p>\
-            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2014 года.\
+            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2014 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -898,7 +898,7 @@ export const cheifEngineers = [
         </ul>",
     text_oz:
         "<p>\
-            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2014 года.\
+            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2014 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -921,7 +921,7 @@ export const cheifEngineers = [
         </ul>",
     text_en:
         "<p>\
-            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2014 года.\
+            <strong>Гозиев Ахмаджон Адхамжонович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2014 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -948,7 +948,7 @@ export const cheifEngineers = [
   //   image: "../assets/images/services/gipi-9.jpg",
   //   fullName_ru: "Аликулов Дилмурад Кушакович",
   //   fullName_uz: "Аликулов Дилмурад Кушакович",
-  //   fullName_oz: "Alikulov Dilmurad Kushakovich",
+  //   fullName_oz: "Alikulov Dilmurad Kuşakoviç",
   //   fullName_en: "Alikulov Dilmurad Kushakovich",
   //   position_ru: "ГИП",
   //   position_uz: "ГИП",
@@ -956,7 +956,7 @@ export const cheifEngineers = [
   //   position_en: "ГИП",
   //   text_ru:
   //       '<p>\
-  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с сентября 2023 года.\
+  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с сентября 2023 года.\
   //       </p>\
   //       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //       <ul>\
@@ -974,7 +974,7 @@ export const cheifEngineers = [
   //       </ul>',
   //   text_uz:
   //       '<p>\
-  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с апреля 2023 года.\
+  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с апреля 2023 года.\
   //       </p>\
   //       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //       <ul>\
@@ -992,7 +992,7 @@ export const cheifEngineers = [
   //       </ul>',
   //   text_oz:
   //       '<p>\
-  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с апреля 2023 года.\
+  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с апреля 2023 года.\
   //       </p>\
   //       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //       <ul>\
@@ -1010,7 +1010,7 @@ export const cheifEngineers = [
   //       </ul>',
   //   text_en:
   //       '<p>\
-  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с апреля 2023 года.\
+  //           <strong>Аликулов Дилмурад Кушакович</strong> вел свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с апреля 2023 года.\
   //       </p>\
   //       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
   //       <ul>\
@@ -1032,7 +1032,7 @@ export const cheifEngineers = [
     image: "../assets/images/services/gipi-10.jpg",
     fullName_ru: "Абдураимов Ойбек Вахабович",
     fullName_uz: "Абдураимов Ойбек Вахабович",
-    fullName_oz: "Abduraimov Oybek Vahabovich",
+    fullName_oz: "Abduraimov Oybek Vahaboviç",
     fullName_en: "Abduraimov Oybek Vahabovich",
     position_ru: "ГИП",
     position_uz: "ГИП",
@@ -1040,7 +1040,7 @@ export const cheifEngineers = [
     position_en: "ГИП",
     text_ru:
         "<p>\
-            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -1066,7 +1066,7 @@ export const cheifEngineers = [
         </ul>",
     text_uz:
         "<p>\
-            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -1092,7 +1092,7 @@ export const cheifEngineers = [
         </ul>",
     text_oz:
         "<p>\
-            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -1118,7 +1118,7 @@ export const cheifEngineers = [
         </ul>",
     text_en:
         "<p>\
-            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «O‘ZLITINEFTGAZ» с января 2018 года.\
+            <strong>Абдураимов Ойбек Вахабович</strong> ведет свою деятельность в качестве Главного инженера проекта АО «ÖZLITINEFTGAZ» с января 2018 года.\
         </p>\
         <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
         <ul>\
@@ -1148,7 +1148,7 @@ export const cheifEngineers = [
     image: "../assets/images/services/gipi-5.jpg",
     fullName_ru: "Исмаилов Равшан Шорустам ўғли",
     fullName_uz: "Исмаилов Равшан Шорустам ўғли",
-    fullName_oz: "Ismailov Ravshan Shorustam",
+    fullName_oz: "Ismailov Ravşan Şorustam",
     fullName_en: "Ismailov Ravshan Shorustam",
     position_ru: "Заместитель ГИПа",
     position_uz: "Заместитель ГИПа",
@@ -1156,7 +1156,7 @@ export const cheifEngineers = [
     position_en: "Заместитель ГИПа",
     text_ru:
       "<p>\
-          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «O‘ZLITINEFTGAZ» с июля 2021 года.\
+          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «ÖZLITINEFTGAZ» с июля 2021 года.\
       </p>\
       <p>За период работы принимал участие в качестве заместителя ГИПа в выпуске следующих проектов:</p>\
       <ul>\
@@ -1178,7 +1178,7 @@ export const cheifEngineers = [
       </ul>",
     text_uz:
       "<p>\
-          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «O‘ZLITINEFTGAZ» с июля 2021 года.\
+          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «ÖZLITINEFTGAZ» с июля 2021 года.\
       </p>\
       <p>За период работы принимал участие в качестве заместителя ГИПа в выпуске следующих проектов:</p>\
       <ul>\
@@ -1200,7 +1200,7 @@ export const cheifEngineers = [
       </ul>",
     text_oz:
       "<p>\
-          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «O‘ZLITINEFTGAZ» с июля 2021 года.\
+          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «ÖZLITINEFTGAZ» с июля 2021 года.\
       </p>\
       <p>За период работы принимал участие в качестве заместителя ГИПа в выпуске следующих проектов:</p>\
       <ul>\
@@ -1222,7 +1222,7 @@ export const cheifEngineers = [
       </ul>",
     text_en:
       "<p>\
-          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «O‘ZLITINEFTGAZ» с июля 2021 года.\
+          <strong>Исмаилов Равшан Шорустам угли</strong> ведет свою деятельность в качестве заместителя главного инженера проекта АО «ÖZLITINEFTGAZ» с июля 2021 года.\
       </p>\
       <p>За период работы принимал участие в качестве заместителя ГИПа в выпуске следующих проектов:</p>\
       <ul>\
@@ -1248,12 +1248,12 @@ export const cheifEngineers = [
     image: "../assets/images/services/gipi-6.jpg",
     fullName_ru: "Каюмов Нозимбек Дилшод угли",
     fullName_uz: "Каюмов Нозимбек Дилшод угли",
-    fullName_oz: "Kayumov Nozimbek Dilshod ugli",
+    fullName_oz: "Kayumov Nozimbek Dilşod ugli",
     fullName_en: "Kayumov Nozimbek Dilshod ugli",
     position_ru: "Заместитель ГИПа",
     text_ru:
       "<p>\
-          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с мая 2021 года.\
+          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с мая 2021 года.\
       </p>\
       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
       <ul>\
@@ -1276,7 +1276,7 @@ export const cheifEngineers = [
       </ul>",
     text_uz:
       "<p>\
-          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с мая 2021 года.\
+          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с мая 2021 года.\
       </p>\
       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
       <ul>\
@@ -1299,7 +1299,7 @@ export const cheifEngineers = [
       </ul>",
     text_oz:
       "<p>\
-          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с мая 2021 года.\
+          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с мая 2021 года.\
       </p>\
       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
       <ul>\
@@ -1322,7 +1322,7 @@ export const cheifEngineers = [
       </ul>",
     text_en:
       "<p>\
-          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с мая 2021 года.\
+          <strong>Каюмов Нозимбек Дилшод угли</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с мая 2021 года.\
       </p>\
       <p>За период работы под его руководством успешно разработаны следующие проекты:</p>\
       <ul>\
@@ -1349,7 +1349,7 @@ export const cheifEngineers = [
     image: "../assets/images/services/gipi-7.jpg",
     fullName_ru: "Рузиев Жасурбек Абдималикович",
     fullName_uz: "Рузиев Жасурбек Абдималикович",
-    fullName_oz: "Ruziyev Jasurbek Abdimalikovich",
+    fullName_oz: "Ruziyev Jasurbek Abdimalikoviç",
     fullName_en: "Ruziev Zhasurbek Abdimalikovich",
     position_ru: "Заместитель ГИПа",
     position_uz: "Заместитель ГИПа",
@@ -1357,7 +1357,7 @@ export const cheifEngineers = [
     position_en: "Заместитель ГИПа",
     text_ru:
       "<p>\
-          <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с сентября 2023 года.\
+          <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с сентября 2023 года.\
       </p>\
       <p><strong>Текущие проекты (2023г.):</strong></p>\
       <ul>\
@@ -1367,7 +1367,7 @@ export const cheifEngineers = [
       </ul>",
     text_uz:
         "<p>\
-            <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве   Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с сентября 2023 года.\
+            <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве   Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с сентября 2023 года.\
         </p>\
         <p><strong>Текущие проекты (2023г.):</strong></p>\
         <ul>\
@@ -1377,7 +1377,7 @@ export const cheifEngineers = [
         </ul>",
     text_oz:
         "<p>\
-            <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с сентября 2023 года.\
+            <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с сентября 2023 года.\
         </p>\
         <p><strong>Текущие проекты (2023г.):</strong></p>\
         <ul>\
@@ -1387,7 +1387,7 @@ export const cheifEngineers = [
         </ul>",
     text_en:
         "<p>\
-            <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «O‘ZLITINEFTGAZ» с сентября 2023 года.\
+            <strong>Рузиев Жасурбек Абдималикович</strong> ведет свою деятельность в качестве Заместителя Главного инженера проекта АО «ÖZLITINEFTGAZ» с сентября 2023 года.\
         </p>\
         <p><strong>Текущие проекты (2023г.):</strong></p>\
         <ul>\

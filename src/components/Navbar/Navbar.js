@@ -124,7 +124,7 @@ const Navbar = () => {
                         onChange={(e) => handlerSelect(e)}
                       >
                         <option value="ru">Русский</option>
-                        <option value="oz">O'zbek</option>
+                        <option value="oz">Özbek</option>
                         <option value="uz">Ўзбек</option>
                         <option value="en">English</option>
                       </select>

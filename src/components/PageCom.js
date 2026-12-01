@@ -10,6 +10,7 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 // import BlogPagesCom from './BlogPagesCom';
 import Preloader from "./Preloader";
 import DownloadCertificateForm from "./DownloadCertificateForm";
+import { toNewLatin, fixUzbekWords } from "../utills/newLatin";
 
 const PageCom = (props) => {
     const [blog, setBlog] = useState(null);
@@ -54,10 +55,10 @@ const PageCom = (props) => {
                                 <div className="breadcrumb-wrapper">
                                     <div className="page-title">
                                         <h1 className="text-theme fw-500 text-capitalize">
-                                            {blog && getCookie?.i18next === "en" ? blog?.category?.name_en :
-                                                blog && getCookie?.i18next === "oz" ? blog?.category?.name_oz :
-                                                    blog && getCookie?.i18next === "uz" ? blog?.category?.name_uz :
-                                                        blog && getCookie?.i18next === "ru" ? blog?.category?.name_ru : ''}
+                                            {blog && getCookie?.i18next === "en" ? fixUzbekWords(blog?.category?.name_en, "en") :
+                                                blog && getCookie?.i18next === "oz" ? toNewLatin(blog?.category?.name_oz) :
+                                                    blog && getCookie?.i18next === "uz" ? fixUzbekWords(blog?.category?.name_uz, "uz") :
+                                                        blog && getCookie?.i18next === "ru" ? fixUzbekWords(blog?.category?.name_ru, "ru") : ''}
                                         </h1>
                                     </div>
                                     <ul className="custom breadcrumb">
@@ -65,10 +66,10 @@ const PageCom = (props) => {
                                             <Link to="/">{t("BlogPageCom.home")}</Link>
                                         </li>
                                         <li className={selectFontBig ? "fs-26 active" : selectFontSmall ? "active" : "fs-20 active"}>
-                                            {blog && getCookie?.i18next === "en" ? blog?.category?.name_en :
-                                                blog && getCookie?.i18next === "oz" ? blog?.category?.name_oz :
-                                                    blog && getCookie?.i18next === "uz" ? blog?.category?.name_uz :
-                                                        blog && getCookie?.i18next === "ru" ? blog?.category?.name_ru : ""}
+                                            {blog && getCookie?.i18next === "en" ? fixUzbekWords(blog?.category?.name_en, "en") :
+                                                blog && getCookie?.i18next === "oz" ? toNewLatin(blog?.category?.name_oz) :
+                                                    blog && getCookie?.i18next === "uz" ? fixUzbekWords(blog?.category?.name_uz, "uz") :
+                                                        blog && getCookie?.i18next === "ru" ? fixUzbekWords(blog?.category?.name_ru, "ru") : ""}
                                         </li>
                                     </ul>
                                 </div>
@@ -110,12 +111,12 @@ const PageCom = (props) => {
                                                 </div>
                                                 <h3 className="listing-detail-heading no-margin ">
                                                     {getCookie?.i18next === "en"
-                                                        ? blog?.title_en
+                                                        ? fixUzbekWords(blog?.title_en, "en")
                                                         : getCookie?.i18next === "oz"
-                                                            ? blog?.title_oz
+                                                            ? toNewLatin(blog?.title_oz)
                                                             : getCookie?.i18next === "uz"
-                                                                ? blog?.title_uz
-                                                                : blog?.title_ru}
+                                                                ? fixUzbekWords(blog?.title_uz, "uz")
+                                                                : fixUzbekWords(blog?.title_ru, "ru")}
                                                 </h3>
                                                 {props.catId === "74" ?
                                                     <DownloadCertificateForm/>
@@ -125,12 +126,12 @@ const PageCom = (props) => {
                                                         dangerouslySetInnerHTML={{
                                                             __html:
                                                                 getCookie?.i18next === "en"
-                                                                    ? blog?.text_en
+                                                                    ? fixUzbekWords(blog?.text_en, "en")
                                                                     : getCookie?.i18next === "oz"
-                                                                        ? blog?.text_oz
+                                                                        ? toNewLatin(blog?.text_oz)
                                                                         : getCookie?.i18next === "uz"
-                                                                            ? blog?.text_uz
-                                                                            : blog?.text_ru,
+                                                                            ? fixUzbekWords(blog?.text_uz, "uz")
+                                                                            : fixUzbekWords(blog?.text_ru, "ru"),
                                                         }}
                                                         className={
                                                             selectFontBig
