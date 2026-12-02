@@ -1,6 +1,6 @@
 import React from 'react';
 // import TopBar from "../components/TopBar";
-import Navbar from "../components/Navbar/Navbar";
+import Header from "../components/Header/Header";
 import StartFooter from "../components/StartFooter";
 import BlogPagesCom from "../components/BlogPagesCom";
 import {useParams} from "react-router-dom";
@@ -10,7 +10,7 @@ const BlogPages = () => {
     return(
         <div>
             {/*<TopBar/>*/}
-            <Navbar/>
+            <Header/>
             <BlogPagesCom catId={catId}/>
             <StartFooter/>
         </div>

@@ -21,6 +21,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* Template style.css: body{overflow-x:hidden} body'ni scroll konteynerga aylantiradi va yangi
+ * header'ning position: sticky'si ishlamay qoladi. clip ham gorizontal toshishni kesadi, lekin scroll
+ * konteyner yaratmaydi (clip'ni bilmaydigan eski brauzerlarda hidden qoladi — header oddiy scroll bo'ladi). */
+html body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 .all-contrast{
   filter: grayscale(1);
 }

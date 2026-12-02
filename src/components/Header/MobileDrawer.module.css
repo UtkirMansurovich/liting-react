@@ -1,0 +1,212 @@
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  animation: slideIn var(--duration-base) var(--ease-standard);
+}
+
+/* Portal .all-contrast o'ramidan tashqarida — oq-qora rejimda filtr shu yerda qo'yiladi */
+:global(:root[data-contrast="bw"]) .drawer {
+  filter: grayscale(1);
+}
+
+.top {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--header-height);
+  padding: var(--space-2) var(--gutter);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.logo:hover,
+.logo:focus {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.logo img {
+  flex: 0 0 auto;
+  width: 48px;
+  height: auto;
+}
+
+.close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-link);
+}
+
+.logo:focus,
+.close:focus {
+  outline: none;
+}
+
+.logo:focus-visible,
+.close:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-md);
+}
+
+.body {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  min-height: 0;
+  gap: var(--space-6);
+  width: 100%;
+  /* Planshetda mazmun 720px ustunda, scroll esa butun kenglikda */
+  padding: var(--space-4) max(var(--gutter), calc((100% - 720px) / 2)) var(--space-10);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.menu {
+  border-top: 1px solid var(--color-border);
+}
+
+.card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-muted);
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+  text-transform: none;
+}
+
+.contacts {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.contactList,
+.socialList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactList li,
+.socialList li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contactLink svg {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+}
+
+.contactLink:hover,
+.contactLink:focus {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.socialList {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+  color: var(--color-heading);
+}
+
+.socialLink:hover,
+.socialLink:focus {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.contactLink:focus,
+.socialLink:focus {
+  outline: none;
+}
+
+.contactLink:focus-visible,
+.socialLink:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-md);
+}
+
+.socialLink:focus-visible {
+  border-radius: var(--radius-full);
+}
+
+/* Desktop'da menyu header'ning o'zida; oyna kengaytirilsa Header drawer'ni yopadi */
+@media (min-width: 1200px) {
+  .drawer {
+    display: none;
+  }
+}

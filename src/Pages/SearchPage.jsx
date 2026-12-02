@@ -1,5 +1,5 @@
 import React from 'react';
-import Navbar from '../components/Navbar/Navbar';
+import Header from "../components/Header/Header";
 import StartFooter from '../components/StartFooter';
 import SearchPageCom from '../components/SearchPageCom';
 
@@ -7,7 +7,7 @@ function SearchPage() {
   
   return (
     <div>
-        <Navbar/>
+        <Header/>
         <SearchPageCom/>
         <StartFooter/>
     </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import Navbar from '../components/Navbar/Navbar';
+import Header from "../components/Header/Header";
 import StartFooter from '../components/StartFooter';
 // import TopBar from '../components/TopBar';
 import PageCom from "../components/PageCom";
@@ -10,7 +10,7 @@ const Page = () => {
     return(
         <div>
             {/*<TopBar/>*/}
-            <Navbar/>
+            <Header/>
             <PageCom catId={catId} blogId={blogId}/>
             <StartFooter/>
         </div>

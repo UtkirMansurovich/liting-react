@@ -1,0 +1,60 @@
+/* Footer (template .bg-custom-black) va copyright orasidagi sertifikatlar qatori */
+.strip {
+  padding-block: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--color-bg-inverse);
+  font-family: var(--font-sans);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-8);
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-inverse-muted);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin: 0;
+  padding: var(--space-2);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-0); /* logotiplar to'q ko'k — oq fonda ko'rinadi */
+  list-style: none;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
