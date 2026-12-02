@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Corporate website of «ÖZLITINEFTGAZ» AJ (liting.uz) — a Vite + React 18 (react-router 6) SPA. All content comes from a separate backend (`https://api.liting.uz`, see `src/utills/constant.js`); this repo is frontend only and the backend must not be assumed changeable. Reply to the user in Uzbek (Latin).
 
+## Working rules (from the user)
+
+- **Do not check changes in the browser and do not run the build** (`npm start`/preview servers, the built-in browser, `npm run build`, `vite preview`) unless the user explicitly asks for it in that request. Verify by reading the code instead; the user tests in the browser and builds/deploys themself. Say in the reply what was not run.
+
 ## Commands
 
 - `npm start` — Vite dev server (port 3000, or `PORT` env; `.claude/launch.json` has a `liting-dev` preview config).
@@ -20,6 +24,8 @@ No CI. `build/` is uploaded by hand to the host (Apache, DirectAdmin, `public_ht
 - **Routing** (`src/App.jsx`): `/` Home, `/page/:catId` and `/blogs/:catId/:blogId` (both `Pages/Page.jsx` → `PageCom`), `/blogs/:catId` list, `/search`, `/quiz` (Jotform iframe). The menu comes from `/api/category/all/sort`; a category links to `/page/<id>` (single-text page, fetched with `?isText=true`) or `/blogs/<id>` (news list) depending on its type. The nested menu is rendered by four near-identical components `Navbar/NavbarChild → NavbarChildChild → NavChildChildChild → NavChildChildChildChild`.
 - **Global state** (`src/context.jsx`, `AppContext`): fetches menu, main slider, blog lists by hard-coded category ids (9, 56, 57 = training, 58 = partners), and holds the accessibility state (contrast mode, font size — CSS classes `all-contrast` / `fs-*`, persisted in localStorage). It also sets `document.title` from the `Title` translation.
 - **Styling** is the purchased HTML template, not React: Bootstrap, template CSS and a long chain of jQuery plugins are loaded globally as plain `<script>`/`<link>` tags from the root `index.html` / `public/assets/{css,js,plugins}`. `src/index.css` and inline styles add to it; antd and react-slick are also used in places. Changing layout usually means touching `public/assets/css/style.css` / `responsive.css`.
+- **Design system (redesign, new code)**: tokens in `src/styles/tokens.css` (CSS custom properties only — colors, `Inter Variable` font via `@fontsource-variable/inter`, type scale × `--font-scale`, spacing, radius, shadows, z-index, motion) and base components in `src/ui` (`Container`, `Section`, `SectionHeading`, `Button`, `Badge`, `Grid`, `Card`), styled with CSS Modules (`*.module.css`) that use only the tokens. New components set `font-family`, margins and colors explicitly because the template CSS styles bare `h1–h6`, `p`, `a`, `button`. Use `--color-brand-600` for text/buttons on white (5.1:1); the template orange `--color-brand-500` is 3.1:1 on white and is for decoration or dark backgrounds only. Accessibility state reaches the tokens through `<html data-contrast="bw">` and `data-font-scale="1|2|3"`, set by `useA11yAttributes` in `App.jsx`. Dev-only `/ui` route (`Pages/UiKit.jsx`, not in the production bundle) shows all tokens and components. The template's `html{overflow:hidden}` / `html.overflow` rules can stop `position: sticky` from working (seen on the `/ui` toolbar, not investigated further).
+- **Effects**: never pass an `async` function to `useEffect` — React 18 calls the returned Promise as cleanup and the whole app crashes when the effect re-runs. Wrap async work in an inner IIFE.
 - **Static (non-API) content** lives in `src/components/SliderData.js` (departments, chief engineers with long HTML bios) and `UsefulResourcesData.js`.
 - **Certificates**: `DownloadCertificateForm` looks up by PINFL (`/api/certificate/...`) and generates a PDF with jsPDF using DejaVu fonts (`utills/loadFonts.js`, `public/fonts`) so Uzbek letters render.
 

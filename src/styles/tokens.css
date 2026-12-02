@@ -1,0 +1,174 @@
+/*
+ * «ÖZLITINEFTGAZ» AJ — dizayn tokenlari.
+ *
+ * Yangi komponentlar (src/ui, keyingi bosqichlardagi sahifalar) ranglarni, shriftlarni,
+ * oraliqlarni FAQAT shu o'zgaruvchilardan oladi. Bu fayl faqat CSS o'zgaruvchilarini
+ * e'lon qiladi va hech qanday elementga uslub bermaydi, shuning uchun template CSS
+ * (Bootstrap, style.css) bilan yonma-yon xavfsiz ishlaydi.
+ *
+ * Rang kontrasti (WCAG): oq fonda matn uchun --color-text (19:1), --color-text-muted (5.7:1),
+ * --color-brand-600 (5.1:1). --color-brand-500 (asl template rangi) oq fonda faqat 3.1:1 —
+ * u matn uchun emas, bezak, katta raqamlar va to'q fon ustidagi aksent uchun.
+ *
+ * Breakpoint'lar (CSS o'zgaruvchisi media query ichida ishlamaydi, shu qiymatlar yoziladi;
+ * Bootstrap 4 bilan bir xil): sm 576px · md 768px · lg 992px · xl 1200px.
+ */
+
+:root {
+  /* ---------- Brend ---------- */
+  --color-brand-50: #fff4ee;
+  --color-brand-100: #ffe3d3;
+  --color-brand-200: #ffc2a1;
+  --color-brand-500: #fd5d14; /* template'ning asosiy apelsin rangi */
+  --color-brand-600: #c4410c; /* tugma foni, havola, matn ichidagi aksent */
+  --color-brand-700: #9a3209; /* hover / active */
+
+  --color-navy-950: #030e27; /* template'ning to'q ko'k rangi: header, footer, to'q bo'limlar */
+  --color-navy-900: #0b1a3a;
+  --color-navy-800: #15284f;
+
+  /* ---------- Neytral (ko'kka moyil kul rang) ---------- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f4f6f9;
+  --color-neutral-100: #e9edf2;
+  --color-neutral-200: #d5dbe3;
+  --color-neutral-300: #b6c0cc;
+  --color-neutral-500: #7a8595;
+  --color-neutral-600: #5b6778;
+  --color-neutral-700: #3e4859;
+  --color-neutral-900: #111827;
+
+  /* ---------- Holat ranglari ---------- */
+  --color-success: #1f7a4a;
+  --color-warning: #a86400;
+  --color-danger: #c62828;
+  --color-info: #1d5fa8;
+
+  /* ---------- Vazifa bo'yicha (komponentlar shularni ishlatadi) ---------- */
+  --color-bg: var(--color-neutral-0);
+  --color-bg-muted: var(--color-neutral-50);
+  --color-bg-inverse: var(--color-navy-950);
+  --color-surface: var(--color-neutral-0);
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-text: var(--color-neutral-900);
+  --color-text-muted: var(--color-neutral-600);
+  --color-text-inverse: var(--color-neutral-0);
+  --color-text-inverse-muted: #c3cad6;
+  --color-heading: var(--color-navy-950);
+  --color-accent: var(--color-brand-500);
+  --color-link: var(--color-brand-600);
+  --color-link-hover: var(--color-brand-700);
+  --color-action: var(--color-brand-600);
+  --color-action-hover: var(--color-brand-700);
+  --color-on-action: var(--color-neutral-0);
+  --color-focus: #1d5fa8;
+
+  /* ---------- Tipografiya ---------- */
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+  /* Kattalashtirish koeffitsienti: maxsus imkoniyatlar paneli (A / A / A) o'zgartiradi */
+  --font-scale: 1;
+
+  --text-xs: calc(0.75rem * var(--font-scale));    /* 12px — sana, teglar */
+  --text-sm: calc(0.875rem * var(--font-scale));   /* 14px — izoh, meta */
+  --text-md: calc(1rem * var(--font-scale));       /* 16px — asosiy matn */
+  --text-lg: calc(1.125rem * var(--font-scale));   /* 18px — lead */
+  --text-xl: calc(1.25rem * var(--font-scale));    /* 20px — kartochka sarlavhasi */
+  --text-2xl: calc(1.5rem * var(--font-scale));    /* 24px — h3 */
+  --text-3xl: calc(clamp(1.625rem, 1.2rem + 1.4vw, 2rem) * var(--font-scale));   /* h2 */
+  --text-4xl: calc(clamp(2rem, 1.3rem + 2.4vw, 2.75rem) * var(--font-scale));    /* sahifa h1 */
+  --text-5xl: calc(clamp(2.25rem, 1.2rem + 3.6vw, 3.5rem) * var(--font-scale));  /* bosh sahifa banneri */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-tight: -0.015em;
+  --tracking-wide: 0.08em; /* bosh harfli kichik yorliqlar (eyebrow) */
+
+  --measure: 68ch; /* uzun matn satri kengligi */
+
+  /* ---------- Oraliqlar (4px qadam) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 6rem); /* bo'limlar orasidagi vertikal masofa */
+
+  /* ---------- Joylashuv ---------- */
+  --container-max: 1200px;
+  --container-narrow: 820px; /* matnli sahifalar */
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --header-height: 72px;
+
+  /* ---------- Shakl ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(3, 14, 39, 0.06), 0 1px 3px rgba(3, 14, 39, 0.08);
+  --shadow-md: 0 4px 12px rgba(3, 14, 39, 0.08), 0 2px 4px rgba(3, 14, 39, 0.06);
+  --shadow-lg: 0 16px 40px rgba(3, 14, 39, 0.14);
+
+  --focus-ring: 0 0 0 3px var(--color-neutral-0), 0 0 0 5px var(--color-focus);
+
+  /* ---------- Harakat ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Qatlamlar ---------- */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* ---------- Maxsus imkoniyatlar: shrift kattaligi (App.jsx <html data-font-scale> ni qo'yadi) ---------- */
+:root[data-font-scale="2"] { --font-scale: 1.125; }
+:root[data-font-scale="3"] { --font-scale: 1.25; }
+
+/* ---------- Maxsus imkoniyatlar: oq-qora rejim (App.jsx <html data-contrast="bw"> ni qo'yadi) ----------
+ * Eski sahifalarga grayscale filtri (index.css .all-contrast) ta'sir qiladi; yangi komponentlar
+ * bundan tashqari kontrastni ham oshiradi: aksent qora, ikkinchi darajali matn to'qroq, chegaralar aniq. */
+:root[data-contrast="bw"] {
+  --color-accent: #000000;
+  --color-link: #000000;
+  --color-link-hover: #000000;
+  --color-action: #000000;
+  --color-action-hover: #333333;
+  --color-text: #000000;
+  --color-text-muted: #2b2b2b;
+  --color-heading: #000000;
+  --color-border: #555555;
+  --color-border-strong: #000000;
+  --color-bg-muted: #f2f2f2;
+  --color-bg-inverse: #000000;
+  --color-text-inverse-muted: #e6e6e6;
+  --color-focus: #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

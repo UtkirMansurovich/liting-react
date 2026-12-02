@@ -1,4 +1,5 @@
-import React, {useContext, useState} from 'react';
+import React, {lazy, Suspense, useContext, useState} from 'react';
+import {useA11yAttributes} from "./ui/useA11yAttributes";
 import Home from './Pages/Home';
 import { BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import Page from "./Pages/Page";
@@ -9,6 +10,9 @@ import StartFooter from "./components/StartFooter";
 import Navbar from "./components/Navbar/Navbar";
 import PreComLoader from "./components/PreComLoader";
 // import Preloader from "./components/Preloader";
+
+// Dizayn tizimi namunalari sahifasi (/ui) — faqat dev serverda; production bundle'ga kirmaydi.
+const UiKit = import.meta.env.DEV ? lazy(() => import("./Pages/UiKit")) : null;
 
 function QuizRedirect() {
     const [loading,setLoading] =useState(true)
@@ -33,7 +37,8 @@ function QuizRedirect() {
 
 }
 function App() {
-    const {selectContrast, searchItem} = useContext(AppContext);
+    const {selectContrast, selectFontSmall, selectFontBig} = useContext(AppContext);
+    useA11yAttributes({selectContrast, selectFontSmall, selectFontBig});
     // if(slider && slider.length > 0) {
         return (
           <div className={!selectContrast ? "all-contrast all-fontSize" : "all-fontSize"}>
@@ -46,6 +51,9 @@ function App() {
                 <Route exact path='/search' element={<SearchPage/>}/>
 
                   <Route exact path='/quiz' element={<QuizRedirect/>}/>
+                {UiKit && (
+                    <Route path='/ui' element={<Suspense fallback={null}><UiKit/></Suspense>}/>
+                )}
               </Routes>
             </Router>
           </div>

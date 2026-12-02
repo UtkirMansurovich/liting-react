@@ -1,0 +1,98 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px; /* barmoq bilan bosish uchun minimal balandlik */
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.button:hover,
+.button:focus {
+  text-decoration: none;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lg {
+  min-height: 52px;
+  padding-inline: var(--space-8);
+  font-size: var(--text-md);
+}
+
+.primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.primary:hover {
+  background: var(--color-action-hover);
+  color: var(--color-on-action);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+
+.secondary:hover {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-link);
+  padding-inline: var(--space-3);
+}
+
+.ghost:hover {
+  color: var(--color-link-hover);
+  background: var(--color-bg-muted);
+}
+
+/* To'q fon ustida (Section tone="inverse", banner) */
+.inverse {
+  background: transparent;
+  border-color: var(--color-neutral-0);
+  color: var(--color-neutral-0);
+}
+
+.inverse:hover {
+  background: var(--color-neutral-0);
+  color: var(--color-navy-950);
+}
+
+.icon {
+  display: inline-flex;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.button:hover .icon {
+  transform: translateX(3px);
+}
