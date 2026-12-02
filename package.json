@@ -2,6 +2,9 @@
   "name": "liting-react",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "antd": "^5.29.1",
     "axios": "^0.26.1",
