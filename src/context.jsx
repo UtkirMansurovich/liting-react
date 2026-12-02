@@ -181,16 +181,20 @@ const AppProvider = ({ children }) => {
   const { t } = useTranslation();
   const Title = (document.title = t("Title"));
 
-  useEffect(async () => {
+  // Effekt async bo'lmasligi kerak: React 18 qaytgan Promise'ni cleanup deb chaqiradi va
+  // effekt qayta ishlaganda (masalan, oq-qora rejim yoqilganda) butun ilova yiqiladi.
+  useEffect(() => {
     setSelectContrast(!localStorage.getItem("selectCont"));
-    navbarList();
-    await sliderImage();
-    callAllBlogs();
-    callLobor();
-    callTraining();
-    callPatrners();
+    (async () => {
+      navbarList();
+      await sliderImage();
+      callAllBlogs();
+      callLobor();
+      callTraining();
+      callPatrners();
+    })();
     document.addEventListener("keydown", keyPress);
-    return () => document.addEventListener("keydown", keyPress);
+    return () => document.removeEventListener("keydown", keyPress);
   }, [Title, keyPress, selectContrast]);
 
   const getCookie = Cookie.get();
