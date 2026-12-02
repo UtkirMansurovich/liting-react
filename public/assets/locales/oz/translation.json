@@ -3,6 +3,20 @@
   "TopBar": {
     "address": "Özbekiston, Toşkent, köç. T.Şevçenko, 2"
   },
+  "Header": {
+    "mainMenu": "Asosiy menyu",
+    "menu": "Menyu",
+    "closeMenu": "Menyuni yopiş",
+    "submenu": "{{name}}: içki menyu",
+    "language": "Til",
+    "accessibility": "Maxsus imkoniyatlar",
+    "closeSearch": "Qidiruvni yopiş",
+    "fontSmall": "Kiçik şrift",
+    "fontMedium": "Örta şrift",
+    "fontLarge": "Katta şrift",
+    "skipToContent": "Asosiy mazmunga ötiş",
+    "social": "Ijtimoiy tarmoqlar"
+  },
   "Contrast": {
     "contrast": "Kontrast",
     "standard": "Standart",
@@ -762,7 +776,8 @@
     "footerBelowCopyRight": "Mualliflik huquqi",
     "footerBelowText": "«ÖZLITINEFTGAZ» AJ",
     "footerBelowTextOne": "Barça huquqlar himoyalangan",
-    "footerBelowTextTwo": "Uşbu saytdan materiallarni nusxalaşda manbaga havola kerak"
+    "footerBelowTextTwo": "Uşbu saytdan materiallarni nusxalaşda manbaga havola kerak",
+    "certificates": "Sertifikatlar"
   },
   "BlogPageCom": {
     "home": "Boş sahifa",

@@ -3,6 +3,20 @@
   "TopBar": {
     "address": "Узбекистан, г.Ташкент, ул. Т.Шевченко, 2"
   },
+  "Header": {
+    "mainMenu": "Главное меню",
+    "menu": "Меню",
+    "closeMenu": "Закрыть меню",
+    "submenu": "{{name}}: подменю",
+    "language": "Язык",
+    "accessibility": "Специальные возможности",
+    "closeSearch": "Закрыть поиск",
+    "fontSmall": "Мелкий шрифт",
+    "fontMedium": "Средний шрифт",
+    "fontLarge": "Крупный шрифт",
+    "skipToContent": "Перейти к содержимому",
+    "social": "Социальные сети"
+  },
   "Contrast": {
     "contrast": "Контраст",
     "standard": "Стандартный",
@@ -762,7 +776,8 @@
     "footerBelowCopyRight": "Авторские права",
     "footerBelowText": "АО «ÖZLITINEFTGAZ»",
     "footerBelowTextOne": "Все права защищены",
-    "footerBelowTextTwo": "При копировании материалов сайта ссылка на источник обязательна"
+    "footerBelowTextTwo": "При копировании материалов сайта ссылка на источник обязательна",
+    "certificates": "Сертификаты"
     },
   "BlogPageCom": {
     "home": "Главная страница",

@@ -2,6 +2,7 @@ import React, {useContext} from "react";
 import { Link } from 'react-router-dom';
 import {useTranslation} from "react-i18next";
 import { AppContext } from "../context";
+import { FooterCertificates } from "./Certificates/FooterCertificates";
 
 const StartFooter = () => {
     const { t } = useTranslation();
@@ -109,6 +110,7 @@ const StartFooter = () => {
                 </div>
             </div>
         </footer>
+        <FooterCertificates/>
         <div className="copyright">
             <div className="container">
                 <div className="row">

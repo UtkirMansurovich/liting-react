@@ -1,0 +1,150 @@
+/* Rekursiv menyu (MenuTree.jsx). Template CSS bare ul/li/a/button'ga uslub beradi, shuning uchun
+   hamma narsa shu yerda aniq qo'yiladi. */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+}
+
+.list[hidden] {
+  display: none !important;
+}
+
+/* Ichki daraja: chap chiziq va siljish */
+.list .list {
+  margin-inline-start: var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.item {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  text-align: start;
+  text-decoration: none;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover,
+.link:focus {
+  color: var(--color-link);
+  text-decoration: none;
+  background: var(--color-bg-muted);
+}
+
+.link[aria-current="page"] {
+  color: var(--color-link);
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.parent {
+  font-weight: var(--weight-semibold);
+}
+
+.toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-link);
+  background: var(--color-bg-muted);
+}
+
+.link:focus,
+.toggle:focus {
+  outline: none;
+}
+
+.link:focus-visible,
+.toggle:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.chevron {
+  flex: 0 0 auto;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+[aria-expanded="true"] > .chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Mobil drawer: katta qatorlar (kamida 44 px) ---------- */
+.drawer .link {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-3);
+  font-size: var(--text-md);
+}
+
+.drawer .toggle {
+  width: 48px;
+  min-height: 48px;
+}
+
+.drawer[data-level="0"] > .item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawer[data-level="0"] > .item > .row > .link {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+}
+
+.drawer[data-level="0"] > .item > .row > .link[aria-current="page"],
+.drawer[data-level="0"] > .item > .row > .link:hover {
+  color: var(--color-link);
+}
+
+/* ---------- Desktop dropdown: ixcham ---------- */
+.dropdown .link {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.dropdown .toggle {
+  width: 40px;
+  min-height: 40px;
+}

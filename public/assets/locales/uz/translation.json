@@ -3,6 +3,20 @@
   "TopBar": {
     "address": "Узбекистон, Тошкент, кучаси. T.Şevçenko, 2"
   },
+  "Header": {
+    "mainMenu": "Асосий меню",
+    "menu": "Меню",
+    "closeMenu": "Менюни ёпиш",
+    "submenu": "{{name}}: ички меню",
+    "language": "Тил",
+    "accessibility": "Махсус имкониятлар",
+    "closeSearch": "Қидирувни ёпиш",
+    "fontSmall": "Кичик шрифт",
+    "fontMedium": "Ўрта шрифт",
+    "fontLarge": "Катта шрифт",
+    "skipToContent": "Асосий мазмунга ўтиш",
+    "social": "Ижтимоий тармоқлар"
+  },
   "Contrast": {
     "contrast": "Контраст",
     "standard": "Стандарт",
@@ -763,7 +777,8 @@
     "footerBelowCopyRight": "Муаллифлик ҳуқуқи",
     "footerBelowText": "«ÖZLITINEFTGAZ» АЖ",
     "footerBelowTextOne": "Барча ҳуқуқлар ҳимояланган",
-    "footerBelowTextTwo": "Ушбу сайтдан материалларни нусхалашда манбага ҳавола керак"
+    "footerBelowTextTwo": "Ушбу сайтдан материалларни нусхалашда манбага ҳавола керак",
+    "certificates": "Сертификатлар"
   },
   "BlogPageCom": {
     "home": "Бош саҳифа",

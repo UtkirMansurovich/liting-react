@@ -3,6 +3,20 @@
   "TopBar": {
     "address": "Uzbekistan, Tashkent, st. T.Shevchenko, 2"
   },
+  "Header": {
+    "mainMenu": "Main menu",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "submenu": "{{name}}: submenu",
+    "language": "Language",
+    "accessibility": "Accessibility",
+    "closeSearch": "Close search",
+    "fontSmall": "Small font",
+    "fontMedium": "Medium font",
+    "fontLarge": "Large font",
+    "skipToContent": "Skip to content",
+    "social": "Social networks"
+  },
   "Contrast": {
     "contrast": "Contrast",
     "standard": "Standard",
@@ -762,7 +776,8 @@
     "footerBelowCopyRight": "Copyright",
     "footerBelowText": "JSC «ÖZLITINEFTGAZ»",
     "footerBelowTextOne": "All rights reserved",
-    "footerBelowTextTwo": "When copying materials from this site link to the source is required"
+    "footerBelowTextTwo": "When copying materials from this site link to the source is required",
+    "certificates": "Certificates"
   },
   "BlogPageCom": {
     "home": "Main page",

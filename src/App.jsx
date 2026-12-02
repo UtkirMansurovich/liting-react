@@ -7,7 +7,7 @@ import BlogPages from "./Pages/BlogPages";
 import {AppContext} from "./context";
 import SearchPage from './Pages/SearchPage';
 import StartFooter from "./components/StartFooter";
-import Navbar from "./components/Navbar/Navbar";
+import Header from "./components/Header/Header";
 import PreComLoader from "./components/PreComLoader";
 // import Preloader from "./components/Preloader";
 
@@ -19,7 +19,7 @@ function QuizRedirect() {
 
     return (
         <div>
-            <Navbar />
+            <Header/>
             {loading && <PreComLoader/>}
             <div style={{width: "100%", height: '100%', position:'relative'}}>
                 <iframe

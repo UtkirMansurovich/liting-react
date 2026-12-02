@@ -1,5 +1,5 @@
 import React from "react";
-import Navbar from "../components/Navbar/Navbar";
+import Header from "../components/Header/Header";
 // import Preloader from "../components/Preloader";
 import TopBar from "../components/TopBar";
 import StartAbout from "../components/StartAbout/StartAbout";
@@ -31,7 +31,7 @@ const Home = () => {
   return (
     <div>
       {/*<TopBar />*/}
-      <Navbar />
+      <Header/>
       <StartBanner />
       <StartAbout />
       <StartOurCategory slidesOurCategory={SliderOurCategory} />

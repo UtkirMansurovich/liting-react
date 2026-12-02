@@ -1,0 +1,385 @@
+/* Sayt header'i. Desktop breakpoint — 1200px (Bootstrap xl): 7 ta yuqori menyu bandi undan torroqda sig'maydi. */
+
+.srOnly {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden].popover,
+[hidden].searchRow {
+  display: none !important;
+}
+
+/* ---------- «Asosiy mazmunga ötiş» ---------- */
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:hover {
+  color: var(--color-on-action);
+}
+
+.skip:focus {
+  transform: none;
+  outline: none;
+  box-shadow: var(--focus-ring);
+  color: var(--color-on-action);
+}
+
+.mainAnchor {
+  height: 0;
+  outline: none;
+}
+
+/* ---------- Yuqori ingichka qator (faqat desktop) ---------- */
+.topbar {
+  position: relative;
+  z-index: var(--z-dropdown); /* popover sticky header ustida ko'rinsin */
+  display: none;
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+.topbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 44px;
+}
+
+.topList,
+.socials {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topList li,
+.socials li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socials {
+  gap: var(--space-1);
+}
+
+.topLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  color: var(--color-text-inverse-muted);
+  text-decoration: none;
+}
+
+.topLink svg {
+  color: var(--color-accent);
+}
+
+.topLink:hover,
+.topLink:focus {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-text-inverse-muted);
+}
+
+.langSelect {
+  min-height: 32px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+
+.langSelect option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.langSelect:hover {
+  border-color: var(--color-text-inverse-muted);
+}
+
+.toolButton,
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.socialLink {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  color: var(--color-text-inverse-muted);
+}
+
+.toolButton:hover,
+.toolButton[aria-expanded="true"],
+.socialLink:hover,
+.socialLink:focus {
+  color: var(--color-text-inverse);
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.topLink:focus,
+.langSelect:focus,
+.toolButton:focus,
+.socialLink:focus {
+  outline: none;
+}
+
+/* To'q fonda ko'rinadigan fokus: oq ichki halqa + aksent tashqi */
+.topLink:focus-visible,
+.langSelect:focus-visible,
+.toolButton:focus-visible,
+.socialLink:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-text-inverse), 0 0 0 4px var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.popoverWrap {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: var(--z-dropdown);
+  box-sizing: border-box;
+  width: 320px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+}
+
+/* ---------- Asosiy qator (sticky) ---------- */
+/* Sticky ishlashi uchun src/index.css da body overflow-x: clip qilingan (template'ning hidden'i
+   body'ni scroll konteynerga aylantirib, sticky'ni buzardi). */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.header[data-scrolled] {
+  box-shadow: var(--shadow-md);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: var(--header-height);
+}
+
+.logo {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-block: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.logo:hover,
+.logo:focus {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.logo:focus {
+  outline: none;
+}
+
+.logo:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-md);
+}
+
+.logo img {
+  flex: 0 0 auto;
+  width: 48px;
+  height: auto;
+}
+
+.logoText {
+  overflow-wrap: anywhere;
+}
+
+.desktopNav {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.menuButton,
+.iconButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+.iconButton {
+  padding: 0;
+  border-color: transparent;
+}
+
+.menuButton:hover,
+.iconButton:hover {
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+
+.menuButton:focus,
+.iconButton:focus {
+  outline: none;
+}
+
+.menuButton:focus-visible,
+.iconButton:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Qidiruv qatori ---------- */
+.searchRow {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-muted);
+}
+
+.searchInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1200px) {
+  .topbar {
+    display: block;
+  }
+
+  .desktopNav {
+    display: flex;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .logo img {
+    width: 56px;
+  }
+
+  /* Desktop'da kompaniya nomi faqat ekran o'quvchi uchun (havola nomi) — joy menyuga */
+  .logoText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 374.98px) {
+  .menuButton span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .logoText {
+    font-size: var(--text-sm);
+  }
+}

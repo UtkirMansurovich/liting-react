@@ -162,7 +162,8 @@ const AppProvider = ({ children }) => {
   const clickFontMedium = () => {
     setSelectFontSmall(false);
     setSelectFrontBig(false);
-    var children = document.getElementById("alkash").children;
+    // #alkash faqat PageCom sahifasida bor; boshqa sahifalarda tugma xato bermasin
+    var children = document.getElementById("alkash")?.children ?? [];
     for (var i = 0; i < children.length; i++) {
       var child = children[i];
       child.style.cssText = "font-size: px !important;";
@@ -171,7 +172,8 @@ const AppProvider = ({ children }) => {
   const clickFontBig = () => {
     setSelectFontSmall(false);
     setSelectFrontBig(true);
-    var children = document.getElementById("alkash").children;
+    // #alkash faqat PageCom sahifasida bor; boshqa sahifalarda tugma xato bermasin
+    var children = document.getElementById("alkash")?.children ?? [];
     for (var i = 0; i < children.length; i++) {
       var child = children[i];
       child.style.cssText = "font-size: px !important;";
