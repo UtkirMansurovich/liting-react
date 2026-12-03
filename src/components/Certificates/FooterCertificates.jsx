@@ -5,9 +5,9 @@ import styles from "./FooterCertificates.module.css";
 
 // Sifat menejmenti sertifikatlari logotiplari (avval eski header'da edi).
 const CERTIFICATES = [
-    {src: "/assets/images/iqnet.png", alt: "IQNet", width: 300, height: 301},
-    {src: "/assets/images/stz.png", alt: "STZ", width: 1567, height: 1564},
-    {src: "/assets/images/russian.png", alt: "Russian Register — ISO 9001", width: 300, height: 300},
+    {src: "/assets/images/iqnet.png", alt: "IQNet", width: 263, height: 264},
+    {src: "/assets/images/stz.png", alt: "STZ", width: 264, height: 263},
+    {src: "/assets/images/russian.png", alt: "Russian Register — ISO 9001", width: 264, height: 264},
 ];
 
 /** Footer ostidagi «Sertifikatlar» qatori (dizayn tizimi tokenlari bilan). */

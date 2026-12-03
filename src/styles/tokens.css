@@ -3,15 +3,14 @@
  *
  * Yangi komponentlar (src/ui, keyingi bosqichlardagi sahifalar) ranglarni, shriftlarni,
  * oraliqlarni FAQAT shu o'zgaruvchilardan oladi. Bu fayl faqat CSS o'zgaruvchilarini
- * e'lon qiladi va hech qanday elementga uslub bermaydi, shuning uchun template CSS
- * (Bootstrap, style.css) bilan yonma-yon xavfsiz ishlaydi.
+ * e'lon qiladi; yalang'och teglarning bazaviy uslubi — src/styles/base.css, shriftlar — fonts.css.
  *
  * Rang kontrasti (WCAG): oq fonda matn uchun --color-text (19:1), --color-text-muted (5.7:1),
  * --color-brand-600 (5.1:1). --color-brand-500 (asl template rangi) oq fonda faqat 3.1:1 —
  * u matn uchun emas, bezak, katta raqamlar va to'q fon ustidagi aksent uchun.
  *
  * Breakpoint'lar (CSS o'zgaruvchisi media query ichida ishlamaydi, shu qiymatlar yoziladi;
- * Bootstrap 4 bilan bir xil): sm 576px · md 768px · lg 992px · xl 1200px.
+ * eski Bootstrap 4 bilan bir xil): sm 576px · md 768px · lg 992px · xl 1200px.
  */
 
 :root {
@@ -158,7 +157,7 @@
 :root[data-font-scale="3"] { --font-scale: 1.25; }
 
 /* ---------- Maxsus imkoniyatlar: oq-qora rejim (App.jsx <html data-contrast="bw"> ni qo'yadi) ----------
- * Eski sahifalarga grayscale filtri (index.css .all-contrast) ta'sir qiladi; yangi komponentlar
+ * App.jsx o'ramiga grayscale filtri (base.css .all-contrast) ta'sir qiladi; komponentlar
  * bundan tashqari kontrastni ham oshiradi: aksent qora, ikkinchi darajali matn to'qroq, chegaralar aniq. */
 :root[data-contrast="bw"] {
   --color-accent: #000000;

@@ -5,6 +5,7 @@ import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, Ske
 import {BASE_URL} from "../../utills/constant";
 import {useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
+import {useDocumentMeta} from "../../utills/useDocumentMeta";
 import {BlogCard} from "../Blog/BlogCard";
 import {PAGE_SIZE, readPage} from "../Blog/BlogList";
 import {SearchForm} from "../Header/Controls";
@@ -21,6 +22,8 @@ export default function SearchResults() {
     const keyword = (params.get("keyword") || "").trim();
     const page = readPage(params);
     const topRef = useRef(null);
+    // Qidiruv natijalari indekslanmaydi (robots.txt ham /search ni yopadi)
+    useDocumentMeta({title: keyword ? `${t("Search.search")}: ${keyword}` : t("Search.search"), noindex: true});
 
     const url = keyword
         ? `${BASE_URL}/api/blog/search?page=${page}&pageSize=${PAGE_SIZE}&keyword=${encodeURIComponent(keyword)}`

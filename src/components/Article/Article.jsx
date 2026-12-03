@@ -6,8 +6,9 @@ import {IconCalendar, IconEye} from "../../ui/icons";
 import {BASE_URL} from "../../utills/constant";
 import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
+import {useDocumentMeta} from "../../utills/useDocumentMeta";
 import {photoUrl} from "../Blog/BlogCard";
-import DownloadCertificateForm from "../DownloadCertificateForm";
+import CertificateSearch from "../CertificateSearch/CertificateSearch";
 import {categoryCrumbs, categoryName} from "./breadcrumbs";
 import styles from "./Article.module.css";
 
@@ -45,6 +46,15 @@ export default function Article({catId, blogId}) {
     const image = photoUrl(blog?.mainImage);
     const date = formatDate(blog?.publishDate);
     const showSubtitle = !isPost && blogTitle && normalize(blogTitle) !== normalize(category);
+    // newLatin.js katta matnda (base64 rasmli sahifalar) sekin — bir marta hisoblanadi
+    const html = pick(blog, "text", lang);
+
+    useDocumentMeta({
+        title: title || (notFound ? t("Common.notFound") : ""),
+        description: (isPost && pick(blog, "anons", lang)) || html,
+        image,
+        noindex: notFound || Boolean(error),
+    });
 
     return (
         <article className={styles.article}>
@@ -89,13 +99,13 @@ export default function Article({catId, blogId}) {
                     <>
                         {image && (
                             <figure className={styles.cover}>
-                                <img src={image} alt="" width="1200" height="675" decoding="async"/>
+                                <img src={image} alt="" width="1200" height="675" decoding="async" fetchpriority="high"/>
                             </figure>
                         )}
                         {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}
                         {String(catId) === CERTIFICATE_CATEGORY
-                            ? <div className={styles.certificate}><DownloadCertificateForm/></div>
-                            : <RichText html={pick(blog, "text", lang)} className={styles.content}/>}
+                            ? <CertificateSearch/>
+                            : <RichText html={html} className={styles.content}/>}
                     </>
                 )}
             </Container>

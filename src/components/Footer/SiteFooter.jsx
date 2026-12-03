@@ -36,7 +36,7 @@ export default function SiteFooter() {
             <Container className={styles.grid}>
                 <div className={styles.brand}>
                     <Link to="/" className={styles.logo}>
-                        <img src={LOGO_SRC} alt="" width="56" height="48" loading="lazy"/>
+                        <img src={LOGO_SRC} alt="" width="56" height="48" loading="lazy" decoding="async"/>
                         <span>{t("Title")}</span>
                     </Link>
                     <p className={styles.tagline}>{t("LoadingText.text")}</p>

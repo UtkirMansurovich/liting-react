@@ -71,7 +71,7 @@ export default function History() {
 
             <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${active}`} className={styles.panel}>
                 <div className={styles.media}>
-                    <img key={period.image} src={period.image} alt="" width="800" height="600" loading="lazy" decoding="async"/>
+                    <img key={period.image} src={period.image} alt="" width="500" height="460" loading="lazy" decoding="async"/>
                 </div>
                 <div className={styles.years}>
                     {period.years.map((year, i) => {

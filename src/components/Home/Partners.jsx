@@ -1,9 +1,11 @@
-import React, {useContext} from "react";
+import React, {useRef} from "react";
 import {useTranslation} from "react-i18next";
-import {AppContext} from "../../context";
 import {RichText, ScrollRow, Section, SectionHeading} from "../../ui";
 import {IconQuote} from "../../ui/icons";
+import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
+import {useFetch} from "../../utills/useFetch";
+import {useNearViewport} from "../../utills/useNearViewport";
 import {photoUrl} from "../Blog/BlogCard";
 import styles from "./Partners.module.css";
 
@@ -15,13 +17,18 @@ const initials = (name) => (name || "")
     .join("")
     .toUpperCase();
 
-/** «Bizning hamkorlarimiz»: /api/blog/all/58 — hamkor (ism, lavozim, rasm) va uning fikri. */
+/**
+ * «Bizning hamkorlarimiz»: /api/blog/all/58 — hamkor (ism, lavozim, rasm) va uning fikri.
+ * Ma'lumot bo'lim ekranga yaqinlashganda yuklanadi; yozuv bo'lmasa bo'lim ko'rsatilmaydi.
+ */
 export default function Partners() {
     const {t} = useTranslation();
     const lang = useLang();
-    const {partners} = useContext(AppContext);
-    const list = Array.isArray(partners) ? partners.filter(Boolean) : [];
-    if (!list.length) return null;
+    const sentinelRef = useRef(null);
+    const near = useNearViewport(sentinelRef);
+    const {data} = useFetch(near ? `${BASE_URL}/api/blog/all/58?isText=true` : null);
+    const list = Array.isArray(data?.object) ? data.object.filter(Boolean) : [];
+    if (!list.length) return near ? null : <div ref={sentinelRef} aria-hidden="true"/>;
 
     return (
         <Section tone="muted">
@@ -39,7 +46,7 @@ export default function Partners() {
                             </div>
                             <figcaption className={styles.author}>
                                 {image
-                                    ? <img src={image} alt="" width="64" height="64" loading="lazy" className={styles.avatar}/>
+                                    ? <img src={image} alt="" width="64" height="64" loading="lazy" decoding="async" className={styles.avatar}/>
                                     : <span className={styles.avatar} aria-hidden="true">{initials(name)}</span>}
                                 <span className={styles.who}>
                                     <span className={styles.name}>{name}</span>

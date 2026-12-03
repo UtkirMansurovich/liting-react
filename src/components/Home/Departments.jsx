@@ -2,11 +2,11 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import {Reveal, Section, SectionHeading} from "../../ui";
 import {pickStatic, useLang} from "../../utills/lang";
-import {SliderOurCategory} from "../SliderData";
+import {SliderOurCategory} from "./departmentsData";
 import {assetUrl, Stats} from "./Stats";
 import styles from "./Departments.module.css";
 
-/** «Bizning bo'limlarimiz»: bo'limlar to'ri (SliderData.js) va kompaniya raqamlari. */
+/** «Bizning bo'limlarimiz»: bo'limlar to'ri (departmentsData.js) va kompaniya raqamlari. */
 export default function Departments() {
     const {t} = useTranslation();
     const lang = useLang();

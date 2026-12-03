@@ -1,21 +1,20 @@
 import React, {Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import './i18next';
-import '@fontsource-variable/inter';
+import './styles/fonts.css';
 import './styles/tokens.css';
+import './styles/base.css';
 import './styles/motion.css';
-import './index.css';
 import App from './App';
 import {AppProvider} from "./context";
 
+// Tarjimalar (i18next-http-backend) kelguncha: useTranslation ishlatmaydigan oddiy ko'rsatkich (base.css .app-boot)
+const Boot = () => <div className="app-boot" role="status" aria-label="Loading"><span/></div>;
+
 createRoot(document.getElementById('root')).render(
-    <Suspense fallback={
-                    <div className="preloader">
-                        <img src="/assets/images/pre-loader-1.svg" alt="img"/>
-                    </div>
-                }>
+    <Suspense fallback={<Boot/>}>
         <AppProvider>
-            <App />
+            <App/>
         </AppProvider>
     </Suspense>
 );

@@ -75,3 +75,13 @@ export function Mentors() {
         </Section>
     );
 }
+
+/** Ikkala bo'lim birga: Home.jsx ularni (SliderData.js bilan) alohida chunk sifatida kech yuklaydi. */
+export default function PeopleSections() {
+    return (
+        <>
+            <ChiefEngineers/>
+            <Mentors/>
+        </>
+    );
+}

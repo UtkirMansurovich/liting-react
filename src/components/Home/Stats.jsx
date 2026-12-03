@@ -20,7 +20,7 @@ export function Stats({items, className = ""}) {
         <ul ref={ref} className={`${styles.stats} ${className}`}>
             {items.map(({icon, value, suffix = "", label}) => (
                 <Reveal as="li" key={label} className={styles.stat}>
-                    {icon && <img src={icon} alt="" width="48" height="48" loading="lazy" className={styles.icon}/>}
+                    {icon && <img src={icon} alt="" width="48" height="48" loading="lazy" decoding="async" className={styles.icon}/>}
                     <strong className={styles.value}>
                         <span className={styles.ghost} aria-hidden="true">{format(value)}{suffix}</span>
                         <span className={styles.count} aria-hidden="true">{format(Math.round(value * progress))}{suffix}</span>
