@@ -95,7 +95,8 @@
   line-height: var(--leading-snug);
   text-align: left;
   cursor: pointer;
-  transition: box-shadow var(--duration-base) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  transition: box-shadow var(--duration-base) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
 }
 
 .activity svg {
@@ -111,6 +112,17 @@
 
 .activity:hover svg {
   transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .activity:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.activity:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-fast);
 }
 
 .activity:focus {

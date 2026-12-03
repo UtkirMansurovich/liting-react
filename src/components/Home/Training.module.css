@@ -51,7 +51,17 @@
 .program:hover {
   border-color: var(--color-brand-500);
   background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
+}
+
+@media (hover: hover) {
+  .program:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.program:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-fast);
 }
 
 .program:focus {

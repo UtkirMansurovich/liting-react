@@ -72,7 +72,11 @@
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.close:active {
+  transform: scale(0.94);
 }
 
 .close:hover {

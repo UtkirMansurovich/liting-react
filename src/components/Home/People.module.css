@@ -31,7 +31,17 @@
 
 .interactive:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.interactive:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-fast);
 }
 
 .interactive:focus {

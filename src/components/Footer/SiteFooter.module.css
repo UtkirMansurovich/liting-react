@@ -167,6 +167,7 @@
   color: var(--color-text-inverse);
   text-decoration: none;
   overflow-wrap: anywhere;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .link:hover,

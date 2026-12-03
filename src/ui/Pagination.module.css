@@ -43,7 +43,13 @@
   color: var(--color-text);
   transition: background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+a.page:active,
+a.step:active {
+  transform: scale(var(--press-scale));
 }
 
 a.page:hover,
