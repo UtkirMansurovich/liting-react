@@ -33,9 +33,10 @@ export default function Partners() {
                     return (
                         <figure key={item.id} className={styles.card}>
                             <IconQuote size={28} className={styles.quoteIcon}/>
-                            <blockquote className={styles.quote}>
+                            {/* <blockquote> emas: template CSS blockquote va uning span'lariga qat'iy uslub beradi */}
+                            <div className={styles.quote}>
                                 <RichText html={pick(item, "text", lang)} className={styles.text}/>
-                            </blockquote>
+                            </div>
                             <figcaption className={styles.author}>
                                 {image
                                     ? <img src={image} alt="" width="64" height="64" loading="lazy" className={styles.avatar}/>

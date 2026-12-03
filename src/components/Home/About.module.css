@@ -63,6 +63,7 @@
 }
 
 .lead {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   max-width: var(--measure);
   margin: 0;
   font-size: var(--text-lg);
@@ -128,6 +129,7 @@
 }
 
 .modalBody p {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   margin: 0 0 var(--space-4);
   font-size: inherit;
   color: inherit;

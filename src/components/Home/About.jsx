@@ -27,7 +27,7 @@ export default function About() {
     const activity = ACTIVITIES.find((a) => a.buttonKey === open);
 
     return (
-        <Section className={styles.section}>
+        <Section>
             <div className={styles.layout}>
                 <figure className={styles.media}>
                     <img src="/assets/images/homepage-1/about.jpeg" alt="" width="800" height="1000" loading="lazy"

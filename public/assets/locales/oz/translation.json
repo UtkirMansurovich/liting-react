@@ -841,6 +841,7 @@
     "errorOccurred": "PDF yaratişda xatolik yuz berdi. Iltimos, qayta urinib köring."
   },
   "Common": {
+    "breadcrumb": "Siz şu yerdasiz",
     "close": "Yopiş",
     "loading": "Yuklanmoqda…",
     "error": "Maʼlumotlarni yuklab bölmadi. Sahifani yangilab köring.",

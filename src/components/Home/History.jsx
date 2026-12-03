@@ -50,7 +50,7 @@ export default function History() {
     const period = PERIODS[active];
 
     return (
-        <Section tone="inverse" className={styles.section}>
+        <Section tone="inverse">
             <SectionHeading title={t("StartHistory.ourHistory")} lead={t("StartHistory.title")}/>
 
             <div className={styles.video}>

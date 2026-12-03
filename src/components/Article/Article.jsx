@@ -1,0 +1,104 @@
+import React, {useContext} from "react";
+import {useTranslation} from "react-i18next";
+import {AppContext} from "../../context";
+import {Button, Container, EmptyState, PageHeader, RichText, Spinner} from "../../ui";
+import {IconCalendar, IconEye} from "../../ui/icons";
+import {BASE_URL} from "../../utills/constant";
+import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
+import {useFetch} from "../../utills/useFetch";
+import {photoUrl} from "../Blog/BlogCard";
+import DownloadCertificateForm from "../DownloadCertificateForm";
+import {categoryCrumbs, categoryName} from "./breadcrumbs";
+import styles from "./Article.module.css";
+
+// Shu kategoriya sahifasida matn o'rniga sertifikat qidirish formasi ko'rsatiladi
+const CERTIFICATE_CATEGORY = "74";
+
+const normalize = (s) => (s || "").replace(/\s+/g, " ").trim().toLowerCase();
+
+/**
+ * Bitta matnli sahifa yoki yangilik.
+ *   /page/:catId           → /api/blog/all/<catId>?isText=true dagi birinchi yozuv; h1 — kategoriya nomi
+ *   /blogs/:catId/:blogId  → /api/blog/one/<blogId>; h1 — yozuv sarlavhasi, sana va ko'rishlar soni
+ */
+export default function Article({catId, blogId}) {
+    const {t} = useTranslation();
+    const lang = useLang();
+    const {navParent} = useContext(AppContext);
+    const isPost = Boolean(blogId);
+
+    const url = isPost
+        ? `${BASE_URL}/api/blog/one/${encodeURIComponent(blogId)}`
+        : `${BASE_URL}/api/blog/all/${encodeURIComponent(catId)}?isText=true`;
+    const {data, loading, error} = useFetch(url);
+    const blog = isPost ? data?.object : data?.object?.[0];
+
+    const category = categoryName({navParent, categoryId: catId, lang, fromApi: pick(blog?.category, "name", lang)});
+    const blogTitle = pick(blog, "title", lang);
+    const title = isPost ? blogTitle : category;
+    const crumbs = categoryCrumbs({
+        navParent, categoryId: catId, lang, homeLabel: t("BlogPageCom.home"), fallbackName: category, linkLast: isPost,
+    });
+    if (isPost && blogTitle) crumbs.push({label: blogTitle});
+
+    const notFound = !loading && !error && !blog;
+    const image = photoUrl(blog?.mainImage);
+    const date = formatDate(blog?.publishDate);
+    const showSubtitle = !isPost && blogTitle && normalize(blogTitle) !== normalize(category);
+
+    return (
+        <article className={styles.article}>
+            <PageHeader
+                size="narrow"
+                crumbs={crumbs}
+                title={title || (notFound || error ? t("Common.notFound") : "")}
+                breadcrumbLabel={t("Common.breadcrumb")}
+                meta={isPost && blog && (
+                    <>
+                        {date && (
+                            <span className={styles.metaItem}>
+                                <IconCalendar/>
+                                <time dateTime={isoDate(blog.publishDate)}>{date}</time>
+                            </span>
+                        )}
+                        {blog.view_count != null && (
+                            <span className={styles.metaItem} title={t("Common.views")}>
+                                <IconEye/>
+                                <span className={styles.srOnly}>{t("Common.views")}:</span>
+                                {blog.view_count}
+                            </span>
+                        )}
+                    </>
+                )}
+            />
+
+            <Container size="narrow" className={styles.body}>
+                {loading && <Spinner minHeight="40vh"/>}
+
+                {!loading && error && (
+                    <EmptyState variant="error" title={t("Common.error")}
+                                action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
+                )}
+
+                {notFound && (
+                    <EmptyState variant="empty" title={t("Common.notFound")} text={t("Common.notFoundText")}
+                                action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
+                )}
+
+                {!loading && blog && (
+                    <>
+                        {image && (
+                            <figure className={styles.cover}>
+                                <img src={image} alt="" width="1200" height="675" decoding="async"/>
+                            </figure>
+                        )}
+                        {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}
+                        {String(catId) === CERTIFICATE_CATEGORY
+                            ? <div className={styles.certificate}><DownloadCertificateForm/></div>
+                            : <RichText html={pick(blog, "text", lang)} className={styles.content}/>}
+                    </>
+                )}
+            </Container>
+        </article>
+    );
+}

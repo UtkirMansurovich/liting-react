@@ -159,25 +159,15 @@ const AppProvider = ({ children }) => {
     setSelectFontSmall(true);
     setSelectFrontBig(false);
   };
+  // Shrift o'lchami tokenlar orqali ishlaydi (useA11yAttributes → <html data-font-scale>); API matnidagi
+  // inline font-size'larni RichText (ui/prepareHtml.js) o'zi olib tashlaydi.
   const clickFontMedium = () => {
     setSelectFontSmall(false);
     setSelectFrontBig(false);
-    // #alkash faqat PageCom sahifasida bor; boshqa sahifalarda tugma xato bermasin
-    var children = document.getElementById("alkash")?.children ?? [];
-    for (var i = 0; i < children.length; i++) {
-      var child = children[i];
-      child.style.cssText = "font-size: px !important;";
-    }
   };
   const clickFontBig = () => {
     setSelectFontSmall(false);
     setSelectFrontBig(true);
-    // #alkash faqat PageCom sahifasida bor; boshqa sahifalarda tugma xato bermasin
-    var children = document.getElementById("alkash")?.children ?? [];
-    for (var i = 0; i < children.length; i++) {
-      var child = children[i];
-      child.style.cssText = "font-size: px !important;";
-    }
   };
 
   const { t } = useTranslation();

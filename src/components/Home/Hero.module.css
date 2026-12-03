@@ -92,6 +92,7 @@
 }
 
 .text {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   max-width: 60ch;
   margin: 0;
   font-size: var(--text-lg);
@@ -143,6 +144,7 @@
 }
 
 .tagline {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   margin: 0;
   font-size: var(--text-sm);
   letter-spacing: var(--tracking-wide);

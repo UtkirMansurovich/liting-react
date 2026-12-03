@@ -1,20 +1,16 @@
-import React from 'react';
-import Header from "../components/Header/Header";
-import StartFooter from '../components/StartFooter';
-// import TopBar from '../components/TopBar';
-import PageCom from "../components/PageCom";
+import React from "react";
 import {useParams} from "react-router-dom";
+import PageLayout from "../components/Layout/PageLayout";
+import Article from "../components/Article/Article";
 
+/** /page/:catId (matnli sahifa) va /blogs/:catId/:blogId (yangilik). */
 const Page = () => {
-    const {blogId,catId}=useParams();
-    return(
-        <div>
-            {/*<TopBar/>*/}
-            <Header/>
-            <PageCom catId={catId} blogId={blogId}/>
-            <StartFooter/>
-        </div>
-    )
-}
+    const {blogId, catId} = useParams();
+    return (
+        <PageLayout>
+            <Article key={`${catId}/${blogId || ""}`} catId={catId} blogId={blogId}/>
+        </PageLayout>
+    );
+};
 
-export default Page
+export default Page;

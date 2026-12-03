@@ -32,7 +32,7 @@ export function Pagination({page, pageCount, hrefFor, className = ""}) {
     return (
         <nav className={`${styles.nav} ${className}`} aria-label={t("Pagination.label")}>
             <ul className={styles.list}>
-                <li className={styles.edge}>
+                <li>
                     {current > 0
                         ? <Link to={hrefFor(current - 1)} className={styles.step} rel="prev">
                             <IconChevronLeft size={18}/><span className={styles.stepText}>{t("Pagination.previous")}</span>
@@ -42,7 +42,7 @@ export function Pagination({page, pageCount, hrefFor, className = ""}) {
                         </span>}
                 </li>
                 {pageItems(current, pageCount).map((item) => (
-                    <li key={item} className={typeof item === "string" ? styles.gapItem : undefined}>
+                    <li key={item}>
                         {typeof item === "string"
                             ? <span className={styles.gap} aria-hidden="true">…</span>
                             : item === current
@@ -52,7 +52,7 @@ export function Pagination({page, pageCount, hrefFor, className = ""}) {
                                         aria-label={t("Pagination.page", {n: item + 1})}>{item + 1}</Link>}
                     </li>
                 ))}
-                <li className={styles.edge}>
+                <li>
                     {current < pageCount - 1
                         ? <Link to={hrefFor(current + 1)} className={styles.step} rel="next">
                             <span className={styles.stepText}>{t("Pagination.next")}</span><IconChevronRight size={18}/>

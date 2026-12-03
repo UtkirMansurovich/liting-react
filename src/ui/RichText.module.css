@@ -113,11 +113,29 @@
 }
 
 .prose blockquote {
+  display: block; /* template: blockquote { display: flex } */
   margin: var(--space-6) 0;
   padding: var(--space-4) var(--space-5);
   border-left: 4px solid var(--color-accent);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--color-bg-muted);
+}
+
+/* template: blockquote span { 50×50 ramka } — API matnidagi span'lar oddiy matn bo'lib qolsin */
+.prose blockquote span {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+.prose blockquote p {
+  font-style: normal;
+  font-weight: inherit;
+  margin: 0 0 var(--space-3);
 }
 
 .prose hr {

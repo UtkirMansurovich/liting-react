@@ -59,6 +59,7 @@
 }
 
 .tagline {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   margin: 0;
   color: var(--color-text-inverse-muted);
 }
@@ -245,6 +246,7 @@
 }
 
 .bottomInner p {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   margin: 0;
   color: inherit;
   font-size: inherit;

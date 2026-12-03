@@ -1,0 +1,21 @@
+.frame {
+  position: relative;
+  width: 100%;
+}
+
+.iframe {
+  display: block;
+  width: 100%;
+  height: 2500px;
+  border: none;
+}
+
+/* Jotform sahifasining pastki yozuvini yopadi (avvalgidek) */
+.cover {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 70px;
+  background-color: #f3f3fe;
+}

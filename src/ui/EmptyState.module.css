@@ -37,6 +37,7 @@
 }
 
 .text {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   margin: 0;
   font-size: var(--text-md);
   line-height: var(--leading-normal);

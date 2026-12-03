@@ -1,4 +1,4 @@
-import React, {useContext, useId, useState} from "react";
+import React, {useContext, useEffect, useId, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
@@ -12,12 +12,14 @@ export const LANGUAGES = [
     {code: "en", label: "English"},
 ];
 
-/** Sayt bo'yicha qidiruv → /search?page=0&keyword=… */
-export function SearchForm({onDone, autoFocus = false}) {
+/** Sayt bo'yicha qidiruv → /search?page=0&keyword=…  (defaultValue — /search sahifasida joriy so'rov) */
+export function SearchForm({onDone, autoFocus = false, defaultValue = ""}) {
     const {t} = useTranslation();
     const navigate = useNavigate();
     const inputId = useId();
-    const [keyword, setKeyword] = useState("");
+    const [keyword, setKeyword] = useState(defaultValue);
+
+    useEffect(() => setKeyword(defaultValue), [defaultValue]);
 
     const submit = (e) => {
         e.preventDefault();
