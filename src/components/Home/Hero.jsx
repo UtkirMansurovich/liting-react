@@ -16,6 +16,8 @@ const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion:
  * Slaydlar ustma-ust turadi va almashadi (react-slick'siz). Avtomatik aylanish: 8 s, sichqoncha ustida
  * yoki fokus ichida bo'lsa to'xtaydi, «pauza» tugmasi bor, prefers-reduced-motion'da o'chiq.
  * Faol bo'lmagan slaydlar visibility: hidden — Tab va ekran o'quvchi ularni o'tkazib yuboradi.
+ * Harakat (CSS): slaydlar crossfade, rasm sekin yaqinlashadi, faol slayd matni pastdan ketma-ket chiqadi,
+ * avtoaylanish paytida faol nuqtada progress chizig'i to'ladi (data-autoplay, --hero-interval).
  */
 export default function Hero() {
     const {t} = useTranslation();
@@ -46,6 +48,8 @@ export default function Hero() {
 
     return (
         <section className={styles.hero} aria-roledescription="carousel" aria-label={t("Title")}
+                 data-autoplay={(playing && !hovered && count > 1) || undefined}
+                 style={{"--hero-interval": `${INTERVAL}ms`}}
                  onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
                  onFocus={() => setHovered(true)} onBlur={onBlur}>
             <div className={styles.slides} aria-live={playing && !hovered ? "off" : "polite"}>
