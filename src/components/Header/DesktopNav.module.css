@@ -117,6 +117,10 @@
   box-shadow: var(--shadow-lg);
 }
 
+.panel:not([hidden]) {
+  animation: menuIn var(--duration-base) var(--ease-out);
+}
+
 .panel[hidden] {
   display: none !important;
 }
@@ -136,4 +140,13 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-2);
+}
+
+/* Ochilish: yuqoridan biroz tushib paydo bo'ladi (faqat transform/opacity). Yopilish darhol —
+   menyular uchun odatiy xulq, sichqoncha bo'limlar orasida yurganda panel «sudralmaydi». */
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--menu-offset));
+  }
 }

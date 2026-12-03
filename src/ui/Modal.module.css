@@ -9,7 +9,13 @@
   background: rgba(3, 14, 39, 0.6);
   backdrop-filter: blur(4px);
   font-family: var(--font-sans);
-  animation: fade var(--duration-base) var(--ease-standard);
+  animation: fade var(--duration-base) var(--ease-out);
+}
+
+/* Yopilish (usePresence: EXIT_MS = --duration-exit) */
+.closing {
+  pointer-events: none;
+  animation: fadeOut var(--duration-exit) var(--ease-in) forwards;
 }
 
 /* Portal .all-contrast'dan tashqarida: oq-qora rejim filtrini shu yerda qo'llaymiz */
@@ -29,7 +35,11 @@
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   outline: none;
-  animation: rise var(--duration-base) var(--ease-standard);
+  animation: rise var(--duration-slow) var(--ease-out);
+}
+
+.closing .panel {
+  animation: sink var(--duration-exit) var(--ease-in) forwards;
 }
 
 .md {
@@ -129,6 +139,60 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(var(--reveal-distance)) scale(0.98);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sink {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--reveal-distance) / 2)) scale(0.98);
+  }
+}
+
+/* Oq-qora rejimda oyna siljimaydi va kichraymaydi — faqat qisqa paydo bo'lish */
+:global(:root[data-contrast="bw"]) .panel {
+  animation-name: fade;
+}
+
+/* Mobil: pastdan chiqadigan varaq (bottom sheet) */
+@media (max-width: 575.98px) {
+  .panel {
+    animation-name: sheetIn;
+  }
+
+  .closing .panel {
+    animation-name: sheetOut;
+  }
+
+  :global(:root[data-contrast="bw"]) .panel {
+    animation-name: fade;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+@keyframes sheetOut {
+  to {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    animation: none;
   }
 }

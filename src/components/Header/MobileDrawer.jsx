@@ -6,6 +6,7 @@ import {MenuList} from "./MenuTree";
 import {A11yControls, LanguageButtons, SearchForm} from "./Controls";
 import {ContactLinks, LOGO_SRC, SocialLinks} from "./siteInfo";
 import {IconClose} from "./icons";
+import {usePresence} from "../../ui/motion";
 import styles from "./MobileDrawer.module.css";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -14,7 +15,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Mobil/planshet menyusi: to'liq ekranli dialog. document.body'ga portal qilinadi — oq-qora rejimdagi
  * .all-contrast (filter) ichida position: fixed ekranga emas, o'ramga nisbatan joylashib qolardi.
  * Ochiq paytda: orqa fon scroll bo'lmaydi, Tab dialog ichida aylanadi, Escape yopadi, fokus
- * hamburger tugmasiga qaytadi.
+ * hamburger tugmasiga qaytadi. O'ngdan kirib, o'ngga chiqib yopiladi (usePresence).
  */
 export function MobileDrawer({id, open, onClose, onNavigate, items, lang, returnFocusRef}) {
     const {t} = useTranslation();
@@ -22,6 +23,7 @@ export function MobileDrawer({id, open, onClose, onNavigate, items, lang, return
     const closeRef = useRef(null);
     const onCloseRef = useRef(onClose);
     onCloseRef.current = onClose;
+    const {mounted, closing} = usePresence(open);
 
     useEffect(() => {
         if (!open) return undefined;
@@ -63,10 +65,11 @@ export function MobileDrawer({id, open, onClose, onNavigate, items, lang, return
         };
     }, [open, returnFocusRef]);
 
-    if (!open) return null;
+    if (!mounted) return null;
 
     return createPortal(
-        <div id={id} ref={panelRef} className={styles.drawer} role="dialog" aria-modal="true" aria-label={t("Header.menu")}>
+        <div id={id} ref={panelRef} className={`${styles.drawer} ${closing ? styles.closing : ""}`} role="dialog"
+             aria-modal="true" aria-label={t("Header.menu")} aria-hidden={closing || undefined}>
             <div className={styles.top}>
                 <Link to="/" className={styles.logo} onClick={onNavigate}>
                     <img src={LOGO_SRC} alt="" width="48" height="41"/>

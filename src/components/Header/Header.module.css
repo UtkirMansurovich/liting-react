@@ -17,6 +17,15 @@
   display: none !important;
 }
 
+.popover:not([hidden]) {
+  animation: menuIn var(--duration-base) var(--ease-out);
+}
+
+/* Qidiruv qatori: mazmuni paydo bo'ladi (balandlik animatsiya qilinmaydi) */
+.searchRow:not([hidden]) > * {
+  animation: menuIn var(--duration-base) var(--ease-out);
+}
+
 /* ---------- «Asosiy mazmunga ötiş» ---------- */
 .skip {
   position: absolute;
@@ -381,5 +390,14 @@
 
   .logoText {
     font-size: var(--text-sm);
+  }
+}
+
+/* Ochilish: yuqoridan biroz tushib paydo bo'ladi (faqat transform/opacity). Yopilish darhol —
+   menyular uchun odatiy xulq, sichqoncha bo'limlar orasida yurganda panel «sudralmaydi». */
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--menu-offset));
   }
 }
