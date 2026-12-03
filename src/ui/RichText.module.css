@@ -1,5 +1,5 @@
 /* API HTML matni uchun tipografiya. Template CSS yalang'och p/h/a/table'ga uslub beradi, shuning uchun
- * hamma narsa .prose ichida aniq yoziladi. Inline style'dagi o'lchamlar richText.js'da olib tashlangan. */
+ * hamma narsa .prose ichida aniq yoziladi. Inline style'dagi o'lchamlar prepareHtml.js'da olib tashlangan. */
 
 .prose {
   min-width: 0;
