@@ -29,7 +29,8 @@
   text-align: center;
   text-decoration: none;
   transition: box-shadow var(--duration-base) var(--ease-standard),
-    border-color var(--duration-base) var(--ease-standard);
+    border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
 }
 
 .link:hover,
@@ -38,6 +39,17 @@
   box-shadow: var(--shadow-md);
   color: var(--color-link);
   text-decoration: none;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.link:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-fast);
 }
 
 .link:focus {

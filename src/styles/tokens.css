@@ -131,7 +131,19 @@
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 400ms;
+  --duration-reveal: 600ms;   /* scroll'da paydo bo'lish, Hero matni */
+  --duration-count: 1400ms;   /* Stats raqamlari sanog'i (JS o'qiydi) */
+  --duration-exit: 200ms;     /* Modal/drawer yopilishi (ui/motion.js EXIT_MS bilan bir xil) */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);  /* kirish: tez boshlanib, yumshoq to'xtaydi */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);      /* chiqish (yopilish) */
+
+  /* Harakat masofalari: faqat transform/opacity animatsiya qilinadi (CLS yo'q) */
+  --reveal-distance: 16px;    /* paydo bo'layotgan blok pastdan shuncha ko'tariladi */
+  --stagger-step: 70ms;       /* bir vaqtda ko'ringan elementlar orasidagi kechikish */
+  --hover-lift: -3px;         /* kartochka hover'da ko'tarilishi (translateY) */
+  --press-scale: 0.98;        /* bosilgan (:active) tugma/kartochka */
+  --menu-offset: -6px;        /* dropdown/popover ochilganda yuqoridan siljishi */
 
   /* ---------- Qatlamlar ---------- */
   --z-header: 100;
@@ -163,6 +175,17 @@
   --color-bg-inverse: #000000;
   --color-text-inverse-muted: #e6e6e6;
   --color-focus: #000000;
+
+  /* Oq-qora (zaif ko'ruvchilar uchun) rejimda harakat chalg'itmasin: siljish va sanoq yo'q,
+     rang/soya o'tishlari qoladi (holat o'zgargani ko'rinsin). */
+  --duration-reveal: 0ms;
+  --duration-count: 0ms;
+  --duration-exit: 0ms;
+  --reveal-distance: 0px;
+  --stagger-step: 0ms;
+  --hover-lift: 0px;
+  --press-scale: 1;
+  --menu-offset: 0px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -170,5 +193,13 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-slow: 0ms;
+    --duration-reveal: 0ms;
+    --duration-count: 0ms;
+    --duration-exit: 0ms;
+    --reveal-distance: 0px;
+    --stagger-step: 0ms;
+    --hover-lift: 0px;
+    --press-scale: 1;
+    --menu-offset: 0px;
   }
 }

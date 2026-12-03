@@ -2,6 +2,7 @@ import React, {useEffect, useId, useRef} from "react";
 import {createPortal} from "react-dom";
 import {useTranslation} from "react-i18next";
 import {IconClose} from "./icons";
+import {usePresence} from "./motion";
 import styles from "./Modal.module.css";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -13,6 +14,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Ochiq paytda: orqa fon aylanmaydi, Tab oyna ichida aylanadi, Escape va fonga bosish yopadi,
  * yopilganda fokus oynani ochgan elementga qaytadi.
  *   title — oyna sarlavhasi (aria-labelledby); size: "md" | "lg"
+ * Ochilish va yopilish animatsiyali (usePresence): yopilayotganda oyna yana EXIT_MS DOM'da qoladi,
+ * oxirgi sarlavha va mazmun saqlanadi (chaqiruvchi ularni null qilsa ham bo'sh oyna ko'rinmaydi).
  */
 export function Modal({open, onClose, title, size = "lg", children}) {
     const {t} = useTranslation();
@@ -20,6 +23,10 @@ export function Modal({open, onClose, title, size = "lg", children}) {
     const panelRef = useRef(null);
     const onCloseRef = useRef(onClose);
     onCloseRef.current = onClose;
+    const {mounted, closing} = usePresence(open);
+    const last = useRef({title, children});
+    if (open) last.current = {title, children};
+    const shown = open ? {title, children} : last.current;
 
     useEffect(() => {
         if (!open) return undefined;
@@ -63,19 +70,20 @@ export function Modal({open, onClose, title, size = "lg", children}) {
         };
     }, [open]);
 
-    if (!open) return null;
+    if (!mounted) return null;
 
     return createPortal(
-        <div className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+        <div className={`${styles.overlay} ${closing ? styles.closing : ""}`} aria-hidden={closing || undefined}
+             onMouseDown={(e) => !closing && e.target === e.currentTarget && onClose()}>
             <div ref={panelRef} className={`${styles.panel} ${size === "md" ? styles.md : ""}`} role="dialog"
-                 aria-modal="true" aria-labelledby={title ? titleId : undefined} tabIndex={-1}>
+                 aria-modal="true" aria-labelledby={shown.title ? titleId : undefined} tabIndex={-1}>
                 <div className={styles.head}>
-                    {title && <h2 id={titleId} className={styles.title}>{title}</h2>}
+                    {shown.title && <h2 id={titleId} className={styles.title}>{shown.title}</h2>}
                     <button type="button" className={styles.close} onClick={onClose} aria-label={t("Common.close")}>
                         <IconClose/>
                     </button>
                 </div>
-                <div className={styles.body}>{children}</div>
+                <div className={styles.body}>{shown.children}</div>
             </div>
         </div>,
         document.body

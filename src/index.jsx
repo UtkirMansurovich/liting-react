@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import './i18next';
 import '@fontsource-variable/inter';
 import './styles/tokens.css';
+import './styles/motion.css';
 import './index.css';
 import App from './App';
 import {AppProvider} from "./context";

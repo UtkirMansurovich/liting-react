@@ -1,6 +1,7 @@
 import React, {Children, useCallback, useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {IconArrowLeft, IconArrowRight} from "./icons";
+import {useReveal} from "./motion";
 import styles from "./ScrollRow.module.css";
 
 /**
@@ -14,6 +15,8 @@ export function ScrollRow({label, size = "md", footer, children, className = ""}
     const {t} = useTranslation();
     const trackRef = useRef(null);
     const [edges, setEdges] = useState({start: true, end: true});
+    // Qator butunligicha paydo bo'ladi: yon tomonga surilgan kartochkalar track ichida kesilgan, ular alohida kuzatilmaydi
+    const revealRef = useReveal();
 
     const update = useCallback(() => {
         const el = trackRef.current;
@@ -46,7 +49,7 @@ export function ScrollRow({label, size = "md", footer, children, className = ""}
     const scrollable = !(edges.start && edges.end);
 
     return (
-        <div className={`${styles.root} ${styles[size] || ""} ${className}`}>
+        <div ref={revealRef} className={`${styles.root} ${styles[size] || ""} ${className}`}>
             <ul ref={trackRef} className={styles.track} aria-label={label}>
                 {items.map((child, index) => (
                     <li key={child.key ?? index} className={styles.item}>{child}</li>

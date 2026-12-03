@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {Section, SectionHeading} from "../../ui";
+import {Reveal, Section, SectionHeading} from "../../ui";
 import {IconExternal} from "../../ui/icons";
 import {pickStatic, useLang} from "../../utills/lang";
 import {UsefulResourcesData} from "../UsefulResourcesData";
@@ -15,7 +15,7 @@ export default function UsefulLinks() {
             <SectionHeading title={t("UsefulResources.title")}/>
             <ul className={styles.grid}>
                 {UsefulResourcesData.map((item) => (
-                    <li key={item.id} className={styles.item}>
+                    <Reveal as="li" key={item.id} className={styles.item}>
                         <a href={pickStatic(item, "link", lang)} className={styles.link} target="_blank" rel="noopener noreferrer">
                             <span className={styles.logo}>
                                 <img src={item.logo} alt="" loading="lazy" decoding="async"/>
@@ -23,7 +23,7 @@ export default function UsefulLinks() {
                             <span className={styles.name}>{pickStatic(item, "name", lang)}</span>
                             <IconExternal className={styles.external}/>
                         </a>
-                    </li>
+                    </Reveal>
                 ))}
             </ul>
         </Section>

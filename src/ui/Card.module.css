@@ -16,11 +16,37 @@
 
 .interactive:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+}
+
+/* Ko'tarilish faqat sichqonchali qurilmada (sensorli ekranda hover «yopishib» qolmasin) */
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.interactive:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-fast);
 }
 
 .interactive:focus-within {
   box-shadow: var(--focus-ring);
+}
+
+/* :has() bor brauzerda halqa faqat klaviatura fokusida (sichqoncha bilan bosilganda emas) */
+@supports selector(:has(*)) {
+  .interactive:focus-within {
+    box-shadow: none;
+  }
+
+  .interactive:hover:focus-within {
+    box-shadow: var(--shadow-md);
+  }
+
+  .interactive:has(:focus-visible) {
+    box-shadow: var(--focus-ring);
+  }
 }
 
 .media {

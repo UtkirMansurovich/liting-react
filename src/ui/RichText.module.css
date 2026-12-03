@@ -70,12 +70,16 @@
 .prose a {
   color: var(--color-link);
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 2px;
   overflow-wrap: anywhere;
+  transition: color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-fast) var(--ease-standard);
 }
 
 .prose a:hover {
   color: var(--color-link-hover);
+  text-decoration-color: currentColor;
 }
 
 .prose a:focus-visible {

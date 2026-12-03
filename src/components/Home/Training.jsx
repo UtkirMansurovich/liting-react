@@ -1,7 +1,7 @@
 import React, {useContext, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
-import {Button, Modal, RichText, Section, SectionHeading} from "../../ui";
+import {Button, Modal, Reveal, RichText, Section, SectionHeading} from "../../ui";
 import {IconArrowRight, IconPlay} from "../../ui/icons";
 import {pick, useLang} from "../../utills/lang";
 import iconWoman from "../../images/icon_woman.png";
@@ -46,7 +46,7 @@ export default function Training() {
 
             <ul className={styles.grid}>
                 {PROGRAMS.map((p) => (
-                    <li key={p.id}>
+                    <Reveal as="li" key={p.id}>
                         <button type="button" className={styles.program} aria-haspopup="dialog" onClick={() => setOpenId(p.id)}>
                             <span className={styles.icon}><img src={p.icon} alt="" width="40" height="40"/></span>
                             <span className={styles.text}>
@@ -55,7 +55,7 @@ export default function Training() {
                             </span>
                             <IconArrowRight size={18} className={styles.arrow}/>
                         </button>
-                    </li>
+                    </Reveal>
                 ))}
             </ul>
 

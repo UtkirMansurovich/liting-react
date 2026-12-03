@@ -7,6 +7,18 @@
   }
 }
 
+@keyframes slideOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
 .drawer {
   position: fixed;
   inset: 0;
@@ -16,7 +28,24 @@
   background: var(--color-bg);
   font-family: var(--font-sans);
   color: var(--color-text);
-  animation: slideIn var(--duration-base) var(--ease-standard);
+  animation: slideIn var(--duration-slow) var(--ease-out);
+}
+
+/* Yopilish (usePresence: EXIT_MS = --duration-exit) */
+.closing {
+  pointer-events: none;
+  animation: slideOut var(--duration-exit) var(--ease-in) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    animation: none;
+  }
+}
+
+/* Oq-qora rejim: butun ekranni suruvchi harakat o'rniga qisqa paydo bo'lish */
+:global(:root[data-contrast="bw"]) .drawer {
+  animation: fadeIn var(--duration-fast) linear;
 }
 
 /* Portal .all-contrast o'ramidan tashqarida — oq-qora rejimda filtr shu yerda qo'yiladi */

@@ -1,7 +1,7 @@
 import React, {useContext} from "react";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
-import {Button, Container, EmptyState, PageHeader, RichText, Spinner} from "../../ui";
+import {Button, Container, EmptyState, PageHeader, RichText, SkeletonArticle} from "../../ui";
 import {IconCalendar, IconEye} from "../../ui/icons";
 import {BASE_URL} from "../../utills/constant";
 import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
@@ -73,7 +73,7 @@ export default function Article({catId, blogId}) {
             />
 
             <Container size="narrow" className={styles.body}>
-                {loading && <Spinner minHeight="40vh"/>}
+                {loading && <SkeletonArticle cover={isPost} coverClassName={styles.coverSkeleton}/>}
 
                 {!loading && error && (
                     <EmptyState variant="error" title={t("Common.error")}

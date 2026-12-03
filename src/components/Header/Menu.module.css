@@ -12,6 +12,11 @@
   display: none !important;
 }
 
+/* Accordion: ochilgan ichki ro'yxat yumshoq paydo bo'ladi */
+.list .list:not([hidden]) {
+  animation: menuIn var(--duration-base) var(--ease-out);
+}
+
 /* Ichki daraja: chap chiziq va siljish */
 .list .list {
   margin-inline-start: var(--space-3);
@@ -147,4 +152,13 @@
 .dropdown .toggle {
   width: 40px;
   min-height: 40px;
+}
+
+/* Ochilish: yuqoridan biroz tushib paydo bo'ladi (faqat transform/opacity). Yopilish darhol —
+   menyular uchun odatiy xulq, sichqoncha bo'limlar orasida yurganda panel «sudralmaydi». */
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--menu-offset));
+  }
 }

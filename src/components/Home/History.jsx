@@ -1,6 +1,6 @@
 import React, {useId, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Section, SectionHeading} from "../../ui";
+import {Reveal, Section, SectionHeading} from "../../ui";
 import styles from "./History.module.css";
 
 // Davrlar: har bir yil uchun matnlar tarjima faylida StartHistory.<yil> (sarlavha) va
@@ -53,11 +53,11 @@ export default function History() {
         <Section tone="inverse">
             <SectionHeading title={t("StartHistory.ourHistory")} lead={t("StartHistory.title")}/>
 
-            <div className={styles.video}>
+            <Reveal className={styles.video}>
                 <iframe src="https://www.youtube-nocookie.com/embed/ZQN1USUggno" title={t("StartHistory.ourHistory")}
                         loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen/>
-            </div>
+            </Reveal>
 
             <div className={styles.tabs} role="tablist" aria-label={t("StartHistory.ourHistory")} onKeyDown={onKeyDown}>
                 {PERIODS.map((p, i) => (
@@ -71,7 +71,7 @@ export default function History() {
 
             <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${active}`} className={styles.panel}>
                 <div className={styles.media}>
-                    <img src={period.image} alt="" width="800" height="600" loading="lazy" decoding="async"/>
+                    <img key={period.image} src={period.image} alt="" width="800" height="600" loading="lazy" decoding="async"/>
                 </div>
                 <div className={styles.years}>
                     {period.years.map((year, i) => {
