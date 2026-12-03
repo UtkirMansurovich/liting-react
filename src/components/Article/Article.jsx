@@ -32,7 +32,12 @@ export default function Article({catId, blogId}) {
         ? `${BASE_URL}/api/blog/one/${encodeURIComponent(blogId)}`
         : `${BASE_URL}/api/blog/all/${encodeURIComponent(catId)}?isText=true`;
     const {data, loading, error} = useFetch(url);
-    const blog = isPost ? data?.object : data?.object?.[0];
+    // ?isText=false — o'sha yozuv matnsiz (~1 KB): sarlavha va muqova rasmi katta matn (base64 rasmli sahifalarda
+    // 10+ MB) kelishini kutmasdan chiqadi; matn o'rnida skeleton turadi. LCP (muqova) shu bilan tezlashadi.
+    // (useFetch url o'zgargan render'da oldingi sahifa ma'lumotini loading=true bilan qaytaradi — u ishlatilmaydi)
+    const lite = useFetch(isPost ? null : `${BASE_URL}/api/blog/all/${encodeURIComponent(catId)}?isText=false`);
+    const full = loading ? undefined : isPost ? data?.object : data?.object?.[0];
+    const blog = full || (loading && !lite.loading ? lite.data?.object?.[0] : undefined);
 
     const category = categoryName({navParent, categoryId: catId, lang, fromApi: pick(blog?.category, "name", lang)});
     const blogTitle = pick(blog, "title", lang);
@@ -42,12 +47,12 @@ export default function Article({catId, blogId}) {
     });
     if (isPost && blogTitle) crumbs.push({label: blogTitle});
 
-    const notFound = !loading && !error && !blog;
+    const notFound = !loading && !error && !full;
     const image = photoUrl(blog?.mainImage);
     const date = formatDate(blog?.publishDate);
     const showSubtitle = !isPost && blogTitle && normalize(blogTitle) !== normalize(category);
     // newLatin.js katta matnda (base64 rasmli sahifalar) sekin — bir marta hisoblanadi
-    const html = pick(blog, "text", lang);
+    const html = pick(full, "text", lang);
 
     useDocumentMeta({
         title: title || (notFound ? t("Common.notFound") : ""),
@@ -83,7 +88,7 @@ export default function Article({catId, blogId}) {
             />
 
             <Container size="narrow" className={styles.body}>
-                {loading && <SkeletonArticle cover={isPost} coverClassName={styles.coverSkeleton}/>}
+                {loading && !blog && <SkeletonArticle cover={isPost} coverClassName={styles.coverSkeleton}/>}
 
                 {!loading && error && (
                     <EmptyState variant="error" title={t("Common.error")}
@@ -95,7 +100,7 @@ export default function Article({catId, blogId}) {
                                 action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
                 )}
 
-                {!loading && blog && (
+                {blog && (
                     <>
                         {image && (
                             <figure className={styles.cover}>
@@ -103,9 +108,11 @@ export default function Article({catId, blogId}) {
                             </figure>
                         )}
                         {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}
-                        {String(catId) === CERTIFICATE_CATEGORY
-                            ? <CertificateSearch/>
-                            : <RichText html={html} className={styles.content}/>}
+                        {!full
+                            ? <SkeletonArticle cover={false}/>
+                            : String(catId) === CERTIFICATE_CATEGORY
+                                ? <CertificateSearch/>
+                                : <RichText html={html} className={styles.content}/>}
                     </>
                 )}
             </Container>

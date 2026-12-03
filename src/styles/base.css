@@ -188,6 +188,14 @@ textarea {
   min-height: 60vh;
 }
 
+/* Sahifa chunk'i yuklanayotganda (header bor): footer ekrandan pastda turadi — sahifa chiqqanda siljimaydi (CLS);
+   ko'rsatkich avvalgidek 30vh balandlikda */
+main .app-boot {
+  place-items: start center;
+  min-height: 100vh;
+  padding-top: calc(30vh - 18px);
+}
+
 .app-boot > span {
   width: 36px;
   height: 36px;
