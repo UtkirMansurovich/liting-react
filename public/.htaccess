@@ -1,0 +1,54 @@
+# liting.uz — Apache (DirectAdmin, public_html). Vite build'i bilan build/ ga ko'chiriladi.
+
+# ---------- SPA: mavjud bo'lmagan har qanday manzil → index.html (react-router) ----------
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteRule . /index.html [L]
+
+# ---------- MIME turlari (ba'zi hostinglarda yo'q: woff2 siqilmaydi yoki noto'g'ri tur bilan keladi) ----------
+<IfModule mod_mime.c>
+    AddType application/javascript .js .mjs
+    AddType application/manifest+json .webmanifest
+    AddType font/woff2 .woff2
+    AddType image/svg+xml .svg
+    AddType image/webp .webp
+</IfModule>
+
+# ---------- Siqish: matnli fayllar gzip bilan (JS/CSS/JSON 3–4 baravar kichrayadi) ----------
+# Rasmlar va woff2 allaqachon siqilgan — ular ro'yxatda yo'q.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript text/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/manifest+json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml image/x-icon font/ttf application/x-font-ttf
+    <IfModule mod_headers.c>
+        Header append Vary Accept-Encoding
+    </IfModule>
+</IfModule>
+
+# ---------- Keshlash: yangi deploy foydalanuvchilarga darhol ko'rinishi uchun ----------
+<IfModule mod_headers.c>
+    # index.html (va barcha sahifa manzillari) — brauzer har safar serverdan yangisini tekshiradi
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+
+    # Tarjimalar (assets/locales/*/translation.json), manifest, sitemap, robots — nomi o'zgarmaydi, har safar tekshiriladi
+    <FilesMatch "\.(json|xml|txt)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+
+    # Nomi hash'siz rasmlar (public/assets/images, ikonkalar, og-image) va PDF shriftlari (fonts/*.ttf) — 1 hafta
+    <FilesMatch "\.(jpe?g|JPE?G|png|PNG|webp|svg|ico|ttf)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+
+    # build/static ichidagi fayllar nomida hash bor (index-CT2pdE_2.js) — 1 yil, o'zgarmaydi
+    <If "%{REQUEST_URI} =~ m#^/static/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>

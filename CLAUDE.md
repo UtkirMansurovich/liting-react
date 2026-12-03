@@ -18,7 +18,7 @@ Corporate website of «ÖZLITINEFTGAZ» AJ (liting.uz) — a Vite + React 18 (re
 
 ## Deploy
 
-No CI. `build/` is uploaded by hand to the host (Apache, DirectAdmin, `public_html`). `public/.htaccess` is copied into the build and holds both the SPA rewrite (all routes → `index.html`) and cache headers (`index.html`/`*.json` no-cache, hashed `/static/*` cached 1 year). The root-level `.htacces` (typo) is an old copy, not what is deployed. `public/` also holds `robots.txt`, `sitemap.xml`, `manifest.json`, `favicon.png/.ico`, `apple-touch-icon.png`, `icon-192/512.png` and `og-image.jpg` (1200×630, default Open Graph image).
+No CI. `build/` is uploaded by hand to the host (Apache, DirectAdmin, `public_html`). `public/.htaccess` (in git) is copied into the build and holds the SPA rewrite (all routes → `index.html`), MIME types, gzip (`mod_deflate` for HTML/CSS/JS/JSON/SVG/XML) and cache headers (`index.html`, `*.json/xml/txt` no-cache; unhashed images and `fonts/*.ttf` 1 week; hashed `/static/*` 1 year, immutable). The root-level `.htacces` (typo) is an old copy, not what is deployed. `public/` also holds `robots.txt`, `sitemap.xml`, `manifest.json`, `favicon.png/.ico`, `apple-touch-icon.png`, `icon-192/512.png` and `og-image.jpg` (1200×630, default Open Graph image).
 
 ## Architecture
 
