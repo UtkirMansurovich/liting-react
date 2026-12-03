@@ -1,5 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import {Reveal} from "../../ui";
 import styles from "./ScienceCouncil.module.css";
 
 /** Ilmiy daraja beruvchi ilmiy kengash (avvalgi StartFullWidth): yarmi rasm, yarmi to'q fonda matn. */
@@ -11,10 +12,10 @@ export default function ScienceCouncil() {
                 <img src="/assets/images/scientific.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"/>
             </div>
             <div className={styles.body}>
-                <div className={styles.text}>
+                <Reveal className={styles.text}>
                     <h2 id="science-council-title" className={styles.title}>{t("StartFullWidth.title")}</h2>
                     <p className={styles.lead}>{t("StartFullWidth.text")}</p>
-                </div>
+                </Reveal>
             </div>
         </section>
     );

@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Modal, Section, SectionHeading} from "../../ui";
+import {Modal, Reveal, Section, SectionHeading} from "../../ui";
 import {IconArrowRight} from "../../ui/icons";
 import {ACTIVITIES} from "./aboutData";
 import styles from "./About.module.css";
@@ -29,16 +29,16 @@ export default function About() {
     return (
         <Section>
             <div className={styles.layout}>
-                <figure className={styles.media}>
+                <Reveal as="figure" className={styles.media}>
                     <img src="/assets/images/homepage-1/about.jpeg" alt="" width="800" height="1000" loading="lazy"
                          decoding="async"/>
                     <figcaption className={styles.badge}>
                         <img src="/assets/images/banner-icon-01.png" alt="" width="56" height="56" loading="lazy"/>
                         <span>{t("StartAbout.project")}</span>
                     </figcaption>
-                </figure>
+                </Reveal>
 
-                <div className={styles.text}>
+                <Reveal className={styles.text}>
                     <SectionHeading eyebrow={t("Title")} title={t("StartAbout.about")} className={styles.heading}/>
                     <p className={styles.lead}>{t("StartAbout.text")}</p>
                     <div className={styles.actions}>
@@ -50,7 +50,7 @@ export default function About() {
                             </button>
                         ))}
                     </div>
-                </div>
+                </Reveal>
             </div>
 
             <Modal open={Boolean(activity)} onClose={() => setOpen(null)} title={activity && t(activity.buttonKey)}>

@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useRef} from "react";
 import {useSearchParams} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
-import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Spinner} from "../../ui";
+import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, Spinner} from "../../ui";
 import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
@@ -70,9 +70,9 @@ export default function BlogList({catId}) {
                     <div className={styles.results} aria-busy={loading || undefined} data-loading={loading || undefined}>
                         <Grid as="ul" min="300px">
                             {items.map((item) => (
-                                <li key={item.id} className={styles.item}>
+                                <Reveal as="li" key={item.id} className={styles.item}>
                                     <BlogCard item={item} lang={lang} headingAs="h2"/>
-                                </li>
+                                </Reveal>
                             ))}
                         </Grid>
                     </div>

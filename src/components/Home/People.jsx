@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Grid, Modal, RichText, Section, SectionHeading} from "../../ui";
+import {Grid, Modal, Reveal, RichText, Section, SectionHeading} from "../../ui";
 import {IconArrowRight} from "../../ui/icons";
 import {pickStatic, useLang} from "../../utills/lang";
 import {cheifEngineers, ourMentors} from "../SliderData";
@@ -46,9 +46,9 @@ export function ChiefEngineers() {
             <SectionHeading title={t("StartService.ourService")} lead={t("StartService.text")}/>
             <Grid as="ul" min="240px" gap="var(--space-5)">
                 {cheifEngineers.map((p) => (
-                    <li key={p.id ?? p.image} className={styles.item}>
+                    <Reveal as="li" key={p.id ?? p.image} className={styles.item}>
                         <PersonCard person={p} lang={lang} onOpen={setPerson}/>
-                    </li>
+                    </Reveal>
                 ))}
             </Grid>
             <Modal open={Boolean(person)} onClose={() => setPerson(null)} title={person && pickStatic(person, "fullName", lang)}>
@@ -67,9 +67,9 @@ export function Mentors() {
             <SectionHeading title={t("StartTeam.ourTeam")} lead={t("StartTeam.text")}/>
             <Grid as="ul" min="220px" gap="var(--space-5)">
                 {ourMentors.map((p) => (
-                    <li key={p.image} className={styles.item}>
+                    <Reveal as="li" key={p.image} className={styles.item}>
                         <PersonCard person={p} lang={lang} dark/>
-                    </li>
+                    </Reveal>
                 ))}
             </Grid>
         </Section>

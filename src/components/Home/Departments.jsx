@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {Section, SectionHeading} from "../../ui";
+import {Reveal, Section, SectionHeading} from "../../ui";
 import {pickStatic, useLang} from "../../utills/lang";
 import {SliderOurCategory} from "../SliderData";
 import {assetUrl, Stats} from "./Stats";
@@ -23,10 +23,10 @@ export default function Departments() {
             <SectionHeading title={t("StartOurCategory.ourCategory")} lead={t("StartOurCategory.text")}/>
             <ul className={styles.grid}>
                 {SliderOurCategory.map((item) => (
-                    <li key={item.image} className={styles.item}>
+                    <Reveal as="li" key={item.image} className={styles.item}>
                         <img src={assetUrl(item.image)} alt="" width="600" height="750" loading="lazy" decoding="async"/>
                         <h3 className={styles.title}>{pickStatic(item, "title", lang)}</h3>
-                    </li>
+                    </Reveal>
                 ))}
             </ul>
             <Stats items={stats} className={styles.stats}/>

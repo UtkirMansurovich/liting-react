@@ -14,4 +14,6 @@ export {Modal} from "./Modal";
 export {ScrollRow} from "./ScrollRow";
 export {Spinner} from "./Spinner";
 export {EmptyState} from "./EmptyState";
+export {Reveal} from "./Reveal";
+export {useReveal, usePresence, useInViewOnce, motionDisabled} from "./motion";
 export {useA11yAttributes} from "./useA11yAttributes";

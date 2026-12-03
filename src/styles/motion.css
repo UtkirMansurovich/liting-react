@@ -1,0 +1,44 @@
+/*
+ * Global harakat qoidalari (data-atributlar orqali, CSS Modules'dan tashqarida).
+ * Faqat transform va opacity animatsiya qilinadi. Qiymatlar — tokens.css motion tokenlari,
+ * ular prefers-reduced-motion va oq-qora rejimda 0 ga tushadi. Qoidalar: CLAUDE.md «Motion».
+ */
+
+/* ---------- Scroll'da paydo bo'lish (ui/motion.js useReveal, ui/Reveal.jsx) ----------
+ * data-reveal="hidden" faqat JS tomonidan, faqat ekrandan pastdagi elementga qo'yiladi. */
+:root [data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+:root [data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * var(--stagger-step));
+}
+
+/* Harakat kamaytirilgan, oq-qora rejim yoki chop etish — hech narsa yashirilmaydi */
+@media (prefers-reduced-motion: reduce) {
+  :root [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+:root[data-contrast="bw"] [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media print {
+  :root [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
