@@ -25,37 +25,122 @@
     <link rel="manifest" href="/manifest.json">
 
     <!-- API va shriftlar: ulanish va eng kerakli fayllar React yuklanishini kutmasdan boshlanadi -->
+    <!-- Ikkita ulanish: fetch() (CORS, crossorigin) va <img> (crossorigin'siz) brauzerda alohida ulanishlardan yuradi -->
     <link rel="preconnect" href="https://api.liting.uz" crossorigin>
+    <link rel="preconnect" href="https://api.liting.uz">
     <link rel="dns-prefetch" href="https://api.liting.uz">
     <link rel="preload" href="/src/styles/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/src/styles/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // JS bundle yuklanishini kutmasdan: tanlangan til (+ fallback en) tarjimalari va bosh sahifada banner ma'lumoti.
+      // i18next-http-backend va useFetch shu javoblarni preload keshidan oladi (fetch, same-origin credentials).
+      (function () {
+        function preload(href) {
+          var l = document.createElement('link');
+          l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href;
+          document.head.appendChild(l);
+        }
+        var m = document.cookie.match(/(?:^|;\s*)i18next=([^;]+)/);
+        var lng = m ? decodeURIComponent(m[1]) : 'ru';
+        if (['ru', 'en', 'oz', 'uz'].indexOf(lng) < 0) lng = 'ru';
+        preload('/assets/locales/' + lng + '/translation.json');
+        if (lng !== 'en') preload('/assets/locales/en/translation.json');
+        // Sahifaning asosiy API so'rovi shu yerda boshlanadi (useFetch.js fetchJson uni window.__earlyFetch dan
+        // bir marta oladi) va birinchi rasm (LCP) React chizilishini kutmasdan yuklanadi. URL'lar komponentlardagi
+        // bilan harfma-harf bir xil bo'lishi shart: Hero.jsx, BlogList.jsx (PAGE_SIZE = 9), Article.jsx.
+        if (!window.fetch) return;
+        var API = 'https://api.liting.uz';
+        function early(url, withImage) {
+          var c = window.AbortController ? new AbortController() : null;
+          var p = fetch(url, {headers: {Accept: 'application/json'}, signal: c ? c.signal : undefined});
+          p.catch(function () {}); // xato sahifa komponentiga (useFetch) yetadi; bu yerda konsolga chiqmasin
+          (window.__earlyFetch = window.__earlyFetch || {})[url] = {promise: p, controller: c};
+          if (!withImage) return;
+          p.then(function (res) { return res.clone().json(); }).then(function (data) {
+            var list = data && data.object;
+            var first = (Array.isArray(list) ? list : [list]).filter(Boolean)[0];
+            var hash = first && first.mainImage && first.mainImage.hashId;
+            if (!hash) return;
+            var l = document.createElement('link');
+            l.rel = 'preload'; l.as = 'image'; l.href = API + '/api/file/photo/' + hash;
+            l.setAttribute('fetchpriority', 'high');
+            document.head.appendChild(l);
+          }).catch(function () {});
+        }
+        var path = location.pathname.replace(/\/+$/, '') || '/';
+        var id;
+        try {
+          if (path === '/') {
+            early(API + '/api/blog/all/main_slider', true);
+          } else if ((id = path.match(/^\/blogs\/([^/]+)$/))) {
+            var page = Math.max(0, parseInt(new URLSearchParams(location.search).get('page'), 10) || 0);
+            early(API + '/api/blog/all/' + encodeURIComponent(decodeURIComponent(id[1])) + '?page=' + page + '&pageSize=9', true);
+          } else if ((id = path.match(/^\/page\/([^/]+)$/))) {
+            var cat = encodeURIComponent(decodeURIComponent(id[1]));
+            early(API + '/api/blog/all/' + cat + '?isText=true', false); // matn katta bo'lishi mumkin — klonlanmaydi
+            early(API + '/api/blog/all/' + cat + '?isText=false', true);
+          }
+        } catch (e) { /* noto'g'ri %-kodlangan manzil — sahifa so'rovni o'zi yuboradi */ }
+      })();
+    </script>
   </head>
   <body>
     <noscript>Saytni ko'rish uchun brauzerda JavaScript'ni yoqing. / Для работы сайта включите JavaScript.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.jsx"></script>
 
-    <!-- Google Analytics (async: sahifa chizilishini to'smaydi) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VMJE0WDBQ5"></script>
+    <!--
+      Google Analytics va MomentCRM chat (~800 KB JS, telefonda ~1 s asosiy oqim) sahifa yuklanib bo'lgach,
+      brauzer bo'shaganda ulanadi: sayt mazmuni (LCP) ular bilan tarmoq va CPU uchun talashmaydi.
+      gtag('js'/'config') darhol dataLayer'ga yoziladi — sahifa ko'rishi skript kelganda yuboriladi, yo'qolmaydi.
+    -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-VMJE0WDBQ5');
-    </script>
 
-    <!-- MomentCRM chat: defer — HTML tahlilini to'xtatmaydi; init DOMContentLoaded'da (defer skriptlardan keyin) -->
-    <script defer src="https://www.momentcrm.com/embed"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        if (typeof window.MomentCRM === 'function') {
-          window.MomentCRM('init', {
-            'teamVanityId': 'team1',
-            'doChat': true,
-            'doTracking': true,
-          });
+      (function () {
+        function addScript(src, onload) {
+          var s = document.createElement('script');
+          s.async = true; s.src = src;
+          if (onload) s.onload = onload;
+          document.body.appendChild(s);
         }
-      });
+        // Chat qo'shadigan iframe'larga sarlavha (ekran o'quvchi uchun nom)
+        var titles = {
+          'moment-bubble-frame': 'Chat',
+          'moment-bubble-notification-frame': 'Chat notification',
+          'moment-demo-toolbar-frame': 'Chat toolbar'
+        };
+        function nameFrames() {
+          var frames = document.querySelectorAll('iframe[id^="moment-"]:not([title])');
+          for (var i = 0; i < frames.length; i++) frames[i].title = titles[frames[i].id] || 'Chat';
+        }
+        function loadThirdParty() {
+          addScript('https://www.googletagmanager.com/gtag/js?id=G-VMJE0WDBQ5');
+          addScript('https://www.momentcrm.com/embed', function () {
+            if (typeof window.MomentCRM === 'function') {
+              window.MomentCRM('init', {
+                'teamVanityId': 'team1',
+                'doChat': true,
+                'doTracking': true,
+              });
+            }
+          });
+          if (window.MutationObserver) {
+            var observer = new MutationObserver(nameFrames);
+            observer.observe(document.body, {childList: true, subtree: true});
+            setTimeout(function () { observer.disconnect(); nameFrames(); }, 30000); // chat shu vaqtgacha chiqadi
+          }
+        }
+        function schedule() {
+          if (window.requestIdleCallback) requestIdleCallback(loadThirdParty, {timeout: 4000});
+          else setTimeout(loadThirdParty, 1500);
+        }
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule);
+      })();
     </script>
   </body>
 </html>

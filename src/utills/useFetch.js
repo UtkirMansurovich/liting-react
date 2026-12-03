@@ -41,9 +41,12 @@ export function fetchJson(url, {signal} = {}) {
         entry = null;
     }
     if (!entry) {
-        const controller = new AbortController();
+        // index.html JS bundle'dan oldin boshlagan so'rov ({promise, controller}) — bir marta ishlatiladi
+        const early = typeof window !== "undefined" ? window.__earlyFetch?.[url] : undefined;
+        if (early) delete window.__earlyFetch[url];
+        const controller = early?.controller || new AbortController();
         const created = {controller, users: 0, done: false, time: Date.now()};
-        created.promise = fetch(url, {signal: controller.signal, headers: {Accept: "application/json"}})
+        created.promise = (early?.promise || fetch(url, {signal: controller.signal, headers: {Accept: "application/json"}}))
             .then((res) => {
                 if (!res.ok) {
                     const error = new Error(`HTTP ${res.status}`);
