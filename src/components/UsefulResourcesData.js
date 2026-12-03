@@ -31,10 +31,10 @@ export const UsefulResourcesData = [
     },
     {
         logo: neftgaz,
-        name_oz: "«Ўзбекнефтгаз» AJ",
+        name_oz: "«Özbekneftgaz» AJ",
         name_uz: "«Ўзбекнефтгаз» АЖ",
-        name_ru: "АО «Ўзбекнефтгаз»",
-        name_en: "«Ўзбекнефтгаз» JSC",
+        name_ru: "АО «Узбекнефтегаз»",
+        name_en: "JSC «Uzbekneftegaz»",
         link_oz: "https://www.ung.uz/",
         link_uz: "https://www.ung.uz/",
         link_ru: "https://www.ung.uz/",

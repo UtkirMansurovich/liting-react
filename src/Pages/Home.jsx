@@ -1,56 +1,47 @@
-import React from "react";
-import Header from "../components/Header/Header";
-// import Preloader from "../components/Preloader";
-import TopBar from "../components/TopBar";
-import StartAbout from "../components/StartAbout/StartAbout";
-import StartOurCategory from "../components/StartOurCategory";
-import StartFullWidth from "../components/StartFullWidth";
-import StartBlock from "../components/StartBlock";
-import StartOurHistory from "../components/StartOurHistory";
-// import StartFullWidthTwo from "../components/StartFullWidthTwo";
-import StartService from "../components/StartService/StartService";
-import StartTeam from "../components/StartTeam";
-import StartClient from "../components/StartClient";
-// import StartFaqs from "../components/StartFaqs";
-import StartNewsLetter from "../components/StartNewsLetter";
-import StartFooter from "../components/StartFooter";
-// import LoginRegister from "../components/LoginRegister";
-import StartBanner from "../components/StartBanner";
-import {
-  SliderOurCategory,
-  ourMentors,
-  cheifEngineers,
-} from "../components/SliderData";
-import Training from "../components/Training/Training";
-import Laboratory from "../components/Laboratory";
-import Visitors from "../components/Visitors";
-import UsefulResources from "../components/UsefulResources";
-import {UsefulResourcesData} from "../components/UsefulResourcesData"
+import React, {useContext} from "react";
+import {useTranslation} from "react-i18next";
+import {AppContext} from "../context";
+import PageLayout from "../components/Layout/PageLayout";
+import Hero from "../components/Home/Hero";
+import About from "../components/Home/About";
+import Departments from "../components/Home/Departments";
+import ScienceCouncil from "../components/Home/ScienceCouncil";
+import NewsSection from "../components/Home/NewsSection";
+import History from "../components/Home/History";
+import Training from "../components/Home/Training";
+import {ChiefEngineers, Mentors} from "../components/Home/People";
+import Partners from "../components/Home/Partners";
+import UsefulLinks from "../components/Home/UsefulLinks";
+import Visitors from "../components/Home/Visitors";
+
+// Bosh sahifadagi API kategoriyalari (ma'lumot context.jsx'da yuklanadi)
+const NEWS_CATEGORY = 9;
+const LABORATORY_CATEGORY = 56;
 
 const Home = () => {
-  return (
-    <div>
-      {/*<TopBar />*/}
-      <Header/>
-      <StartBanner />
-      <StartAbout />
-      <StartOurCategory slidesOurCategory={SliderOurCategory} />
-      <StartFullWidth />
-      <StartBlock />
-      <StartOurHistory />
-      <Laboratory />
-      {/*<StartFullWidthTwo/>*/}
-      <Training />
-      <StartService cheifEngineers={cheifEngineers} />
-      <StartTeam ourMentors={ourMentors} />
-      <StartClient/>
-      <UsefulResources UsefulResourcesData={UsefulResourcesData}/>
-      {/* <StartFaqs/> */}
-      <Visitors />
-      <StartNewsLetter />
-      <StartFooter />
-      {/*<LoginRegister/>*/}
-    </div>
-  );
+    const {t} = useTranslation();
+    const {allBlogs, labor} = useContext(AppContext);
+
+    return (
+        <PageLayout>
+            <Hero/>
+            <About/>
+            <Departments/>
+            <ScienceCouncil/>
+            <NewsSection id="home-news-title" title={t("StartBlock.ourBlock")} lead={t("StartBlock.text")}
+                         items={allBlogs} categoryId={NEWS_CATEGORY}/>
+            <History/>
+            <NewsSection id="home-lab-title" title={t("Laboratory.Title")}
+                         lead={[t("Laboratory.Text"), t("Laboratory.Text-2")]}
+                         items={labor} categoryId={LABORATORY_CATEGORY} tone="muted"/>
+            <Training/>
+            <ChiefEngineers/>
+            <Mentors/>
+            <Partners/>
+            <UsefulLinks/>
+            <Visitors/>
+        </PageLayout>
+    );
 };
+
 export default Home;
