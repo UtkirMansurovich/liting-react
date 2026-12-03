@@ -1,0 +1,296 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(620px, 82vh, 820px);
+  overflow: hidden;
+  background: var(--color-navy-950);
+  color: var(--color-text-inverse);
+  font-family: var(--font-sans);
+}
+
+.slides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-slow) var(--ease-standard), visibility 0s linear var(--duration-slow);
+}
+
+.active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 9s linear;
+}
+
+.active .image {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .active .image {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Matn har qanday rasm ustida o'qilsin: chapdan va pastdan to'q ko'k qatlam */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(3, 14, 39, 0.92) 0%, rgba(3, 14, 39, 0.55) 45%, rgba(3, 14, 39, 0.35) 100%),
+    linear-gradient(to right, rgba(3, 14, 39, 0.7), transparent 70%);
+}
+
+.content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(48px + var(--space-12));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-transform: none;
+  color: var(--color-text-inverse);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.text {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  color: var(--color-text-inverse-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Brend rangidagi tugma to'q fonda: --color-action (brand-600) yetarli kontrastli */
+
+.top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-10);
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--color-text-inverse);
+}
+
+.brand::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.tagline {
+  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
+  margin: 0;
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-inverse-muted);
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, var(--color-navy-950) 30%, var(--color-navy-800) 50%, var(--color-navy-950) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-8);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-full);
+  background: rgba(3, 14, 39, 0.35);
+  color: var(--color-neutral-0);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+
+.control:hover {
+  border-color: var(--color-neutral-0);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.control:focus {
+  outline: none;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--color-neutral-0);
+  outline-offset: 2px;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  margin: 0;
+}
+
+/* Bosiladigan maydon 32×44, ko'rinadigan nuqta kichik */
+.dot {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%);
+  transition: width var(--duration-base) var(--ease-standard), background-color var(--duration-base) var(--ease-standard);
+}
+
+.dot[aria-current="true"]::before {
+  width: 24px;
+  background: var(--color-accent);
+}
+
+.dot:focus {
+  outline: none;
+}
+
+.dot:focus-visible::before {
+  outline: 2px solid var(--color-neutral-0);
+  outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+  .content {
+    bottom: calc(44px + var(--space-10));
+    gap: var(--space-4);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .text {
+    font-size: var(--text-md);
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .controls {
+    bottom: var(--space-6);
+  }
+}

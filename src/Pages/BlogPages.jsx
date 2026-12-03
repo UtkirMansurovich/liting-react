@@ -1,20 +1,16 @@
-import React from 'react';
-// import TopBar from "../components/TopBar";
-import Header from "../components/Header/Header";
-import StartFooter from "../components/StartFooter";
-import BlogPagesCom from "../components/BlogPagesCom";
+import React from "react";
 import {useParams} from "react-router-dom";
+import PageLayout from "../components/Layout/PageLayout";
+import BlogList from "../components/Blog/BlogList";
 
+/** /blogs/:catId — kategoriya yozuvlari ro'yxati. */
 const BlogPages = () => {
-    const {catId}=useParams();
-    return(
-        <div>
-            {/*<TopBar/>*/}
-            <Header/>
-            <BlogPagesCom catId={catId}/>
-            <StartFooter/>
-        </div>
-    )
-}
+    const {catId} = useParams();
+    return (
+        <PageLayout tone="muted">
+            <BlogList key={catId} catId={catId}/>
+        </PageLayout>
+    );
+};
 
-export default BlogPages
+export default BlogPages;

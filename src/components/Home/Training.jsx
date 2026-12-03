@@ -1,0 +1,73 @@
+import React, {useContext, useState} from "react";
+import {useTranslation} from "react-i18next";
+import {AppContext} from "../../context";
+import {Button, Modal, RichText, Section, SectionHeading} from "../../ui";
+import {IconArrowRight, IconPlay} from "../../ui/icons";
+import {pick, useLang} from "../../utills/lang";
+import iconWoman from "../../images/icon_woman.png";
+import iconDiscipline from "../../images/icon_Discipline.png";
+import iconTheme from "../../images/icon_theme.png";
+import iconMentor from "../../images/icon_mentor.png";
+import iconProject from "../../images/icon_project.png";
+import iconJob from "../../images/icon_job_profile.png";
+import bgImage from "../../images/training.jpg";
+import styles from "./Training.module.css";
+
+// Har bir dastur — /api/blog/all/57 (NEFTGAZ MALAKA) dagi yozuv; id'lar avvalgi sahifadagidek.
+const PROGRAMS = [
+    {id: 120, icon: iconWoman, title: "Training.NewHire", sub: "Training.NewHireSpan"},
+    {id: 121, icon: iconDiscipline, title: "Training.Discipline", sub: "Training.DisciplineSpan"},
+    {id: 122, icon: iconTheme, title: "Training.ThemeBased", sub: "Training.ThemeBasedSpan"},
+    {id: 123, icon: iconMentor, title: "Training.Mentored", sub: "Training.MentoredSpan"},
+    {id: 125, icon: iconProject, title: "Training.ProjectBased", sub: "Training.ProjectBasedSpan"},
+    {id: 126, icon: iconJob, title: "Training.Job", sub: "Training.JobSpan"},
+];
+
+const VIDEO_URL = "https://youtu.be/OHCbiPtMgGg";
+
+/** «NEFTGAZ MALAKA» o'quv markazi: 6 ta dastur, har biri API matni bilan modal oynada ochiladi. */
+export default function Training() {
+    const {t} = useTranslation();
+    const lang = useLang();
+    const {training} = useContext(AppContext);
+    const [openId, setOpenId] = useState(null);
+
+    const program = PROGRAMS.find((p) => p.id === openId);
+    const entry = Array.isArray(training) ? training.find((item) => item?.id === openId) : null;
+
+    return (
+        <Section tone="inverse" className={styles.section} style={{"--training-bg": `url(${bgImage})`}}>
+            <SectionHeading
+                align="center"
+                eyebrow={t("Training.Improving")}
+                title={t("Training.Enhancing")}
+                lead={t("Training.WeBuild")}
+            />
+
+            <ul className={styles.grid}>
+                {PROGRAMS.map((p) => (
+                    <li key={p.id}>
+                        <button type="button" className={styles.program} aria-haspopup="dialog" onClick={() => setOpenId(p.id)}>
+                            <span className={styles.icon}><img src={p.icon} alt="" width="40" height="40"/></span>
+                            <span className={styles.text}>
+                                <span className={styles.title}>{t(p.title)}</span>
+                                <span className={styles.sub}>{t(p.sub)}</span>
+                            </span>
+                            <IconArrowRight size={18} className={styles.arrow}/>
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
+            <div className={styles.footer}>
+                <Button href={VIDEO_URL} variant="inverse" iconEnd={<IconPlay size={16}/>}>{t("Common.watchVideo")}</Button>
+            </div>
+
+            <Modal open={Boolean(program)} onClose={() => setOpenId(null)} title={program && t(program.title)}>
+                {entry
+                    ? <RichText html={pick(entry, "text", lang)}/>
+                    : <p className={styles.empty}>{t("Common.loading")}</p>}
+            </Modal>
+        </Section>
+    );
+}

@@ -759,7 +759,7 @@
   "StartFooter": {
     "link": "Links",
     "linkOne": "Ministry of Energy of the Republic of Uzbekistan",
-    "linkTwo": "JSC «ÖZLITINEFTGAZ»",
+    "linkTwo": "JSC «Uzbekneftegaz»",
     "linkThree": "Government Portal of the Republic of Uzbekistan",
     "linkFour": "Unified Portal of Interactive Public Services",
     "map": "Map",
@@ -784,10 +784,15 @@
     "readMore": "Read more"
   },
   "Pagination": {
+    "label": "Pages",
+    "page": "Page {{n}}",
     "previous": "Previous",
     "next": "Next"
   },
   "Search": {
+    "results": "Results for “{{keyword}}”",
+    "found": "Found: {{count}}",
+    "prompt": "Enter a query to find news and pages on the site.",
     "search": "Search",
     "placeholder": "Search by site...",
     "notFound1": "By keyword",
@@ -834,5 +839,24 @@
     "saveCertificate": "certificate",
     "errorPDF:": "Error while creating PDF:",
     "errorOccurred": "An error occurred while creating the PDF. Please try again."
+  },
+  "Common": {
+    "breadcrumb": "You are here",
+    "close": "Close",
+    "loading": "Loading…",
+    "error": "Could not load the data. Please refresh the page.",
+    "empty": "Nothing here yet",
+    "notFound": "Page not found",
+    "notFoundText": "It may have been removed, or the address is incorrect.",
+    "toHome": "Go to the home page",
+    "all": "View all",
+    "views": "Views",
+    "prev": "Previous",
+    "next": "Next",
+    "pause": "Pause the slideshow",
+    "play": "Play the slideshow",
+    "goToSlide": "Slide {{n}}",
+    "watchVideo": "Watch the video",
+    "more": "Learn more"
   }
 }

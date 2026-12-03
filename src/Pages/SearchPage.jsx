@@ -1,17 +1,14 @@
-import React from 'react';
-import Header from "../components/Header/Header";
-import StartFooter from '../components/StartFooter';
-import SearchPageCom from '../components/SearchPageCom';
+import React from "react";
+import PageLayout from "../components/Layout/PageLayout";
+import SearchResults from "../components/Search/SearchResults";
 
+/** /search?page=N&keyword=… */
 function SearchPage() {
-  
-  return (
-    <div>
-        <Header/>
-        <SearchPageCom/>
-        <StartFooter/>
-    </div>
-  )
+    return (
+        <PageLayout tone="muted">
+            <SearchResults/>
+        </PageLayout>
+    );
 }
 
 export default SearchPage;

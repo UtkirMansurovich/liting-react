@@ -182,7 +182,7 @@ export const ourMentors = [
       "Head of the Field Development Group of the Ustyurt GDU of the Department for Design and Monitoring of the Development of Hydrocarbon Fields",
   },
   {
-    image: "../assets/images/homepage-1/pens-9.jpg",
+    image: "../assets/images/homepage-1/pens-9.JPG",
     fullName_ru: "Бободжанова Рано Васидовна",
     fullName_uz: "Бободжанова Рано Васидовна",
     fullName_oz: "Bobodjanova Rano Vasidovna",

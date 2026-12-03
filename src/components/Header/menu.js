@@ -33,6 +33,22 @@ export function prepareMenu(nodes) {
         .filter((node) => menuHref(node) || node.children.length > 0);
 }
 
+/**
+ * API menyu daraxtida id bo'yicha element va uning ota-onalari: [ildiz, …, element] yoki [].
+ * Ichki sahifalardagi breadcrumbs uchun (yashirin kategoriyalar ham topiladi — asl daraxt ishlatiladi).
+ */
+export function findMenuPath(nodes, id) {
+    if (!Array.isArray(nodes) || id == null) return [];
+    const target = String(id);
+    for (const node of nodes) {
+        if (!node) continue;
+        if (String(node.id) === target) return [node];
+        const rest = findMenuPath(node.children, id);
+        if (rest.length) return [node, ...rest];
+    }
+    return [];
+}
+
 /** Joriy sahifa shu element yoki uning ichidagi biror element bo'lsa true (accordion'ni ochiq boshlash uchun). */
 export function containsPath(node, pathname) {
     const href = menuHref(node);

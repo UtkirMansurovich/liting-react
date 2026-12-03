@@ -759,8 +759,8 @@
   "StartFooter": {
     "link": "Havolalar",
     "linkOne": "Özbekiston Respublikasi Energetika vazirligi",
-    "linkTwo": "«ÖZLITINEFTGAZ» AJ",
-    "linkThree": "Özbekiston Respublikasi Energetika vazirligi",
+    "linkTwo": "«Özbekneftgaz» AJ",
+    "linkThree": "Özbekiston Respublikasi Hukumat portali",
     "linkFour": "Yagona interaktiv davlat xizmatlari portali",
     "map": "Xarita",
     "contact": "Kontaktlar",
@@ -784,10 +784,15 @@
     "readMore": "Davomini öqiş"
   },
   "Pagination": {
+    "label": "Sahifalar",
+    "page": "{{n}}-sahifa",
     "previous": "Avvalgisi",
     "next": "Keyingisi"
   },
   "Search": {
+    "results": "«{{keyword}}» böyiça natijalar",
+    "found": "Topildi: {{count}}",
+    "prompt": "Yangilik va sahifalarni topiş uçun sörov kiriting.",
     "search": "Qidiriş",
     "placeholder": "Sayt böyiça qidiruv...",
     "notFound1": "",
@@ -834,5 +839,24 @@
     "saveCertificate": "sertifikati",
     "errorPDF:": "PDF yaratişda xatolik:",
     "errorOccurred": "PDF yaratişda xatolik yuz berdi. Iltimos, qayta urinib köring."
+  },
+  "Common": {
+    "breadcrumb": "Siz şu yerdasiz",
+    "close": "Yopiş",
+    "loading": "Yuklanmoqda…",
+    "error": "Maʼlumotlarni yuklab bölmadi. Sahifani yangilab köring.",
+    "empty": "Hozirça bu yerda heç narsa yöq",
+    "notFound": "Sahifa topilmadi",
+    "notFoundText": "Ehtimol, u öçirilgan yoki manzil notöğri.",
+    "toHome": "Boş sahifaga",
+    "all": "Barçasi",
+    "views": "Körişlar",
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "pause": "Slayderni töxtatiş",
+    "play": "Slayderni işga tuşiriş",
+    "goToSlide": "{{n}}-slayd",
+    "watchVideo": "Videoni köriş",
+    "more": "Batafsil"
   }
 }

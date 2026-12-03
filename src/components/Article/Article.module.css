@@ -1,0 +1,78 @@
+.article {
+  font-family: var(--font-sans);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.metaItem svg {
+  color: var(--color-accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.body {
+  padding-block: var(--space-10) var(--space-section);
+}
+
+/* Muqova rasmi sarlavha ostidagi to'q fonga biroz «chiqib» turadi */
+.cover {
+  margin: calc(-1 * var(--space-16)) 0 var(--space-10);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-muted);
+  box-shadow: var(--shadow-lg);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+}
+
+.subtitle {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-transform: none;
+  color: var(--color-heading);
+  overflow-wrap: break-word;
+}
+
+.content {
+  font-size: var(--text-lg);
+}
+
+@media (max-width: 575.98px) {
+  .content {
+    font-size: var(--text-md);
+  }
+
+  .cover {
+    margin-top: calc(-1 * var(--space-12));
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+}
+
+/* Sertifikat formasi o'zgartirilmaydi (antd + template) — faqat kenglik va oraliq beriladi */
+.certificate {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}

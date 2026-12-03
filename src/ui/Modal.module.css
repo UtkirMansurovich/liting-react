@@ -1,0 +1,130 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(3, 14, 39, 0.6);
+  backdrop-filter: blur(4px);
+  font-family: var(--font-sans);
+  animation: fade var(--duration-base) var(--ease-standard);
+}
+
+/* Portal .all-contrast'dan tashqarida: oq-qora rejim filtrini shu yerda qo'llaymiz */
+:global(:root[data-contrast="bw"]) .overlay {
+  filter: grayscale(1);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  max-height: min(88vh, 100%);
+  max-height: min(88dvh, 100%);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  animation: rise var(--duration-base) var(--ease-standard);
+}
+
+.md {
+  width: min(640px, 100%);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+  padding-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-transform: none;
+  color: var(--color-heading);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.close:hover {
+  background: var(--color-bg-muted);
+  color: var(--color-heading);
+}
+
+.close:focus {
+  outline: none;
+}
+
+.close:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-6);
+}
+
+@media (max-width: 575.98px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .panel {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .head {
+    padding: var(--space-4) var(--space-3) var(--space-3) var(--space-5);
+  }
+
+  .body {
+    padding: var(--space-5);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
