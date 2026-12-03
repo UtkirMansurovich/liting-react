@@ -71,6 +71,36 @@ function isExternal(href) {
 // Bundan kichik data: rasmlar (ikonka, QR) joyida qoladi
 const INLINE_LIMIT = 16 * 1024;
 
+/** PNG/JPEG/GIF/WebP sarlavhasidan {width, height} (topilmasa null) — joy oldindan ajratiladi (CLS). */
+function imageSize(b) {
+    const u16 = (i) => (b[i] << 8) | b[i + 1];
+    const u32 = (i) => ((b[i] << 24) >>> 0) + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+    const le16 = (i) => b[i] | (b[i + 1] << 8);
+    if (b[0] === 0x89 && b[1] === 0x50) return {width: u32(16), height: u32(20)}; // PNG IHDR
+    if (b[0] === 0x47 && b[1] === 0x49) return {width: le16(6), height: le16(8)}; // GIF
+    if (b[0] === 0x52 && b[8] === 0x57 && b[12] === 0x56) { // WebP
+        const chunk = String.fromCharCode(b[12], b[13], b[14], b[15]);
+        if (chunk === "VP8X") return {width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16))};
+        if (chunk === "VP8 ") return {width: le16(26) & 0x3fff, height: le16(28) & 0x3fff};
+        if (chunk === "VP8L") return {width: 1 + (le16(21) & 0x3fff), height: 1 + (((b[22] >> 6) | (b[23] << 2) | ((b[24] & 0x0f) << 10)))};
+        return null;
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) { // JPEG: SOFn markerini qidirish
+        let i = 2;
+        while (i + 9 < b.length) {
+            if (b[i] !== 0xff) { i += 1; continue; }
+            const marker = b[i + 1];
+            if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+                return {width: u16(i + 7), height: u16(i + 5)};
+            }
+            if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0xff) { i += marker === 0xff ? 1 : 2; continue; }
+            i += 2 + u16(i + 2);
+        }
+    }
+    return null;
+}
+
+/** data: URL → {url, size}: Blob URL va rasm o'lchami (o'lcham noma'lum bo'lsa size = null). */
 function dataUrlToObjectUrl(src) {
     const comma = src.indexOf(",");
     if (comma < 0) return null;
@@ -81,9 +111,26 @@ function dataUrlToObjectUrl(src) {
         const binary = atob(src.slice(comma + 1).replace(/\s+/g, ""));
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-        return URL.createObjectURL(new Blob([bytes], {type: mime}));
+        let size = null;
+        try {
+            size = imageSize(bytes);
+        } catch {
+            size = null;
+        }
+        return {url: URL.createObjectURL(new Blob([bytes], {type: mime})), size};
     } catch {
         return null; // buzilgan base64 — rasm avvalgidek data: bilan qoladi
+    }
+}
+
+// Faqat rasmdan iborat (matnsiz) havola uchun nom: fayl nomi ("…/Rahbariyat_2024.pdf" → "Rahbariyat 2024")
+function linkLabel(href) {
+    try {
+        const path = new URL(href, window.location.href).pathname;
+        const file = decodeURIComponent(path.split("/").filter(Boolean).pop() || "");
+        return file.replace(/\.[a-z0-9]{1,5}$/i, "").replace(/[_+]+/g, " ").trim();
+    } catch {
+        return "";
     }
 }
 
@@ -129,10 +176,17 @@ function prepare(html) {
         if (!img.hasAttribute("alt")) img.setAttribute("alt", "");
         const src = img.getAttribute("src") || "";
         if (src.length > INLINE_LIMIT && /^data:image\//i.test(src) && typeof URL.createObjectURL === "function") {
-            const objectUrl = dataUrlToObjectUrl(src);
-            if (objectUrl) {
-                img.setAttribute("src", objectUrl);
-                urls.push(objectUrl);
+            const converted = dataUrlToObjectUrl(src);
+            if (converted) {
+                img.setAttribute("src", converted.url);
+                urls.push(converted.url);
+                // width/height atributi joyni oldindan band qiladi; .prose img {max-width:100%; height:auto}
+                // tufayli ko'rinish o'zgarmaydi
+                const {size} = converted;
+                if (size && size.width > 0 && size.height > 0 && !img.hasAttribute("width") && !img.hasAttribute("height")) {
+                    img.setAttribute("width", String(size.width));
+                    img.setAttribute("height", String(size.height));
+                }
             }
         }
     });
@@ -141,6 +195,13 @@ function prepare(html) {
         if (isExternal(a.getAttribute("href"))) {
             a.setAttribute("target", "_blank");
             a.setAttribute("rel", "noopener noreferrer");
+        }
+        // Ichida faqat alt'siz rasm bo'lgan havola ekran o'quvchida nomsiz bo'ladi
+        const hasName = a.textContent.trim() || a.getAttribute("aria-label") || a.getAttribute("title")
+            || [...a.querySelectorAll("img[alt]")].some((img) => img.getAttribute("alt").trim());
+        if (!hasName) {
+            const label = linkLabel(a.getAttribute("href"));
+            if (label) a.setAttribute("aria-label", label);
         }
     });
 
