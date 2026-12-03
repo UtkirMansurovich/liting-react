@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {Button, ScrollRow, Section, SectionHeading} from "../../ui";
+import {Button, ScrollRow, Section, SectionHeading, SkeletonRow} from "../../ui";
 import {IconArrowRight} from "../../ui/icons";
 import {useLang} from "../../utills/lang";
 import {BlogCard} from "../Blog/BlogCard";
@@ -34,7 +34,7 @@ export default function NewsSection({id, title, lead, items, categoryId, tone = 
                         {list.map((item) => <BlogCard key={item.id} item={item} lang={lang}/>)}
                     </ScrollRow>
                 )
-                : <div className={styles.placeholder} aria-hidden="true"/>}
+                : <SkeletonRow label={title}/>}
         </Section>
     );
 }

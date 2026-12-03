@@ -1,7 +1,7 @@
 import React, {useEffect, useRef} from "react";
 import {useSearchParams} from "react-router-dom";
 import {useTranslation} from "react-i18next";
-import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, Spinner} from "../../ui";
+import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, SkeletonGrid} from "../../ui";
 import {BASE_URL} from "../../utills/constant";
 import {useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
@@ -59,7 +59,7 @@ export default function SearchResults() {
 
                 {!keyword && <EmptyState variant="search" title={t("Search.search")} text={t("Search.prompt")}/>}
 
-                {keyword && loading && items.length === 0 && <Spinner minHeight="30vh"/>}
+                {keyword && loading && items.length === 0 && <SkeletonGrid count={6}/>}
 
                 {keyword && !loading && error && <EmptyState variant="error" title={t("Common.error")}/>}
 

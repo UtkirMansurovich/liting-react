@@ -26,6 +26,11 @@
   padding-block: var(--space-10) var(--space-section);
 }
 
+/* Yuklanish skeletidagi muqova ham sarlavha ostiga chiqib turadi (yuklangach sakramasin) */
+.coverSkeleton {
+  margin-top: calc(-1 * var(--space-16));
+}
+
 /* Muqova rasmi sarlavha ostidagi to'q fonga biroz «chiqib» turadi */
 .cover {
   margin: calc(-1 * var(--space-16)) 0 var(--space-10);

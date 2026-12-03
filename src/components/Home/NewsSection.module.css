@@ -6,27 +6,3 @@
   line-height: var(--leading-normal);
   color: var(--color-text-muted);
 }
-
-/* Ma'lumot hali kelmagan: kartochkalar o'rni bo'sh turmasin (sahifa sakramasin) */
-.placeholder {
-  height: 420px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(100deg, var(--color-bg-muted) 30%, var(--color-neutral-100) 50%, var(--color-bg-muted) 70%);
-  background-size: 300% 100%;
-  animation: shimmer 1.6s linear infinite;
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .placeholder {
-    animation: none;
-  }
-}

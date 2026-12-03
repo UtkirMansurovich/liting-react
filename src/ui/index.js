@@ -13,6 +13,7 @@ export {RichText} from "./RichText";
 export {Modal} from "./Modal";
 export {ScrollRow} from "./ScrollRow";
 export {Spinner} from "./Spinner";
+export {Skeleton, SkeletonArticle, SkeletonCard, SkeletonGrid, SkeletonRow} from "./Skeleton";
 export {EmptyState} from "./EmptyState";
 export {Reveal} from "./Reveal";
 export {useReveal, usePresence, useInViewOnce, motionDisabled} from "./motion";

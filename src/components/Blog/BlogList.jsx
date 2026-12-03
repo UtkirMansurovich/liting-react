@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useRef} from "react";
 import {useSearchParams} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
-import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, Spinner} from "../../ui";
+import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, SkeletonGrid} from "../../ui";
 import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
@@ -52,7 +52,7 @@ export default function BlogList({catId}) {
                         breadcrumbLabel={t("Common.breadcrumb")}/>
             <Container className={styles.body}>
                 <div ref={topRef} className={styles.anchor}/>
-                {loading && items.length === 0 && <Spinner minHeight="40vh"/>}
+                {loading && items.length === 0 && <SkeletonGrid count={6}/>}
 
                 {!loading && error && (
                     <EmptyState variant="error" title={t("Common.error")}
