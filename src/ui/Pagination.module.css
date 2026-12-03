@@ -1,0 +1,103 @@
+.nav {
+  margin-top: var(--space-12);
+  font-family: var(--font-sans);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  margin: 0;
+}
+
+.page,
+.step,
+.gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.page,
+.step {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+a.page:hover,
+a.step:hover {
+  border-color: var(--color-action);
+  color: var(--color-action);
+  text-decoration: none;
+}
+
+a.page:focus,
+a.step:focus {
+  outline: none;
+  text-decoration: none;
+}
+
+a.page:focus-visible,
+a.step:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.current {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.disabled {
+  opacity: 0.4;
+}
+
+.gap {
+  min-width: 24px;
+  padding: 0;
+  color: var(--color-text-muted);
+}
+
+/* Telefonda «Oldingi/Keyingi» so'zlari yashiriladi, faqat strelka qoladi (aria-label sahifa raqamida) */
+@media (max-width: 575.98px) {
+  .stepText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .list {
+    gap: var(--space-1);
+  }
+
+  .page,
+  .step {
+    min-width: 40px;
+    padding: 0 var(--space-2);
+  }
+}

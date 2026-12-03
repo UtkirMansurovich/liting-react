@@ -1,0 +1,121 @@
+.root {
+  --row-gap: var(--space-6);
+  --per-view: 1.15;
+  min-width: 0;
+  font-family: var(--font-sans);
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--row-gap)) / var(--per-view));
+  gap: var(--row-gap);
+  margin: 0;
+  /* Kartochka soyasi va hover'dagi siljish kesilmasin */
+  padding: var(--space-2) 0 var(--space-4);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.track:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.item {
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.md {
+  --per-view: 1.15;
+}
+
+.sm {
+  --per-view: 1.6;
+  --row-gap: var(--space-4);
+}
+
+.lg {
+  --per-view: 1.05;
+}
+
+@media (min-width: 576px) {
+  .md { --per-view: 1.6; }
+  .sm { --per-view: 2.4; }
+  .lg { --per-view: 1.2; }
+}
+
+@media (min-width: 768px) {
+  .md { --per-view: 2; }
+  .sm { --per-view: 3; }
+  .lg { --per-view: 1.6; }
+}
+
+@media (min-width: 1200px) {
+  .md { --per-view: 3; }
+  .sm { --per-view: 4; }
+  .lg { --per-view: 2; }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.footer {
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: transparent; /* to'q bo'limda ham ko'rinsin */
+  color: var(--color-heading);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.arrow:hover:not(:disabled) {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.arrow:focus {
+  outline: none;
+}
+
+.arrow:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
