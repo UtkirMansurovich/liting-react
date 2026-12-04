@@ -2,12 +2,12 @@
   position: relative;
   overflow: hidden;
   background: var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   font-family: var(--font-sans);
   /* Ichidagi komponentlar to'q fonga moslashadi (Section tone="inverse" kabi) */
-  --color-text: var(--color-text-inverse);
-  --color-text-muted: var(--color-text-inverse-muted);
-  --color-heading: var(--color-text-inverse);
+  --color-text-primary: var(--color-text-on-dark);
+  --color-text-secondary: var(--color-text-on-dark-muted);
+  --color-text-heading: var(--color-text-on-dark);
 }
 
 /* Bezak: o'ng tomonda brend rangidagi yumshoq nur */
@@ -17,7 +17,7 @@
   inset: -40% -20% auto auto;
   width: 60%;
   aspect-ratio: 1;
-  background: radial-gradient(closest-side, rgba(253, 93, 20, 0.22), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-vivid) 22%, transparent), transparent);
   pointer-events: none;
 }
 
@@ -39,7 +39,7 @@
   list-style: none;
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
 }
 
 .crumb {
@@ -52,7 +52,7 @@
 .crumb + .crumb::before {
   content: "/";
   margin-inline: var(--space-2);
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
   opacity: 0.6;
 }
 
@@ -62,20 +62,20 @@
 
 .crumbLink,
 .crumbLink:visited {
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--color-text-on-dark) 35%, transparent);
   text-underline-offset: 3px;
 }
 
 .crumbLink:hover,
 .crumbLink:focus {
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   text-decoration-color: currentColor;
 }
 
 .crumbLink:focus-visible {
-  outline: 2px solid var(--color-text-inverse);
+  outline: 2px solid var(--color-text-on-dark);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -83,13 +83,13 @@
 .title {
   max-width: 28ch;
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: var(--text-4xl);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-transform: none;
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   text-wrap: balance;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -99,7 +99,7 @@
   width: min(480px, 80%);
   height: calc(var(--text-4xl) * 1.2);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--color-fill-on-dark-hover);
 }
 
 .meta {
@@ -108,5 +108,5 @@
   align-items: center;
   gap: var(--space-2) var(--space-5);
   font-size: var(--text-sm);
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
 }

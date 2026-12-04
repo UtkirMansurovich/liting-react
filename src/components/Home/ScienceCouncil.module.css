@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr;
   background: var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   font-family: var(--font-sans);
 }
 
@@ -54,7 +54,7 @@
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
   text-transform: none;
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   overflow-wrap: break-word;
 }
 
@@ -66,7 +66,7 @@
   width: 48px;
   height: 3px;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--color-accent-vivid);
 }
 
 .lead {
@@ -74,5 +74,5 @@
   margin: 0;
   font-size: var(--text-md);
   line-height: var(--leading-normal);
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
 }

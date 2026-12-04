@@ -27,7 +27,7 @@
   flex-direction: column;
   background: var(--color-bg);
   font-family: var(--font-sans);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   animation: slideIn var(--duration-slow) var(--ease-out);
 }
 
@@ -62,6 +62,21 @@
   min-height: var(--header-height);
   padding: var(--space-2) var(--gutter);
   border-bottom: 1px solid var(--color-border);
+  /* Menyu ostidan aylanib o'tganda yuqori qator ustida turgani sezilsin */
+  box-shadow: 0 10px 24px -18px rgba(3, 14, 39, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+/* Pastki chekkadagi brend yorug'lik chizig'i (header bilan bir xil til) */
+.top::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-vivid) 30%, var(--color-accent-secondary) 70%, transparent);
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .logo {
@@ -72,13 +87,13 @@
   font-size: var(--text-md);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   text-decoration: none;
 }
 
 .logo:hover,
 .logo:focus {
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   text-decoration: none;
 }
 
@@ -100,12 +115,44 @@
   border: 0;
   border-radius: var(--radius-md);
   background: var(--color-bg-muted);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   cursor: pointer;
+}
+
+.close {
+  border-radius: var(--radius-full);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-spring);
 }
 
 .close:hover {
   color: var(--color-link);
+}
+
+/* Yopish tugmasi: bosilganda xoch biroz buriladi (tokenlar 0 bo'lsa — harakatsiz) */
+@media (hover: hover) {
+  .close:hover svg {
+    transform: rotate(90deg);
+  }
+}
+
+.close svg {
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.close:active {
+  transform: scale(var(--press-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close:hover svg {
+    transform: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .close:hover svg {
+  transform: none;
 }
 
 .logo:focus,
@@ -144,6 +191,47 @@
   background: var(--color-bg-muted);
 }
 
+/* Qidiruv maydoniga o'xshash tugma → qidiruv oynasi */
+.searchTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.searchTrigger svg {
+  flex-shrink: 0;
+  color: var(--color-accent-primary);
+}
+
+.searchTrigger:hover {
+  border-color: var(--color-action);
+}
+
+.searchTrigger:active {
+  transform: scale(var(--press-scale));
+}
+
+.searchTrigger:focus {
+  outline: none;
+}
+
+.searchTrigger:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
 .cardTitle {
   margin: 0 0 var(--space-3);
   padding: 0;
@@ -151,7 +239,7 @@
   font-size: var(--text-md);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   text-transform: none;
 }
 
@@ -180,14 +268,14 @@
   gap: var(--space-3);
   min-height: 44px;
   font-size: var(--text-sm);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .contactLink svg {
   flex: 0 0 auto;
-  color: var(--color-accent);
+  color: var(--color-accent-vivid);
 }
 
 .contactLink:hover,
@@ -209,7 +297,7 @@
   height: 44px;
   border-radius: var(--radius-full);
   background: var(--color-bg-muted);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
 }
 
 .socialLink:hover,

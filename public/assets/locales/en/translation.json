@@ -15,13 +15,17 @@
     "fontMedium": "Medium font",
     "fontLarge": "Large font",
     "skipToContent": "Skip to content",
-    "social": "Social networks"
+    "social": "Social networks",
+    "viewSection": "Go to section",
+    "tagline": "Design · Research",
+    "reset": "Reset"
   },
   "Contrast": {
     "contrast": "Contrast",
     "standard": "Standard",
     "blackWhite": "Black and White",
-    "fontSize": "Font size"
+    "fontSize": "Font size",
+    "sample": "Aa Bb Cc — this is how text will look"
   },
   "StartBanner": {
     "readMore": "Read more"
@@ -798,7 +802,21 @@
     "notFound1": "By keyword",
     "notFound2": "found nothing",
     "notFound3": "Try again ...",
-    "noResultsFound": "No results found"
+    "noResultsFound": "No results found",
+    "recent": "Recent searches",
+    "clearRecent": "Clear",
+    "quickLinks": "Quick links",
+    "sections": "Sections",
+    "materials": "Articles",
+    "allResults": "All results ({{count}})",
+    "searchFor": "Search the site for “{{keyword}}”",
+    "status": "Matches found: {{count}}",
+    "loading": "Searching…",
+    "clearQuery": "Clear field",
+    "tryOther": "Try other words or open the full search",
+    "hintNavigate": "select",
+    "hintOpen": "open",
+    "hintClose": "close"
   },
   "Visitors": {
     "visit": "Visits",

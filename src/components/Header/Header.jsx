@@ -5,45 +5,50 @@ import {AppContext} from "../../context";
 import {Container} from "../../ui";
 import {DesktopNav} from "./DesktopNav";
 import {MobileDrawer} from "./MobileDrawer";
-import {A11yControls, LANGUAGES, SearchForm} from "./Controls";
-import {ContactLinks, LOGO_SRC, SocialLinks} from "./siteInfo";
+import {SearchPalette} from "./SearchPalette";
+import {Topbar} from "./Topbar";
+import {LOGO_SRC} from "./siteInfo";
 import {prepareMenu} from "./menu";
-import {IconClose, IconEye, IconGlobe, IconMenu, IconSearch} from "./icons";
+import {IconMenu} from "./icons";
 import styles from "./Header.module.css";
 
 const DESKTOP_QUERY = "(min-width: 1200px)";
 const DRAWER_ID = "site-menu-drawer";
+// Yaltirash qatlami logo rasmining shakli bo'yicha kesiladi (mask), fon to'rtburchagi ustida ko'rinmaydi
+const LOGO_MASK = {"--logo-url": `url("${LOGO_SRC}")`};
 
 /**
  * Sayt header'i (dizayn tizimi asosida, template jQuery menyusiga bog'liq emas).
- *   ≥1200px: yuqori qator (aloqa, til, maxsus imkoniyatlar, qidiruv, ijtimoiy tarmoqlar)
- *            + sticky asosiy qator (logo + DesktopNav dropdown'lari) + ochiladigan qidiruv qatori.
+ *   ≥1200px: yuqori qator (Topbar.jsx: aloqa + ijtimoiy tarmoqlar | til, maxsus imkoniyatlar, qidiruv)
+ *            + sticky asosiy qator (logo + DesktopNav dropdown'lari).
  *   <1200px: sticky qator (logo + «Menyu» tugmasi) → MobileDrawer (to'liq ekran, accordion,
- *            ichida qidiruv, til, maxsus imkoniyatlar, aloqa).
+ *            ichida qidiruv tugmasi, til, maxsus imkoniyatlar, aloqa).
+ *   Qidiruv — SearchPalette (markazdagi oyna, sahifani surmaydi): Topbar tugmasi, drawer, Ctrl/⌘+K va «/».
  * Sahifa (pathname) o'zgarganda hamma panel yopiladi va sahifa tepaga qaytadi.
+ * Smart sticky: yuqori qator ham <header> ichida; header `top: -(yuqori qator + 12px)` bilan yopishadi, ya'ni
+ * scroll'da yuqori qator yig'iladi va 60px'lik ixcham navigatsiya qoladi (hech qaysi balandlik o'zgarmaydi).
+ * Chuqurlik: scroll'da sticky qator shisha (backdrop-filter) + ko'p qatlamli soya + pastki yorug'lik chizig'i,
+ * logo hover'da 3D egiladi va yaltiraydi. Hammasi tokenlarga bog'liq (--tilt-angle, --glass-*, --shadow-depth) —
+ * prefers-reduced-motion va oq-qora rejimda o'chadi. Balandlik o'zgarmaydi (CLS yo'q).
  */
 export default function Header() {
     const {t, i18n} = useTranslation();
-    const {navParent, handlerSelect, getCookie} = useContext(AppContext);
+    const {navParent, getCookie} = useContext(AppContext);
     const lang = getCookie?.i18next || i18n.resolvedLanguage || "ru";
     const items = useMemo(() => prepareMenu(navParent), [navParent]);
     const {pathname} = useLocation();
 
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
-    const [a11yOpen, setA11yOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
     const menuButtonRef = useRef(null);
     const searchButtonRef = useRef(null);
-    const a11yButtonRef = useRef(null);
-    const a11yRef = useRef(null);
-    const searchRowRef = useRef(null);
+    const headerRef = useRef(null);
 
     const closeAll = useCallback(() => {
         setDrawerOpen(false);
         setSearchOpen(false);
-        setA11yOpen(false);
     }, []);
 
     // Yangi sahifa: panellar yopiladi, sahifa boshidan ko'rsatiladi
@@ -70,42 +75,58 @@ export default function Header() {
         return () => mql.removeEventListener?.("change", onChange);
     }, []);
 
-    // Sahifa pastga aylantirilganda header soyasi
+    // Smart sticky: header manfiy `top` bilan yopishadi — scroll'da yuqori qator va qator ustidagi bo'sh joy
+    // ekrandan chiqib ketadi, ixcham navigatsiya qoladi (balandlik o'zgarmaydi, CLS yo'q). Bu yerda faqat:
+    //   --collapse (0…1) — yuqori qator mazmuni scroll bilan birga so'nadi;
+    //   scrolled — header to'liq yopishganda shisha fon va soya yoqiladi.
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
-        onScroll();
+        const el = headerRef.current;
+        if (!el) return undefined;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const offset = -parseFloat(getComputedStyle(el).top) || 0;
+            const y = window.scrollY;
+            el.style.setProperty("--collapse", offset ? Math.min(y / offset, 1).toFixed(3) : "1");
+            setScrolled(y > 0 && y >= offset - 1);
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        update();
         window.addEventListener("scroll", onScroll, {passive: true});
-        return () => window.removeEventListener("scroll", onScroll);
+        window.addEventListener("resize", onScroll);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+        };
     }, []);
 
-    // Maxsus imkoniyatlar paneli: tashqariga bosish va Escape yopadi
+    // Qidiruv: Ctrl/⌘+K istalgan joyda, «/» — matn maydonida bo'lmaganda
     useEffect(() => {
-        if (!a11yOpen) return undefined;
-        const onPointerDown = (e) => {
-            if (!a11yRef.current?.contains(e.target)) setA11yOpen(false);
-        };
         const onKeyDown = (e) => {
-            if (e.key !== "Escape") return;
-            setA11yOpen(false);
-            a11yButtonRef.current?.focus();
+            const typing = e.target instanceof HTMLElement
+                && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+            if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+                e.preventDefault();
+                setDrawerOpen(false);
+                setSearchOpen((v) => !v);
+            } else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault();
+                setDrawerOpen(false);
+                setSearchOpen(true);
+            }
         };
-        document.addEventListener("pointerdown", onPointerDown);
         document.addEventListener("keydown", onKeyDown);
-        return () => {
-            document.removeEventListener("pointerdown", onPointerDown);
-            document.removeEventListener("keydown", onKeyDown);
-        };
-    }, [a11yOpen]);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, []);
 
-    // Qidiruv qatori ochilganda fokus maydonga o'tadi
-    useEffect(() => {
-        if (searchOpen) searchRowRef.current?.querySelector("input")?.focus();
-    }, [searchOpen]);
-
-    const closeSearch = () => {
-        setSearchOpen(false);
-        searchButtonRef.current?.focus();
-    };
+    const closeSearch = useCallback(() => setSearchOpen(false), []);
+    const openSearchFromDrawer = useCallback(() => {
+        setDrawerOpen(false);
+        setSearchOpen(true);
+    }, []);
 
     const skipToContent = (e) => {
         e.preventDefault();
@@ -116,49 +137,24 @@ export default function Header() {
         <>
             <a href="#main-content" className={styles.skip} onClick={skipToContent}>{t("Header.skipToContent")}</a>
 
-            <div className={styles.topbar}>
-                <Container className={styles.topbarInner}>
-                    <ContactLinks className={styles.topList} linkClassName={styles.topLink}/>
-                    <div className={styles.tools}>
-                        <label className={styles.lang}>
-                            <IconGlobe/>
-                            <span className={styles.srOnly}>{t("Header.language")}</span>
-                            <select value={lang} onChange={handlerSelect} className={styles.langSelect}>
-                                {LANGUAGES.map(({code, label}) => (
-                                    <option key={code} value={code}>{label}</option>
-                                ))}
-                            </select>
-                        </label>
+            <header ref={headerRef} className={styles.header} data-scrolled={scrolled || undefined}>
+                {/* Yuqori qator (faqat desktop): scroll bilan header tepasidan chiqib ketadi va so‘nadi (--collapse) */}
+                <Topbar searchOpen={searchOpen} searchButtonRef={searchButtonRef}
+                        onToggleSearch={() => setSearchOpen(true)}/>
 
-                        <div ref={a11yRef} className={styles.popoverWrap}>
-                            <button ref={a11yButtonRef} type="button" className={styles.toolButton}
-                                    aria-expanded={a11yOpen} aria-controls="header-a11y-panel"
-                                    onClick={() => setA11yOpen((v) => !v)}>
-                                <IconEye size={18}/>
-                                <span>{t("Header.accessibility")}</span>
-                            </button>
-                            <div id="header-a11y-panel" className={styles.popover} hidden={!a11yOpen}>
-                                <A11yControls/>
-                            </div>
-                        </div>
-
-                        <button ref={searchButtonRef} type="button" className={styles.toolButton}
-                                aria-expanded={searchOpen} aria-controls="header-search"
-                                onClick={() => setSearchOpen((v) => !v)}>
-                            <IconSearch size={18}/>
-                            <span>{t("Search.search")}</span>
-                        </button>
-
-                        <SocialLinks className={styles.socials} linkClassName={styles.socialLink}/>
-                    </div>
-                </Container>
-            </div>
-
-            <header className={styles.header} data-scrolled={scrolled || undefined}>
                 <Container className={styles.bar}>
                     <Link to="/" className={styles.logo} onClick={onNavigate}>
-                        <img src={LOGO_SRC} alt="" width="56" height="48"/>
+                        {/* logoMark: hover'da 3D egilish va logo shakli bo'yicha yorug'lik yaltirashi (CSS) */}
+                        <span className={styles.logoMark} style={LOGO_MASK} aria-hidden="true">
+                            <img src={LOGO_SRC} alt="" width="64" height="55"/>
+                        </span>
                         <span className={styles.logoText}>{t("Title")}</span>
+                        {/* Lockup (≥1600px): nom yangi alifboda, logo rasmidagi mayda yozuv o'rniga. Havola nomi —
+                            yuqoridagi logoText, shuning uchun ekran o'quvchidan yashirilgan */}
+                        <span className={styles.lockup} aria-hidden="true">
+                            <span className={styles.lockupName}>ÖZLITINEFTGAZ</span>
+                            <span className={styles.lockupTag}>{t("Header.tagline")}</span>
+                        </span>
                     </Link>
 
                     <div className={styles.desktopNav}>
@@ -172,24 +168,15 @@ export default function Header() {
                         <span>{t("Header.menu")}</span>
                     </button>
                 </Container>
-
-                <div id="header-search" ref={searchRowRef} className={styles.searchRow} hidden={!searchOpen}
-                     onKeyDown={(e) => e.key === "Escape" && closeSearch()}>
-                    <Container className={styles.searchInner}>
-                        <SearchForm onDone={() => setSearchOpen(false)}/>
-                        <button type="button" className={styles.iconButton} onClick={closeSearch}
-                                aria-label={t("Header.closeSearch")}>
-                            <IconClose/>
-                        </button>
-                    </Container>
-                </div>
             </header>
 
             {/* «Asosiy mazmunga ötiş» havolasi fokusni shu yerga olib keladi */}
             <div id="main-content" tabIndex={-1} className={styles.mainAnchor}/>
 
             <MobileDrawer id={DRAWER_ID} open={drawerOpen} onClose={closeDrawer} onNavigate={onNavigate}
-                          items={items} lang={lang} returnFocusRef={menuButtonRef}/>
+                          items={items} lang={lang} returnFocusRef={menuButtonRef} onOpenSearch={openSearchFromDrawer}/>
+
+            <SearchPalette open={searchOpen} onClose={closeSearch} items={items} lang={lang}/>
         </>
     );
 }

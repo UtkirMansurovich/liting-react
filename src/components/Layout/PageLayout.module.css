@@ -9,7 +9,7 @@
   flex: 1 0 auto;
   min-width: 0;
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
 }
 

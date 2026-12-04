@@ -15,13 +15,17 @@
     "fontMedium": "Örta şrift",
     "fontLarge": "Katta şrift",
     "skipToContent": "Asosiy mazmunga ötiş",
-    "social": "Ijtimoiy tarmoqlar"
+    "social": "Ijtimoiy tarmoqlar",
+    "viewSection": "Bölimga ötiş",
+    "tagline": "Loyihalaş · Tadqiqot",
+    "reset": "Qayta tiklaş"
   },
   "Contrast": {
     "contrast": "Kontrast",
     "standard": "Standart",
     "blackWhite": "Oq-qora",
-    "fontSize": "Şrift hajmi"
+    "fontSize": "Şrift hajmi",
+    "sample": "Öö Ğğ Şş Çç — matn şunday körinadi"
   },
   "StartBanner": {
     "readMore": "Batafsil"
@@ -798,7 +802,21 @@
     "notFound1": "",
     "notFound2": "kalit sözi böyiça maʼlumot topilmadi",
     "notFound3": "Qayta urinib köring ...",
-    "noResultsFound": "Heç qanday natija topilmadi"
+    "noResultsFound": "Heç qanday natija topilmadi",
+    "recent": "Soʼnggi qidiruvlar",
+    "clearRecent": "Tozalaş",
+    "quickLinks": "Tezkor havolalar",
+    "sections": "Bölimlar",
+    "materials": "Materiallar",
+    "allResults": "Barça natijalar ({{count}})",
+    "searchFor": "Butun saytdan «{{keyword}}» ni qidiriş",
+    "status": "Topilgan moslik: {{count}}",
+    "loading": "Qidirilmoqda…",
+    "clearQuery": "Maydonni tozalaş",
+    "tryOther": "Boşqa sözlar bilan urinib köring yoki töliq qidiruvni oçing",
+    "hintNavigate": "tanlaş",
+    "hintOpen": "oçiş",
+    "hintClose": "yopiş"
   },
   "Visitors": {
     "visit": "Taşriflar",

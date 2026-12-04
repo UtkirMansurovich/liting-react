@@ -14,14 +14,14 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   text-align: left;
 }
 
 /* To'q bo'limda (Mentors) kartochka foni shaffof */
 .dark {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--color-fill-on-dark);
 }
 
 .interactive {
@@ -84,14 +84,14 @@
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   overflow-wrap: break-word;
 }
 
 .position {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   overflow-wrap: break-word;
 }
 

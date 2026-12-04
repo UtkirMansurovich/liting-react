@@ -94,7 +94,7 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
   background: transparent; /* to'q bo'limda ham ko'rinsin */
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),

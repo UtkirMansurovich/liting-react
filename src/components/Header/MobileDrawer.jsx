@@ -3,9 +3,9 @@ import {createPortal} from "react-dom";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {MenuList} from "./MenuTree";
-import {A11yControls, LanguageButtons, SearchForm} from "./Controls";
+import {A11yControls, LanguageButtons} from "./Controls";
 import {ContactLinks, LOGO_SRC, SocialLinks} from "./siteInfo";
-import {IconClose} from "./icons";
+import {IconClose, IconSearch} from "./icons";
 import {usePresence} from "../../ui/motion";
 import styles from "./MobileDrawer.module.css";
 
@@ -17,7 +17,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Ochiq paytda: orqa fon scroll bo'lmaydi, Tab dialog ichida aylanadi, Escape yopadi, fokus
  * hamburger tugmasiga qaytadi. O'ngdan kirib, o'ngga chiqib yopiladi (usePresence).
  */
-export function MobileDrawer({id, open, onClose, onNavigate, items, lang, returnFocusRef}) {
+export function MobileDrawer({id, open, onClose, onNavigate, items, lang, returnFocusRef, onOpenSearch}) {
     const {t} = useTranslation();
     const panelRef = useRef(null);
     const closeRef = useRef(null);
@@ -81,7 +81,11 @@ export function MobileDrawer({id, open, onClose, onNavigate, items, lang, return
             </div>
 
             <div className={styles.body}>
-                <SearchForm onDone={onNavigate}/>
+                {/* Qidiruv maydoniga o'xshash tugma: drawer yopilib, qidiruv oynasi (SearchPalette) ochiladi */}
+                <button type="button" className={styles.searchTrigger} aria-haspopup="dialog" onClick={onOpenSearch}>
+                    <IconSearch size={20}/>
+                    <span>{t("Search.placeholder")}</span>
+                </button>
 
                 <nav aria-label={t("Header.mainMenu")} className={styles.menu}>
                     <MenuList items={items} lang={lang} onNavigate={onNavigate} variant="drawer"/>

@@ -6,7 +6,7 @@
   min-height: clamp(620px, 82vh, 820px);
   overflow: hidden;
   background: var(--color-navy-950);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   font-family: var(--font-sans);
 }
 
@@ -76,13 +76,13 @@
 .title {
   max-width: 22ch;
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: var(--text-5xl);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-transform: none;
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   text-wrap: balance;
   overflow-wrap: break-word;
   display: -webkit-box;
@@ -97,7 +97,7 @@
   margin: 0;
   font-size: var(--text-lg);
   line-height: var(--leading-normal);
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -147,7 +147,7 @@
   line-height: var(--leading-tight);
   letter-spacing: 0.04em;
   text-transform: none;
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
 }
 
 .brand::before {
@@ -157,7 +157,7 @@
   height: 3px;
   margin-bottom: var(--space-3);
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--color-accent-vivid);
 }
 
 .tagline {
@@ -166,7 +166,7 @@
   font-size: var(--text-sm);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
 }
 
 .loading {
@@ -233,7 +233,7 @@
 
 .control:hover {
   border-color: var(--color-neutral-0);
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--color-fill-on-dark-hover);
 }
 
 .control:active {
@@ -304,7 +304,7 @@
   height: 10px;
   margin: -5px 0 0 -12px;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--color-accent-vivid);
   opacity: 0;
   transform-origin: left center;
   transition: opacity var(--duration-base) var(--ease-standard);

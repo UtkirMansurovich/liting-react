@@ -1,6 +1,6 @@
 .page {
   font-family: var(--font-sans);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   background: var(--color-bg);
   min-height: 100vh;
 }
@@ -10,7 +10,7 @@
   top: 0;
   z-index: var(--z-header);
   background: var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   font-size: var(--text-sm);
 }
 
@@ -26,7 +26,7 @@
   margin: 0 auto 0 0;
   font-weight: var(--weight-bold);
   font-size: var(--text-md);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
 }
 
 .toggleGroup {
@@ -42,7 +42,7 @@
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   font: inherit;
   cursor: pointer;
 }
@@ -68,7 +68,7 @@
   font-family: var(--font-sans);
   font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   text-transform: none;
 }
 
@@ -102,12 +102,12 @@
   gap: 2px;
   padding: var(--space-2) var(--space-3) var(--space-3);
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .swatchInfo code {
   font-family: var(--font-mono);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   overflow-wrap: anywhere;
 }
 
@@ -123,13 +123,13 @@
 .typeLabel {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .typeSample {
   margin: 0;
   min-width: 0;
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   line-height: var(--leading-tight);
   overflow-wrap: break-word;
 }
@@ -139,7 +139,7 @@
   margin: 0;
   font-size: var(--text-md);
   line-height: var(--leading-normal);
-  color: var(--color-text);
+  color: var(--color-text-primary);
 }
 
 .row {
@@ -155,12 +155,12 @@
   gap: var(--space-4);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .spaceBar {
   height: 12px;
-  background: var(--color-accent);
+  background: var(--color-accent-vivid);
   border-radius: 2px;
 }
 
@@ -174,7 +174,7 @@
   border: 1px solid var(--color-border);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 @media (max-width: 575px) {

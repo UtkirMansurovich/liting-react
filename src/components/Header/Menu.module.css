@@ -50,7 +50,7 @@
   font-family: var(--font-sans);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   text-align: start;
   text-decoration: none;
   text-transform: none;
@@ -70,7 +70,7 @@
 .link[aria-current="page"] {
   color: var(--color-link);
   font-weight: var(--weight-semibold);
-  box-shadow: inset 3px 0 0 var(--color-accent);
+  box-shadow: inset 3px 0 0 var(--color-accent-vivid);
 }
 
 .parent {
@@ -87,7 +87,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   cursor: pointer;
 }
 
@@ -134,7 +134,7 @@
 .drawer[data-level="0"] > .item > .row > .link {
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
 }
 
 .drawer[data-level="0"] > .item > .row > .link[aria-current="page"],
@@ -142,16 +142,141 @@
   color: var(--color-link);
 }
 
+/* Drawer ochilganda yuqori bandlar o'ngdan ketma-ket kiradi (--i — MenuTree.jsx, tokenlar 0 bo'lsa darhol) */
+.drawer[data-level="0"] > .item {
+  animation: itemIn var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc((var(--i, 0) + 1) * var(--stagger-step));
+}
+
+.label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* ---------- Desktop dropdown: ixcham ---------- */
 .dropdown .link {
-  min-height: 40px;
-  padding: var(--space-2) var(--space-3);
+  position: relative;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
   font-size: var(--text-sm);
+  color: var(--color-text-heading);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+/* Ikonka «chip»i: brend rangidagi yumshoq kvadrat, hover'da to'liq rangga o'tadi va biroz ko'tariladi */
+.icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-link);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent-primary) 8%, transparent);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+.dropdown .link:hover .icon,
+.dropdown .link:focus-visible .icon,
+.dropdown .link[aria-current="page"] .icon {
+  background: var(--color-action);
+  color: var(--color-on-action);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-accent-primary) 60%, transparent);
+}
+
+:global(:root[data-contrast="bw"]) .icon {
+  background: transparent;
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+:global(:root[data-contrast="bw"]) .dropdown .link:hover .icon,
+:global(:root[data-contrast="bw"]) .dropdown .link:focus-visible .icon {
+  box-shadow: none;
+}
+
+/* Hover: band yengil o'ngga siljiydi (3D «chiqish» hissi), ikonka esa biroz ko'tariladi */
+@media (hover: hover) {
+  .dropdown .link:hover {
+    transform: translateX(calc(var(--hover-lift) * -1.33));
+  }
+
+  .dropdown .link:hover .icon {
+    transform: translateY(calc(var(--hover-lift) / 2)) scale(calc(2 - var(--depth-scale)));
+  }
 }
 
 .dropdown .toggle {
   width: 40px;
   min-height: 40px;
+}
+
+/* Chap aksent chizig'i: hover / fokus / joriy sahifada pastdan-yuqoriga «o'sadi» (scaleY) */
+.dropdown .link::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: var(--space-1);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-accent-vivid);
+  transform: scaleY(0);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+/* Havolalarda o'ngda strelka (chegaralardan chizilgan, ekran o'quvchiga ko'rinmaydi) */
+.dropdown a.link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  opacity: 0;
+  transform: translateX(-4px) rotate(45deg);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+/* Chap chiziq faqat joriy sahifada (hover'ni ikonka va fon ko'rsatadi) */
+.dropdown .link[aria-current="page"]::before {
+  transform: none;
+}
+
+.dropdown .link:hover,
+.dropdown .link:focus {
+  background: var(--color-bg-muted);
+}
+
+.dropdown a.link:hover::after,
+.dropdown a.link:focus-visible::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+/* Dropdown'da joriy sahifa belgisi — yuqoridagi chiziq (inset soya o'rniga) */
+.dropdown .link[aria-current="page"] {
+  box-shadow: none;
+}
+
+.dropdown .link[aria-current="page"]:focus-visible {
+  box-shadow: var(--focus-ring);
 }
 
 /* Ochilish: yuqoridan biroz tushib paydo bo'ladi (faqat transform/opacity). Yopilish darhol —
@@ -160,5 +285,12 @@
   from {
     opacity: 0;
     transform: translateY(var(--menu-offset));
+  }
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--reveal-distance));
   }
 }

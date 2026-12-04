@@ -33,18 +33,18 @@
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   line-height: var(--leading-snug);
-  color: var(--color-accent);
+  color: var(--color-accent-vivid);
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-transform: none;
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -58,7 +58,7 @@
   margin: 0;
   font-size: var(--text-lg);
   line-height: var(--leading-normal);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .action {

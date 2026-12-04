@@ -44,7 +44,7 @@
 .title {
   margin: 0;
   padding: var(--space-6) var(--space-5) var(--space-5);
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);

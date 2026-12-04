@@ -1,7 +1,7 @@
 .section {
   font-family: var(--font-sans);
   padding-block: var(--space-section);
-  color: var(--color-text);
+  color: var(--color-text-primary);
 }
 
 .compact {
@@ -19,11 +19,11 @@
 .inverse {
   background: var(--color-bg-inverse);
   /* Ichidagi komponentlar to'q fonga moslashadi */
-  --color-text: var(--color-text-inverse);
-  --color-text-muted: var(--color-text-inverse-muted);
-  --color-heading: var(--color-text-inverse);
-  --color-border: rgba(255, 255, 255, 0.18);
-  --color-link: var(--color-brand-200);
-  --color-link-hover: var(--color-neutral-0);
-  color: var(--color-text);
+  --color-text-primary: var(--color-text-on-dark);
+  --color-text-secondary: var(--color-text-on-dark-muted);
+  --color-text-heading: var(--color-text-on-dark);
+  --color-border: var(--color-border-on-dark);
+  --color-link: var(--color-link-on-dark);
+  --color-link-hover: var(--color-text-on-dark);
+  color: var(--color-text-primary);
 }

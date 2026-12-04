@@ -5,7 +5,7 @@
   display: block;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: var(--color-neutral-100);
+  background: var(--color-skeleton);
 }
 
 .bone::after {

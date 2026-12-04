@@ -3,6 +3,7 @@ import {Link, useLocation} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {containsPath, menuHref, menuLabel} from "./menu";
 import {IconChevron} from "./icons";
+import {MenuIcon} from "./menuIcons";
 import styles from "./Menu.module.css";
 
 /**
@@ -15,14 +16,18 @@ import styles from "./Menu.module.css";
 export function MenuList({items, lang, onNavigate, variant = "drawer", level = 0, id, hidden}) {
     return (
         <ul id={id} hidden={hidden} className={`${styles.list} ${styles[variant]}`} data-level={level}>
-            {items.map((item) => (
-                <MenuNode key={item.id} item={item} lang={lang} onNavigate={onNavigate} variant={variant} level={level}/>
+            {items.map((item, index) => (
+                <MenuNode key={item.id} item={item} lang={lang} onNavigate={onNavigate} variant={variant} level={level}
+                          index={index}/>
             ))}
         </ul>
     );
 }
 
-function MenuNode({item, lang, onNavigate, variant, level}) {
+// Drawer ochilganda yuqori bandlar ketma-ket chiqadi; 8 tadan keyingilari birga (kutish cho'zilmasin)
+const STAGGER_MAX = 8;
+
+function MenuNode({item, lang, onNavigate, variant, level, index}) {
     const {t} = useTranslation();
     const {pathname} = useLocation();
     const listId = useId();
@@ -33,18 +38,24 @@ function MenuNode({item, lang, onNavigate, variant, level}) {
     const [open, setOpen] = useState(() => hasChildren && containsPath(item, pathname));
     const isCurrent = href !== null && pathname === href;
     const toggle = () => setOpen((value) => !value);
+    // Desktop dropdown'ning birinchi darajasida har bandda ikonka (menuIcons.jsx, nom bo'yicha tanlanadi)
+    const icon = variant === "dropdown" && level === 1 ? (
+        <span className={styles.icon}><MenuIcon node={item}/></span>
+    ) : null;
 
     return (
-        <li className={styles.item}>
+        <li className={styles.item} style={level === 0 ? {"--i": Math.min(index, STAGGER_MAX)} : undefined}>
             <div className={styles.row}>
                 {href ? (
                     <Link to={href} className={styles.link} aria-current={isCurrent ? "page" : undefined} onClick={onNavigate}>
-                        {label}
+                        {icon}
+                        <span className={styles.label}>{label}</span>
                     </Link>
                 ) : (
                     <button type="button" className={`${styles.link} ${styles.parent}`} aria-expanded={open}
                             aria-controls={listId} onClick={toggle}>
-                        <span>{label}</span>
+                        {icon}
+                        <span className={styles.label}>{label}</span>
                         <IconChevron className={styles.chevron}/>
                     </button>
                 )}

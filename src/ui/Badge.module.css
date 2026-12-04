@@ -8,21 +8,22 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
   white-space: nowrap;
 }
 
 .neutral {
   background: var(--color-bg-muted);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .brand {
-  background: var(--color-brand-50);
-  color: var(--color-brand-700);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-on-soft);
 }
 
 .inverse {
-  background: var(--color-navy-950);
-  color: var(--color-neutral-0);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-dark);
 }

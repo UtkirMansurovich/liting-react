@@ -22,7 +22,7 @@ body {
   font-size: var(--text-md);
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   background: var(--color-bg);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -40,10 +40,10 @@ h4,
 h5,
 h6 {
   margin: 0 0 var(--space-3);
-  font-family: inherit;
+  font-family: var(--font-heading);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
 }
 
 p {
@@ -166,8 +166,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--color-brand-100);
-  color: var(--color-neutral-900);
+  background: var(--color-selection-bg);
+  color: var(--color-selection-text);
 }
 
 /* Klaviatura fokusi har doim ko'rinadi; komponentlar o'z :focus-visible uslubini beradi,
@@ -199,8 +199,8 @@ main .app-boot {
 .app-boot > span {
   width: 36px;
   height: 36px;
-  border: 3px solid var(--color-neutral-200);
-  border-top-color: var(--color-brand-500);
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent-vivid);
   border-radius: 50%;
   animation: app-boot-spin 0.8s linear infinite;
 }

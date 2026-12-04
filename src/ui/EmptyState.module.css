@@ -8,7 +8,7 @@
   padding: var(--space-12) var(--space-6);
   text-align: center;
   font-family: var(--font-sans);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .icon {
@@ -19,7 +19,7 @@
   height: 64px;
   border-radius: var(--radius-full);
   background: var(--color-bg-muted);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .error .icon {
@@ -33,7 +33,7 @@
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
   text-transform: none;
-  color: var(--color-heading);
+  color: var(--color-text-heading);
 }
 
 .text {
@@ -41,7 +41,7 @@
   margin: 0;
   font-size: var(--text-md);
   line-height: var(--leading-normal);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .action {

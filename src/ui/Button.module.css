@@ -84,13 +84,13 @@
 /* To'q fon ustida (Section tone="inverse", banner) */
 .inverse {
   background: transparent;
-  border-color: var(--color-neutral-0);
-  color: var(--color-neutral-0);
+  border-color: var(--color-text-on-dark);
+  color: var(--color-text-on-dark);
 }
 
 .inverse:hover {
-  background: var(--color-neutral-0);
-  color: var(--color-navy-950);
+  background: var(--color-text-on-dark);
+  color: var(--color-text-heading);
 }
 
 .icon {

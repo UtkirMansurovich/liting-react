@@ -12,7 +12,7 @@
 }
 
 .quoteIcon {
-  color: var(--color-accent);
+  color: var(--color-accent-vivid);
 }
 
 .quote {
@@ -24,7 +24,7 @@
 
 .text {
   font-size: var(--text-md);
-  color: var(--color-text);
+  color: var(--color-text-primary);
 }
 
 .author {
@@ -61,13 +61,13 @@
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   overflow-wrap: break-word;
 }
 
 .role {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   overflow-wrap: break-word;
 }

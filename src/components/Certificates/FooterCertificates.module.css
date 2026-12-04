@@ -1,7 +1,7 @@
 /* Footer (template .bg-custom-black) va copyright orasidagi sertifikatlar qatori */
 .strip {
   padding-block: var(--space-6);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--color-border-on-dark);
   background: var(--color-bg-inverse);
   font-family: var(--font-sans);
 }
@@ -23,7 +23,7 @@
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
 }
 
 .list {

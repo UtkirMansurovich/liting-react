@@ -15,13 +15,17 @@
     "fontMedium": "Средний шрифт",
     "fontLarge": "Крупный шрифт",
     "skipToContent": "Перейти к содержимому",
-    "social": "Социальные сети"
+    "social": "Социальные сети",
+    "viewSection": "Перейти в раздел",
+    "tagline": "Проектирование · Исследования",
+    "reset": "Сбросить"
   },
   "Contrast": {
     "contrast": "Контраст",
     "standard": "Стандартный",
     "blackWhite": "Черно-белый",
-    "fontSize": "Размер шрифта"
+    "fontSize": "Размер шрифта",
+    "sample": "Аа Бб Вв — так будет выглядеть текст"
   },
   "StartBanner": {
     "readMore": "ЧИТАТЬ ДАЛЕЕ"
@@ -798,7 +802,21 @@
     "notFound1": "По ключевым словам",
     "notFound2": "ничего не найдено",
     "notFound3": "Попробуйте снова ...",
-    "noResultsFound": "Результаты не найдены"
+    "noResultsFound": "Результаты не найдены",
+    "recent": "Недавние запросы",
+    "clearRecent": "Очистить",
+    "quickLinks": "Быстрые ссылки",
+    "sections": "Разделы",
+    "materials": "Материалы",
+    "allResults": "Все результаты ({{count}})",
+    "searchFor": "Искать «{{keyword}}» по всему сайту",
+    "status": "Найдено совпадений: {{count}}",
+    "loading": "Идёт поиск…",
+    "clearQuery": "Очистить поле",
+    "tryOther": "Попробуйте другие слова или откройте полный поиск",
+    "hintNavigate": "выбор",
+    "hintOpen": "открыть",
+    "hintClose": "закрыть"
   },
   "Visitors": {
     "visit": "Посещения",

@@ -35,10 +35,10 @@
   height: 100%;
   min-height: 88px;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--color-border-on-dark);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--color-text-inverse);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark);
   font-family: var(--font-sans);
   text-align: left;
   cursor: pointer;
@@ -50,7 +50,7 @@
 
 .program:hover {
   border-color: var(--color-brand-500);
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--color-fill-on-dark-hover);
 }
 
 @media (hover: hover) {
@@ -102,14 +102,14 @@
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-dark);
   overflow-wrap: break-word;
 }
 
 .sub {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-on-dark-muted);
 }
 
 .arrow {
@@ -131,5 +131,5 @@
 .empty {
   margin: 0;
   font-family: var(--font-sans);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }

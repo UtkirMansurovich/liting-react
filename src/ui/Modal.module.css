@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: rgba(3, 14, 39, 0.6);
+  background: var(--color-overlay);
   backdrop-filter: blur(4px);
   font-family: var(--font-sans);
   animation: fade var(--duration-base) var(--ease-out);
@@ -32,7 +32,7 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   box-shadow: var(--shadow-lg);
   outline: none;
   animation: rise var(--duration-slow) var(--ease-out);
@@ -63,7 +63,7 @@
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
   text-transform: none;
-  color: var(--color-heading);
+  color: var(--color-text-heading);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -80,7 +80,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 }
@@ -91,7 +91,7 @@
 
 .close:hover {
   background: var(--color-bg-muted);
-  color: var(--color-heading);
+  color: var(--color-text-heading);
 }
 
 .close:focus {

@@ -43,8 +43,9 @@
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-heading);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  color: var(--color-text-heading);
 }
 
 .ghost,
@@ -73,5 +74,5 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }

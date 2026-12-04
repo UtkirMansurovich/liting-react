@@ -5,9 +5,16 @@
  * oraliqlarni FAQAT shu o'zgaruvchilardan oladi. Bu fayl faqat CSS o'zgaruvchilarini
  * e'lon qiladi; yalang'och teglarning bazaviy uslubi — src/styles/base.css, shriftlar — fonts.css.
  *
- * Rang kontrasti (WCAG): oq fonda matn uchun --color-text (19:1), --color-text-muted (5.7:1),
- * --color-brand-600 (5.1:1). --color-brand-500 (asl template rangi) oq fonda faqat 3.1:1 —
- * u matn uchun emas, bezak, katta raqamlar va to'q fon ustidagi aksent uchun.
+ * Ikki qatlam: 1) palitra (--color-brand-*, --color-navy-*, --color-ink-*, --color-neutral-*) — xom qiymatlar,
+ * komponentlar ularni to'g'ridan-to'g'ri ishlatmaydi; 2) semantik tokenlar (--color-text-*, --color-accent-*,
+ * --color-bg-*, --color-border-*, --color-*-on-dark) — komponentlar FAQAT shularni ishlatadi. Maxsus
+ * imkoniyatlar (oq-qora) rejimi faqat semantik tokenlarni qayta belgilaydi — komponentda rang yozilmaydi.
+ *
+ * Rang kontrasti (WCAG, oq fonda): --color-text-primary 17.9:1, --color-text-heading 19:1,
+ * --color-text-secondary 7.6:1, --color-text-muted 4.8:1 (faqat oq fonda, kulrang fonda emas),
+ * --color-accent-primary 5.1:1, --color-accent-secondary 14.5:1. --color-accent-vivid (asl template
+ * apelsini) oq fonda 3.1:1 — matn uchun emas: bezak, chiziq, ikonka foni, to'q fon ustidagi aksent.
+ * To'q fonda (navy-950): --color-text-on-dark 18.3:1, --color-text-on-dark-muted 12.9:1, --color-link-on-dark 12.3:1.
  *
  * Breakpoint'lar (CSS o'zgaruvchisi media query ichida ishlamaydi, shu qiymatlar yoziladi;
  * eski Bootstrap 4 bilan bir xil): sm 576px · md 768px · lg 992px · xl 1200px.
@@ -37,35 +44,76 @@
   --color-neutral-700: #3e4859;
   --color-neutral-900: #111827;
 
+  /* ---------- Matn uchun «siyoh» (ko'mir-ko'k, sof qora o'rniga) ---------- */
+  --color-ink-900: #0f172a;
+  --color-ink-600: #475569;
+  --color-ink-500: #64748b;
+  --color-ink-300: #cbd5e1;
+  --color-ink-50: #f8fafc;
+
   /* ---------- Holat ranglari ---------- */
   --color-success: #1f7a4a;
   --color-warning: #a86400;
   --color-danger: #c62828;
   --color-info: #1d5fa8;
 
-  /* ---------- Vazifa bo'yicha (komponentlar shularni ishlatadi) ---------- */
+  /* ================= SEMANTIK TOKENLAR (komponentlar faqat shularni ishlatadi) ================= */
+
+  /* ---------- Matn ---------- */
+  --color-text-primary: var(--color-ink-900);     /* asosiy matn */
+  --color-text-secondary: var(--color-ink-600);   /* ikkinchi darajali: anons, meta, izoh, kulrang fonda ham */
+  --color-text-muted: var(--color-ink-500);       /* yordamchi: placeholder, mayda izoh (faqat oq fonda) */
+  --color-text-heading: var(--color-navy-950);    /* sarlavhalar — korporativ to'q ko'k */
+  --color-text-on-dark: var(--color-ink-50);      /* to'q fon: top-bar, footer, Hero, to'q bo'limlar */
+  --color-text-on-dark-muted: var(--color-ink-300);
+  --color-text-on-accent: var(--color-neutral-0); /* aksent (tugma) foni ustidagi matn */
+
+  /* ---------- Aksentlar (korporativ olov-apelsin va to'q ko'k) ---------- */
+  --color-accent-primary: var(--color-brand-600);   /* tugma, havola, faol holat (oq fonda AA) */
+  --color-accent-hover: var(--color-brand-700);
+  --color-accent-secondary: var(--color-navy-800);  /* ikkinchi darajali aksent: ko'k ikonka, chegara, tugma */
+  --color-accent-secondary-hover: var(--color-navy-950);
+  --color-accent-vivid: var(--color-brand-500);     /* bezak: indikator, chiziq, to'q fondagi aksent */
+  --color-accent-soft: var(--color-brand-50);       /* aksent ikonka/teg foni */
+  --color-accent-glow: rgba(253, 93, 20, 0.45);     /* aksent chiziq/tugma nuri (soya) */
+  --color-accent-on-soft: var(--color-brand-700);   /* --color-accent-soft foni ustidagi matn (teg) */
+  --color-link-on-dark: var(--color-brand-200);     /* to'q fondagi havola (11:1) */
+
+  /* ---------- Fon va chegara ---------- */
   --color-bg: var(--color-neutral-0);
   --color-bg-muted: var(--color-neutral-50);
   --color-bg-inverse: var(--color-navy-950);
+  --color-bg-inverse-raised: var(--color-navy-900); /* to'q fondagi ko'tarilgan qatlam, gradient o'rtasi */
   --color-surface: var(--color-neutral-0);
+  --color-skeleton: var(--color-neutral-100);
+  --color-selection-bg: var(--color-brand-100);    /* belgilangan matn foni */
+  --color-selection-text: var(--color-text-primary);
+  --color-surface-glass: rgba(255, 255, 255, 0.96); /* dropdown / mega-menu (backdrop-filter bilan) */
+  --color-overlay: rgba(3, 14, 39, 0.6);           /* modal orqasidagi qoplama */
   --color-border: var(--color-neutral-200);
   --color-border-strong: var(--color-neutral-300);
-  --color-text: var(--color-neutral-900);
-  --color-text-muted: var(--color-neutral-600);
-  --color-text-inverse: var(--color-neutral-0);
-  --color-text-inverse-muted: #c3cad6;
-  --color-heading: var(--color-navy-950);
-  --color-accent: var(--color-brand-500);
-  --color-link: var(--color-brand-600);
-  --color-link-hover: var(--color-brand-700);
-  --color-action: var(--color-brand-600);
-  --color-action-hover: var(--color-brand-700);
-  --color-on-action: var(--color-neutral-0);
-  --color-focus: #1d5fa8;
+  --color-border-subtle: rgba(3, 14, 39, 0.1);     /* oq panel chekkasi (soya bilan birga) */
+
+  /* To'q fon ustidagi yarim shaffof qatlamlar (top-bar, footer, Hero, to'q bo'limlar) */
+  --color-border-on-dark: rgba(255, 255, 255, 0.14);
+  --color-fill-on-dark: rgba(255, 255, 255, 0.07);
+  --color-fill-on-dark-hover: rgba(255, 255, 255, 0.12);
+
+  /* ---------- Vazifa (rol) tokenlari — aksentlarga bog'langan ---------- */
+  --color-link: var(--color-accent-primary);
+  --color-link-hover: var(--color-accent-hover);
+  --color-action: var(--color-accent-primary);
+  --color-action-hover: var(--color-accent-hover);
+  --color-on-action: var(--color-text-on-accent);
+  --color-focus: var(--color-info);
 
   /* ---------- Tipografiya ---------- */
+  /* Inter Variable (fonts.css): lotin + kirill, yangi alifbo belgilari Ö Ğ Ş Ç ʼ barcha qalinliklarda (100–900) */
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: var(--font-sans);   /* sarlavhalar alohida boshqariladi (hozircha bir xil oila) */
+  --font-numeric: var(--font-sans);   /* raqamlar, sanalar, ko'rsatkichlar — --numeric bilan birga */
   --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --numeric: tabular-nums lining-nums; /* font-variant-numeric: ustunlarda raqamlar tekis turadi */
 
   /* Kattalashtirish koeffitsienti: maxsus imkoniyatlar paneli (A / A / A) o'zgartiradi */
   --font-scale: 1;
@@ -144,6 +192,18 @@
   --press-scale: 0.98;        /* bosilgan (:active) tugma/kartochka */
   --menu-offset: -6px;        /* dropdown/popover ochilganda yuqoridan siljishi */
 
+  /* Chuqurlik (header, dropdown): yengil 3D va shisha qatlamlar. Reduced motion / oq-qora rejimda o'chadi. */
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1); /* biroz o'tib, joyiga qaytadi */
+  --tilt-angle: 6deg;         /* logo hover'da egilishi, dropdown ochilishidagi rotateX asosi */
+  --depth-scale: 0.97;        /* panel ochilayotganda kichikroqdan boshlanadi */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-blur: 16px;
+  --shadow-depth:
+    0 1px 1px rgba(3, 14, 39, 0.04),
+    0 4px 8px rgba(3, 14, 39, 0.05),
+    0 12px 24px rgba(3, 14, 39, 0.06),
+    0 24px 48px rgba(3, 14, 39, 0.08);
+
   /* ---------- Qatlamlar ---------- */
   --z-header: 100;
   --z-dropdown: 200;
@@ -158,21 +218,42 @@
 
 /* ---------- Maxsus imkoniyatlar: oq-qora rejim (App.jsx <html data-contrast="bw"> ni qo'yadi) ----------
  * App.jsx o'ramiga grayscale filtri (base.css .all-contrast) ta'sir qiladi; komponentlar
- * bundan tashqari kontrastni ham oshiradi: aksent qora, ikkinchi darajali matn to'qroq, chegaralar aniq. */
+ * bundan tashqari kontrastni ham oshiradi: aksent qora, ikkinchi darajali matn to'qroq, chegaralar aniq.
+ * Faqat semantik tokenlar qayta belgilanadi; rol tokenlari (--color-link, --color-action...) aksentlarga
+ * bog'langani uchun o'zi o'zgaradi. Bu yerda sof qora — maksimal kontrast uchun ataylab. */
 :root[data-contrast="bw"] {
-  --color-accent: #000000;
-  --color-link: #000000;
-  --color-link-hover: #000000;
-  --color-action: #000000;
-  --color-action-hover: #333333;
-  --color-text: #000000;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1f1f1f;
   --color-text-muted: #2b2b2b;
-  --color-heading: #000000;
-  --color-border: #555555;
-  --color-border-strong: #000000;
+  --color-text-heading: #000000;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #e6e6e6;
+  --color-text-on-accent: #ffffff;
+
+  --color-accent-primary: #000000;
+  --color-accent-hover: #333333;
+  --color-accent-secondary: #000000;
+  --color-accent-secondary-hover: #333333;
+  --color-accent-vivid: #000000;
+  --color-accent-soft: transparent;
+  --color-accent-glow: transparent;
+  --color-accent-on-soft: #000000;
+  --color-link-on-dark: #ffffff;
+
   --color-bg-muted: #f2f2f2;
   --color-bg-inverse: #000000;
-  --color-text-inverse-muted: #e6e6e6;
+  --color-bg-inverse-raised: #000000;
+  --color-skeleton: #e0e0e0;
+  --color-selection-bg: #000000;
+  --color-selection-text: #ffffff;
+  --color-surface-glass: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.75);
+  --color-border: #555555;
+  --color-border-strong: #000000;
+  --color-border-subtle: #000000;
+  --color-border-on-dark: rgba(255, 255, 255, 0.5);
+  --color-fill-on-dark: rgba(255, 255, 255, 0.1);
+  --color-fill-on-dark-hover: rgba(255, 255, 255, 0.2);
   --color-focus: #000000;
 
   /* Oq-qora (zaif ko'ruvchilar uchun) rejimda harakat chalg'itmasin: siljish va sanoq yo'q,
@@ -185,6 +266,10 @@
   --hover-lift: 0px;
   --press-scale: 1;
   --menu-offset: 0px;
+  --tilt-angle: 0deg;
+  --depth-scale: 1;
+  --glass-bg: #ffffff;
+  --glass-blur: 0px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -200,5 +285,7 @@
     --hover-lift: 0px;
     --press-scale: 1;
     --menu-offset: 0px;
+    --tilt-angle: 0deg;
+    --depth-scale: 1;
   }
 }

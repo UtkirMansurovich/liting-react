@@ -15,13 +15,17 @@
     "fontMedium": "Ўрта шрифт",
     "fontLarge": "Катта шрифт",
     "skipToContent": "Асосий мазмунга ўтиш",
-    "social": "Ижтимоий тармоқлар"
+    "social": "Ижтимоий тармоқлар",
+    "viewSection": "Бўлимга ўтиш",
+    "tagline": "Лойиҳалаш · Тадқиқот",
+    "reset": "Қайта тиклаш"
   },
   "Contrast": {
     "contrast": "Контраст",
     "standard": "Стандарт",
     "blackWhite": "Оқ-қора",
-    "fontSize": "Шрифт ҳажми"
+    "fontSize": "Шрифт ҳажми",
+    "sample": "Ўў Ғғ Ққ Ҳҳ — матн шундай кўринади"
   },
   "StartBanner": {
     "readMore": "Батафсил"
@@ -799,7 +803,21 @@
     "notFound1": "",
     "notFound2": "калит сўз бўйича маълумот топилмади",
     "notFound3": "Қайта уриниб кўринг ...",
-    "noResultsFound": "Ҳеч қандай натижа топилмади"
+    "noResultsFound": "Ҳеч қандай натижа топилмади",
+    "recent": "Сўнгги қидирувлар",
+    "clearRecent": "Тозалаш",
+    "quickLinks": "Тезкор ҳаволалар",
+    "sections": "Бўлимлар",
+    "materials": "Материаллар",
+    "allResults": "Барча натижалар ({{count}})",
+    "searchFor": "Бутун сайтдан «{{keyword}}» ни қидириш",
+    "status": "Топилган мослик: {{count}}",
+    "loading": "Қидирилмоқда…",
+    "clearQuery": "Майдонни тозалаш",
+    "tryOther": "Бошқа сўзлар билан уриниб кўринг ёки тўлиқ қидирувни очинг",
+    "hintNavigate": "танлаш",
+    "hintOpen": "очиш",
+    "hintClose": "ёпиш"
   },
   "Visitors": {
     "visit": "Ташрифлар",
