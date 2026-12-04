@@ -1,9 +1,10 @@
-import React, {useCallback, useContext, useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {AppContext} from "../../context";
 import {Button, Container} from "../../ui";
 import {IconArrowRight, IconChevronLeft, IconChevronRight, IconPause, IconPlay} from "../../ui/icons";
+import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
+import {useFetch} from "../../utills/useFetch";
 import {blogHref, photoUrl} from "../Blog/BlogCard";
 import styles from "./Hero.module.css";
 
@@ -12,7 +13,7 @@ const INTERVAL = 8000;
 const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Bosh sahifa banneri: /api/blog/all/main_slider yozuvlari (context.slider).
+ * Bosh sahifa banneri: /api/blog/all/main_slider yozuvlari.
  * Slaydlar ustma-ust turadi va almashadi (react-slick'siz). Avtomatik aylanish: 8 s, sichqoncha ustida
  * yoki fokus ichida bo'lsa to'xtaydi, «pauza» tugmasi bor, prefers-reduced-motion'da o'chiq.
  * Faol bo'lmagan slaydlar visibility: hidden — Tab va ekran o'quvchi ularni o'tkazib yuboradi.
@@ -22,8 +23,8 @@ const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion:
 export default function Hero() {
     const {t} = useTranslation();
     const lang = useLang();
-    const {slider, isLoading} = useContext(AppContext);
-    const slides = Array.isArray(slider) ? slider.filter(Boolean) : [];
+    const {data, loading: isLoading} = useFetch(`${BASE_URL}/api/blog/all/main_slider`);
+    const slides = Array.isArray(data?.object) ? data.object.filter(Boolean) : [];
     const count = slides.length;
 
     const [index, setIndex] = useState(0);
@@ -52,6 +53,12 @@ export default function Hero() {
                  style={{"--hero-interval": `${INTERVAL}ms`}}
                  onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
                  onFocus={() => setHovered(true)} onBlur={onBlur}>
+            {/* h1 slayd sarlavhalaridan (h2) oldin: sarlavhalar tartibi to'g'ri; .slides absolute, joylashuv o'zgarmaydi */}
+            <Container className={styles.top}>
+                <h1 className={styles.brand}>{t("Title")}</h1>
+                <p className={styles.tagline}>{t("LoadingText.text")}</p>
+            </Container>
+
             <div className={styles.slides} aria-live={playing && !hovered ? "off" : "polite"}>
                 {slides.map((slide, i) => {
                     const active = i === index;
@@ -84,11 +91,6 @@ export default function Hero() {
                     );
                 })}
             </div>
-
-            <Container className={styles.top}>
-                <h1 className={styles.brand}>{t("Title")}</h1>
-                <p className={styles.tagline}>{t("LoadingText.text")}</p>
-            </Container>
 
             {isLoading && count === 0 && <div className={styles.loading} aria-hidden="true"/>}
 

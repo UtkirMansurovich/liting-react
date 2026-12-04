@@ -14,7 +14,7 @@ export const photoUrl = (image) => (image?.hashId ? BASE_URL_PHOTO + image.hashI
  * Sarlavha va anons pick() orqali — newLatin.js'dan o'tadi.
  *   showCategory — kategoriya nomini meta qatorda ko'rsatish (aralash ro'yxatlar: qidiruv)
  */
-export function BlogCard({item, lang, showCategory = false, headingAs = "h3"}) {
+export function BlogCard({item, lang, showCategory = false, headingAs = "h3", priority}) {
     const {t} = useTranslation();
     const date = formatDate(item?.publishDate);
     const category = showCategory ? pick(item?.category, "name", lang) : "";
@@ -24,6 +24,7 @@ export function BlogCard({item, lang, showCategory = false, headingAs = "h3"}) {
             to={blogHref(item)}
             image={photoUrl(item?.mainImage)}
             headingAs={headingAs}
+            priority={priority}
             title={pick(item, "title", lang)}
             excerpt={pick(item, "anons", lang)}
             meta={(date || category || item?.view_count != null) && (

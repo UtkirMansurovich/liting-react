@@ -6,6 +6,7 @@ import {Button, Container, EmptyState, Grid, PageHeader, Pagination, Reveal, Ske
 import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
+import {useDocumentMeta} from "../../utills/useDocumentMeta";
 import {categoryCrumbs, categoryName} from "../Article/breadcrumbs";
 import {BlogCard} from "./BlogCard";
 import styles from "./BlogList.module.css";
@@ -34,6 +35,10 @@ export default function BlogList({catId}) {
 
     const title = categoryName({navParent, categoryId: catId, lang, fromApi: pick(items[0]?.category, "name", lang)});
     const crumbs = categoryCrumbs({navParent, categoryId: catId, lang, homeLabel: t("BlogPageCom.home"), fallbackName: title});
+    useDocumentMeta({
+        title: title && page > 0 ? `${title} — ${t("Pagination.page", {n: page + 1})}` : title,
+        noindex: Boolean(error) || (!loading && items.length === 0),
+    });
 
     // Faqat sahifa raqami o'zgarganda (birinchi ochilishda emas) ro'yxat boshiga qaytish
     const firstRender = useRef(true);
@@ -69,9 +74,10 @@ export default function BlogList({catId}) {
                 {items.length > 0 && (
                     <div className={styles.results} aria-busy={loading || undefined} data-loading={loading || undefined}>
                         <Grid as="ul" min="300px">
-                            {items.map((item) => (
+                            {items.map((item, i) => (
                                 <Reveal as="li" key={item.id} className={styles.item}>
-                                    <BlogCard item={item} lang={lang} headingAs="h2"/>
+                                    <BlogCard item={item} lang={lang} headingAs="h2"
+                                              priority={i === 0 ? "high" : i < 3 ? "eager" : undefined}/>
                                 </Reveal>
                             ))}
                         </Grid>

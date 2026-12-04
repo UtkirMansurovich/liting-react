@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useRef} from "react";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {Container} from "../../ui";
@@ -6,6 +6,7 @@ import {IconExternal} from "../../ui/icons";
 import {FooterCertificates} from "../Certificates/FooterCertificates";
 import {EMAIL, LOGO_SRC, MAP_URL, SocialLinks} from "../Header/siteInfo";
 import {IconPin} from "../Header/icons";
+import {useNearViewport} from "../../utills/useNearViewport";
 import styles from "./SiteFooter.module.css";
 
 const LINKS = [
@@ -29,6 +30,8 @@ const MAP_EMBED = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2997.08
 /** Sayt footer'i: kompaniya, havolalar, aloqa, xarita → sertifikatlar qatori → mualliflik huquqi. */
 export default function SiteFooter() {
     const {t} = useTranslation();
+    const mapRef = useRef(null);
+    const mapNear = useNearViewport(mapRef, "200px");
     const year = new Date().getFullYear();
 
     return (
@@ -36,7 +39,7 @@ export default function SiteFooter() {
             <Container className={styles.grid}>
                 <div className={styles.brand}>
                     <Link to="/" className={styles.logo}>
-                        <img src={LOGO_SRC} alt="" width="56" height="48" loading="lazy"/>
+                        <img src={LOGO_SRC} alt="" width="56" height="48" loading="lazy" decoding="async"/>
                         <span>{t("Title")}</span>
                     </Link>
                     <p className={styles.tagline}>{t("LoadingText.text")}</p>
@@ -83,9 +86,13 @@ export default function SiteFooter() {
 
                 <div className={styles.col}>
                     <h2 className={styles.heading}>{t("StartFooter.map")}</h2>
-                    <div className={styles.map}>
-                        <iframe src={MAP_EMBED} title={t("StartFooter.map")} loading="lazy" allowFullScreen
-                                referrerPolicy="no-referrer-when-downgrade"/>
+                    {/* Google Maps (~1 MB, o'nlab so'rov) faqat footer ekranga yaqinlashganda: sahifa hali yuklanayotganda
+                        (footer qisqa sahifada ekranga yaqin) LCP bilan talashmaydi. Joy .map aspect-ratio bilan band. */}
+                    <div className={styles.map} ref={mapRef}>
+                        {mapNear && (
+                            <iframe src={MAP_EMBED} title={t("StartFooter.map")} loading="lazy" allowFullScreen
+                                    referrerPolicy="no-referrer-when-downgrade"/>
+                        )}
                     </div>
                 </div>
             </Container>

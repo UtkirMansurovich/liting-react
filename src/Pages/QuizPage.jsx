@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import PageLayout from "../components/Layout/PageLayout";
 import {Spinner} from "../ui";
+import {useDocumentMeta} from "../utills/useDocumentMeta";
 import styles from "./QuizPage.module.css";
 
 /**
@@ -9,6 +10,7 @@ import styles from "./QuizPage.module.css";
  */
 export default function QuizPage() {
     const [loading, setLoading] = useState(true);
+    useDocumentMeta({});
     return (
         <PageLayout>
             {loading && <Spinner minHeight="50vh"/>}

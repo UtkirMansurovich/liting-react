@@ -9,7 +9,7 @@ export default function ScienceCouncil() {
     return (
         <section className={styles.section} aria-labelledby="science-council-title">
             <div className={styles.media}>
-                <img src="/assets/images/scientific.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"/>
+                <img src="/assets/images/scientific.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"/>
             </div>
             <div className={styles.body}>
                 <Reveal className={styles.text}>

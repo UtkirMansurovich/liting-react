@@ -1,45 +1,62 @@
 import React, {lazy, Suspense, useContext} from 'react';
+import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import {useA11yAttributes} from "./ui/useA11yAttributes";
-import Home from './Pages/Home';
-import { BrowserRouter as Router, Route, Routes} from "react-router-dom";
-import Page from "./Pages/Page";
-import BlogPages from "./Pages/BlogPages";
 import {AppContext} from "./context";
-import SearchPage from './Pages/SearchPage';
-import QuizPage from "./Pages/QuizPage";
-import NotFound from "./Pages/NotFound";
+import PageLayout from "./components/Layout/PageLayout";
+import {BASE_URL} from "./utills/constant";
+import {fetchJson} from "./utills/useFetch";
+
+/*
+ * Har bir sahifa alohida chunk (React.lazy): ichki sahifaga kirgan foydalanuvchi bosh sahifa kodini
+ * (SliderData biografiyalari va h.k.) yuklamaydi, sertifikat/PDF kodi faqat /page/74 da kerak bo'ladi.
+ * Asosiy bundle'da faqat karkas: router, i18n, context, Header, Footer, ui.
+ */
+const loadHome = () => import("./Pages/Home");
+const Home = lazy(loadHome);
+const Page = lazy(() => import("./Pages/Page"));
+const BlogPages = lazy(() => import("./Pages/BlogPages"));
+const SearchPage = lazy(() => import("./Pages/SearchPage"));
+const QuizPage = lazy(() => import("./Pages/QuizPage"));
+const NotFound = lazy(() => import("./Pages/NotFound"));
+
+// Bosh sahifadan kirilganda: sahifa chunk'i va banner ma'lumoti tarjimalar bilan parallel yuklana boshlaydi
+// (useFetch keshi so'rovni Hero bilan ulashadi — ikkinchi marta yuborilmaydi).
+if (typeof window !== "undefined" && window.location.pathname === "/") {
+    loadHome();
+    fetchJson(`${BASE_URL}/api/blog/all/main_slider`).catch(() => {});
+}
 
 // Dizayn tizimi namunalari sahifasi (/ui) — faqat dev serverda; production bundle'ga kirmaydi.
 const UiKit = import.meta.env.DEV ? lazy(() => import("./Pages/UiKit")) : null;
 
+// Sahifa chunk'i yuklanguncha header va footer joyida qoladi
+const PageFallback = () => (
+    <PageLayout>
+        <div className="app-boot" role="status" aria-label="Loading"><span/></div>
+    </PageLayout>
+);
+
 function App() {
     const {selectContrast, selectFontSmall, selectFontBig} = useContext(AppContext);
     useA11yAttributes({selectContrast, selectFontSmall, selectFontBig});
-    // if(slider && slider.length > 0) {
-        return (
-          <div className={!selectContrast ? "all-contrast all-fontSize" : "all-fontSize"}>
+    return (
+        <div className={!selectContrast ? "all-contrast" : undefined}>
             <Router>
-              <Routes>
-                <Route exact path='/' element={<Home/>}/>
-                <Route exact path='/page/:catId' element={<Page/>}/>
-                <Route exact path='/blogs/:catId' element={<BlogPages/>}/>
-                <Route exact path='/blogs/:catId/:blogId' element={<Page/>}/>
-                <Route exact path='/search' element={<SearchPage/>}/>
-
-                  <Route exact path='/quiz' element={<QuizPage/>}/>
-                {UiKit && (
-                    <Route path='/ui' element={<Suspense fallback={null}><UiKit/></Suspense>}/>
-                )}
-                <Route path='*' element={<NotFound/>}/>
-              </Routes>
+                <Suspense fallback={<PageFallback/>}>
+                    <Routes>
+                        <Route path='/' element={<Home/>}/>
+                        <Route path='/page/:catId' element={<Page/>}/>
+                        <Route path='/blogs/:catId' element={<BlogPages/>}/>
+                        <Route path='/blogs/:catId/:blogId' element={<Page/>}/>
+                        <Route path='/search' element={<SearchPage/>}/>
+                        <Route path='/quiz' element={<QuizPage/>}/>
+                        {UiKit && <Route path='/ui' element={<UiKit/>}/>}
+                        <Route path='*' element={<NotFound/>}/>
+                    </Routes>
+                </Suspense>
             </Router>
-          </div>
-        );
-    // } else {
-    //     return (
-    //         <Preloader/>
-    //     )
-    // }
+        </div>
+    );
 }
 
 export default App;

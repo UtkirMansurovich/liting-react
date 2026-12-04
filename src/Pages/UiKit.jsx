@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useState} from "react";
 import {AppContext} from "../context";
-import {BASE_URL_PHOTO} from "../utills/constant";
+import {BASE_URL, BASE_URL_PHOTO} from "../utills/constant";
+import {useFetch} from "../utills/useFetch";
 import {toNewLatin, fixUzbekWords} from "../utills/newLatin";
 import {Badge, Button, Card, Container, Grid, Section, SectionHeading} from "../ui";
 import styles from "./UiKit.module.css";
@@ -93,11 +94,12 @@ function pick(item, field, lang) {
 
 const UiKit = () => {
     const {
-        allBlogs, getCookie, selectContrast, selectFontSmall, selectFontBig,
+        getCookie, selectContrast, selectFontSmall, selectFontBig,
         clickStandard, clickContrast, clickFontSmall, clickFontMedium, clickFontBig,
     } = useContext(AppContext);
     const lang = getCookie?.i18next || "ru";
-    const news = (allBlogs || []).slice(0, 3);
+    const {data: newsData} = useFetch(`${BASE_URL}/api/blog/all/9`);
+    const news = (newsData?.object || []).slice(0, 3);
     const version = `${selectContrast}-${selectFontSmall}-${selectFontBig}`;
     const fontLevel = selectFontBig ? 3 : selectFontSmall ? 1 : 2;
 

@@ -30,10 +30,10 @@ export default function About() {
         <Section>
             <div className={styles.layout}>
                 <Reveal as="figure" className={styles.media}>
-                    <img src="/assets/images/homepage-1/about.jpeg" alt="" width="800" height="1000" loading="lazy"
+                    <img src="/assets/images/homepage-1/about.jpeg" alt="" width="741" height="630" loading="lazy"
                          decoding="async"/>
                     <figcaption className={styles.badge}>
-                        <img src="/assets/images/banner-icon-01.png" alt="" width="56" height="56" loading="lazy"/>
+                        <img src="/assets/images/banner-icon-01.png" alt="" width="48" height="48" loading="lazy" decoding="async"/>
                         <span>{t("StartAbout.project")}</span>
                     </figcaption>
                 </Reveal>

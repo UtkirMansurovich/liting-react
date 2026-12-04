@@ -76,8 +76,9 @@ a.step:focus-visible {
   color: var(--color-on-action);
 }
 
+/* Faol bo'lmagan «Oldingi/Keyingi»: shaffoflik o'rniga xira rang — matn kontrasti 4.5:1 dan past tushmaydi */
 .disabled {
-  opacity: 0.4;
+  color: var(--color-text-muted);
 }
 
 .gap {

@@ -253,3 +253,45 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
 }
+
+/* Eski admin matnlaridagi Bootstrap to'ri (row / col-sm-* / col-md-*, masalan /page/28): Bootstrap CSS endi
+ * yuklanmaydi, shu sababli faqat matn ichida eng kerakli qismi takrorlanadi. Telefonda ustunlar ustma-ust. */
+.prose :global(.row) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+.prose :global(.row) > [class*="col"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: var(--space-3);
+}
+
+.prose :global(.align-self-center) {
+  align-self: center;
+}
+
+.prose :global(.mb-5) {
+  margin-bottom: var(--space-8);
+}
+
+.prose :global(.text-center) {
+  text-align: center;
+}
+
+@media (min-width: 576px) {
+  .prose :global(.row) > :global(.col-sm-4) { flex-basis: 33.3333%; max-width: 33.3333%; }
+  .prose :global(.row) > :global(.col-sm-6) { flex-basis: 50%; max-width: 50%; }
+  .prose :global(.row) > :global(.col-sm-12) { flex-basis: 100%; max-width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .prose :global(.row) > :global(.col-md-2) { flex-basis: 16.6667%; max-width: 16.6667%; }
+  .prose :global(.row) > :global(.col-md-3) { flex-basis: 25%; max-width: 25%; }
+  .prose :global(.row) > :global(.col-md-4) { flex-basis: 33.3333%; max-width: 33.3333%; }
+  .prose :global(.row) > :global(.col-md-6) { flex-basis: 50%; max-width: 50%; }
+  .prose :global(.row) > :global(.col-md-8) { flex-basis: 66.6667%; max-width: 66.6667%; }
+  .prose :global(.row) > :global(.col-md-12) { flex-basis: 100%; max-width: 100%; }
+}

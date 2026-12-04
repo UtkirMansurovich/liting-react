@@ -1,150 +1,50 @@
-import React, {
-  createContext,
-  useEffect,
-  useState,
-  useRef,
-  useCallback,
-} from "react";
-import axios from "axios";
-import { BASE_URL } from "./utills/constant";
+import React, {createContext, useEffect, useState} from "react";
 import i18next from "i18next";
 import Cookie from "js-cookie";
-import { useTranslation } from "react-i18next";
+import {useTranslation} from "react-i18next";
+import {BASE_URL} from "./utills/constant";
+import {fetchJson, isAbortError} from "./utills/useFetch";
+
+/*
+ * Butun sayt uchun umumiy holat: menyu (har sahifada header va breadcrumbs uchun kerak), til va maxsus
+ * imkoniyatlar. Bosh sahifa ma'lumotlari (slider, yangiliklar, laboratoriya, o'quv markazi, hamkorlar)
+ * bu yerda emas — har bo'lim o'zi useFetch bilan yuklaydi, ichki sahifalarda ular so'ralmaydi.
+ */
 
 const AppContext = createContext();
 
-const AppProvider = ({ children }) => {
-  //Navbar
+// <html lang> uchun BCP 47 teglari: uz — kirill, oz — lotin yozuvi
+const HTML_LANG = {ru: "ru", en: "en", uz: "uz-Cyrl", oz: "uz-Latn"};
+
+const AppProvider = ({children}) => {
   const [navParent, setNavParent] = useState([]);
-  //Main Slider
-  const [slider, setSlider] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
-  //All Blogs
-  const [allBlogs, setAllBlogs] = useState([]);
-  // Call Laboratory
-  const [labor, setLabor] = useState([]);
-  //Language
-  const [selectLang, setSelectLang] = useState("ru");
-  // Contrast
-  const [showContrast, setShowContrast] = useState(false);
-  const [selectContrast, setSelectContrast] = useState(true);
+  const [selectContrast, setSelectContrast] = useState(() => !localStorage.getItem("selectCont"));
   const [selectFontSmall, setSelectFontSmall] = useState(true);
   const [selectFontBig, setSelectFrontBig] = useState(false);
-  const contrastRef = useRef();
 
-  // NEFTGAZMALAKA
-  const [training, setTraining] = useState([]);
+  // Til o'zgarganda provider qayta chiziladi va cookie yangidan o'qiladi
+  const {i18n} = useTranslation();
+  const getCookie = Cookie.get();
+  const lang = getCookie.i18next || i18n.resolvedLanguage || "ru";
 
-  // PARTNERS
-  const [partners, setPartners] = useState([]);
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[lang] || "ru";
+  }, [lang]);
 
-  const navbarList = () => {
-    axios
-      .get(BASE_URL + "/api/category/all/sort")
-      .then((res) => {
-        setNavParent(res.data.object);
-        // console.log(res.data);
-      })
+  // Menyu bir marta yuklanadi (effekt async emas — CLAUDE.md)
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchJson(`${BASE_URL}/api/category/all/sort`, {signal: controller.signal})
+      .then((res) => setNavParent(Array.isArray(res?.object) ? res.object : []))
       .catch((err) => {
-        console.log(err);
+        if (!isAbortError(err)) console.warn("Menu:", err);
       });
-  };
-  const sliderImage = async () => {
-    try {
-      setIsLoading(true);
-      setError("");
-
-      await axios
-        .get(BASE_URL + "/api/blog/all/main_slider")
-        .then((res) => {
-          setSlider(res.data.object);
-          // console.log(res.data.object)
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-      setError("");
-    }catch(err) {
-      setError(err);
-    }finally {
-      setIsLoading(false);
-    }
-  };
-
-  const callAllBlogs = () => {
-    axios
-      .get(BASE_URL + "/api/blog/all/9")
-      .then((res) => {
-        setAllBlogs(res.data.object);
-        // console.log(res.data.object);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  };
-
-  const callLobor = () => {
-    axios
-      .get(BASE_URL + "/api/blog/all/56")
-      .then((res) => {
-        setLabor(res.data.object);
-        // console.log(res.data.object);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  };
-
-  const callTraining = () => {
-    axios
-      .get(BASE_URL + "/api/blog/all/57?isText=true")
-      .then((res) => {
-        setTraining(res.data.object);
-        // console.log(res.data.object);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  };
-
-  const callPatrners = () => {
-    axios
-        .get(BASE_URL + "/api/blog/all/58?isText=true")
-        .then(res=>{
-          setPartners(res.data.object);
-        })
-        .catch(err=>{
-          console.log(err);
-        })
-  }
+    return () => controller.abort();
+  }, []);
 
   const handlerSelect = (e) => {
-    setSelectLang(e.target.value);
-    // console.log(e.target.value);
     i18next.changeLanguage(e.target.value);
   };
-
-  const openContrast = () => {
-    setShowContrast((prev) => !prev);
-  };
-
-  // const openSearch = () => {
-  //   setShowSearch((prev) => !prev);
-  // };
-
-  const closeContrast = (e) => {
-    if (contrastRef.current === e.target) setShowContrast(false);
-  };
-
-  const keyPress = useCallback(
-    (e) => {
-      if (e.key === "Escape" && showContrast) {
-        setShowContrast(false);
-      }
-    },
-    [setShowContrast, showContrast]
-  );
 
   const clickStandard = () => {
     setSelectContrast(true);
@@ -155,12 +55,12 @@ const AppProvider = ({ children }) => {
     localStorage.setItem("selectCont", "c");
   };
 
+  // Shrift o'lchami tokenlar orqali ishlaydi (useA11yAttributes → <html data-font-scale>); API matnidagi
+  // inline font-size'larni RichText (ui/prepareHtml.js) o'zi olib tashlaydi.
   const clickFontSmall = () => {
     setSelectFontSmall(true);
     setSelectFrontBig(false);
   };
-  // Shrift o'lchami tokenlar orqali ishlaydi (useA11yAttributes → <html data-font-scale>); API matnidagi
-  // inline font-size'larni RichText (ui/prepareHtml.js) o'zi olib tashlaydi.
   const clickFontMedium = () => {
     setSelectFontSmall(false);
     setSelectFrontBig(false);
@@ -170,55 +70,20 @@ const AppProvider = ({ children }) => {
     setSelectFrontBig(true);
   };
 
-  const { t } = useTranslation();
-  const Title = (document.title = t("Title"));
-
-  // Effekt async bo'lmasligi kerak: React 18 qaytgan Promise'ni cleanup deb chaqiradi va
-  // effekt qayta ishlaganda (masalan, oq-qora rejim yoqilganda) butun ilova yiqiladi.
-  useEffect(() => {
-    setSelectContrast(!localStorage.getItem("selectCont"));
-    (async () => {
-      navbarList();
-      await sliderImage();
-      callAllBlogs();
-      callLobor();
-      callTraining();
-      callPatrners();
-    })();
-    document.addEventListener("keydown", keyPress);
-    return () => document.removeEventListener("keydown", keyPress);
-  }, [Title, keyPress, selectContrast]);
-
-  const getCookie = Cookie.get();
-  // console.log(getCookie)
-
   const value = {
     navParent,
-    slider,
-    isLoading,
-    error,
-    allBlogs,
-    labor,
     handlerSelect,
     getCookie,
-    selectLang,
     clickContrast,
+    clickStandard,
     selectContrast,
     clickFontSmall,
     clickFontMedium,
     clickFontBig,
     selectFontSmall,
     selectFontBig,
-    openContrast,
-    showContrast,
-    setShowContrast,
-    contrastRef,
-    closeContrast,
-    clickStandard,
-    training,
-    partners,
   };
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
 
-export { AppProvider, AppContext };
+export {AppProvider, AppContext};

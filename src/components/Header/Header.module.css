@@ -225,8 +225,8 @@
 }
 
 /* ---------- Asosiy qator (sticky) ---------- */
-/* Sticky ishlashi uchun src/index.css da body overflow-x: clip qilingan (template'ning hidden'i
-   body'ni scroll konteynerga aylantirib, sticky'ni buzardi). */
+/* Sticky ishlashi uchun src/styles/base.css da body overflow-x: clip (hidden body'ni scroll
+   konteynerga aylantirib, sticky'ni buzadi). */
 .header {
   position: sticky;
   top: 0;

@@ -75,9 +75,3 @@
   }
 }
 
-/* Sertifikat formasi o'zgartirilmaydi (antd + template) — faqat kenglik va oraliq beriladi */
-.certificate {
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: auto;
-}

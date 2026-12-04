@@ -8,8 +8,9 @@ import styles from "./Card.module.css";
  *   meta            — sarlavha ustidagi qator (sana, Badge)
  *   title, excerpt  — matnlar (API matnlari newLatin.js dan o'tgan bo'lishi kerak)
  *   to / href       — sayt ichidagi yoki tashqi havola
+ *   priority        — ro'yxatning birinchi qatoridagi kartochka: rasm lazy emas (LCP), birinchisi fetchpriority="high"
  */
-export function Card({image, imageAlt = "", meta, title, excerpt, to, href, headingAs: Heading = "h3", className = ""}) {
+export function Card({image, imageAlt = "", meta, title, excerpt, to, href, headingAs: Heading = "h3", className = "", priority}) {
     const titleContent = to
         ? <Link to={to} className={styles.link}>{title}</Link>
         : href
@@ -20,7 +21,8 @@ export function Card({image, imageAlt = "", meta, title, excerpt, to, href, head
         <article className={`${styles.card} ${to || href ? styles.interactive : ""} ${className}`}>
             {image && (
                 <div className={styles.media}>
-                    <img src={image} alt={imageAlt} loading="lazy" decoding="async" width="640" height="400"/>
+                    <img src={image} alt={imageAlt} loading={priority ? undefined : "lazy"} decoding="async"
+                         fetchpriority={priority === "high" ? "high" : undefined} width="640" height="400"/>
                 </div>
             )}
             <div className={styles.body}>
