@@ -1,16 +1,269 @@
-.footer {
-  background: var(--color-bg-inverse);
-  color: var(--color-text-on-dark);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
+/* ================= Sayt footer'i (to'q navy, 3D) ================= */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
+.footer {
+  position: relative;
+  isolation: isolate;
+  margin-top: auto;
+  padding-top: var(--space-10);
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--color-wordmark-end) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-bg-inverse-raised), var(--color-bg-inverse) 45%);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-sans);
+}
+
+/* CTA kartochkasi sahifaga yarim chiqib turadi (PageLayout .main pastida shuncha joy qoldiradi) */
+@media (min-width: 768px) {
+  .footer {
+    padding-top: 0;
+  }
+}
+
+/* Tepadagi gradient chiziq */
+.topLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-wordmark-end) 25%, var(--color-accent-vivid) 50%,
+    var(--color-wordmark-end) 75%, transparent);
+  opacity: 0.8;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text-on-dark) 14%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 60%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 60%, transparent);
+  pointer-events: none;
+}
+
+.glowA,
+.glowB {
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  animation: glowDrift 22s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.glowA {
+  top: 10%;
+  left: -180px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-wordmark-end) 28%, transparent), transparent);
+}
+
+.glowB {
+  right: -200px;
+  bottom: 15%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-vivid) 18%, transparent), transparent);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+.footer[data-inview] .glowA,
+.footer[data-inview] .glowB {
+  animation-play-state: running;
+}
+
+@keyframes glowDrift {
+  to {
+    transform: translate(120px, -60px) scale(1.15);
+  }
+}
+
+/* ---------- CTA «Bog'laning» ---------- */
+.cta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-6);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 18%, transparent);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--color-accent-vivid) 30%, transparent), transparent 60%),
+    radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--color-wordmark-end) 40%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--color-accent-secondary), var(--color-bg-inverse-raised));
+  box-shadow: var(--shadow-depth);
+  transform: perspective(1200px)
+    rotateX(calc(var(--ry, 0) * var(--tilt-angle) * -0.6))
+    rotateY(calc(var(--rx, 0) * var(--tilt-angle) * 0.6));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.cta[data-tilting] {
+  transition-duration: var(--duration-fast);
+}
+
+@media (min-width: 768px) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-8);
+    margin-top: -72px;
+    padding: var(--space-8) var(--space-10);
+  }
+}
+
+.ctaGlare {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
+    color-mix(in srgb, var(--color-text-on-dark) 14%, transparent), transparent 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.cta[data-tilting] .ctaGlare {
+  opacity: 1;
+}
+
+/* Kartochka bo'ylab bir marta o'tadigan yorug'lik */
+.ctaSweep {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-text-on-dark) 16%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.footer[data-inview] .ctaSweep {
+  animation: sweep 1.6s var(--ease-out) 0.4s;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.ctaTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-on-dark);
+  text-wrap: balance;
+}
+
+.ctaLead {
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-on-dark-muted);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--duration-base) var(--ease-spring), background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.ctaPrimary {
+  padding: 0 var(--space-2) 0 var(--space-5);
+  background: linear-gradient(135deg, var(--color-accent-vivid), var(--color-accent-primary));
+  color: var(--color-text-on-accent);
+  box-shadow: 0 12px 28px -12px var(--color-accent-glow);
+}
+
+.ctaIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-on-accent);
+  color: var(--color-accent-primary);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.ctaSecondary {
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border-on-dark);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark);
+}
+
+.ctaSecondary svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .ctaPrimary:hover,
+  .ctaSecondary:hover {
+    transform: translateY(var(--hover-lift));
+  }
+
+  .ctaPrimary:hover {
+    box-shadow: 0 18px 36px -12px var(--color-accent-glow);
+  }
+
+  .ctaPrimary:hover .ctaIcon {
+    transform: translateX(3px);
+  }
+
+  .ctaSecondary:hover {
+    background: var(--color-fill-on-dark-hover);
+  }
+}
+
+.ctaPrimary:active,
+.ctaSecondary:active {
+  transform: scale(var(--press-scale));
+}
+
+.footer a:focus-visible,
+.footer button:focus-visible {
+  outline: 2px solid var(--color-accent-vivid);
+  outline-offset: 3px;
+}
+
+/* ---------- Ustunlar ---------- */
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-10) var(--space-8);
-  padding-block: var(--space-16) var(--space-12);
+  gap: var(--space-8);
+  padding-block: var(--space-10) var(--space-6);
 }
 
 @media (min-width: 768px) {
@@ -21,119 +274,29 @@
 
 @media (min-width: 1200px) {
   .grid {
-    grid-template-columns: 1.15fr 1fr 1.1fr 1.25fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.6fr) minmax(0, 1.1fr);
+    gap: var(--space-10);
   }
 }
 
-.brand,
-.col {
+.col,
+.brand {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
 }
 
-.logo,
-.logo:hover,
-.logo:focus {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--color-text-on-dark);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
-  text-decoration: none;
-}
-
-.logo:focus-visible {
-  outline: 2px solid var(--color-text-on-dark);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
-}
-
-.logo img {
-  flex-shrink: 0;
-  width: 56px;
-  height: auto;
-}
-
-.tagline {
-  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
-  margin: 0;
-  color: var(--color-text-on-dark-muted);
-}
-
-.address,
-.address:visited {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  color: var(--color-text-on-dark-muted);
-  text-decoration: none;
-}
-
-.address svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--color-accent-vivid);
-}
-
-.address:hover,
-.address:focus {
-  color: var(--color-text-on-dark);
-  text-decoration: underline;
-}
-
-.socials {
-  display: flex;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.socials li {
-  margin: 0;
-}
-
-.socialLink,
-.socialLink:visited {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-border-on-dark);
-  border-radius: var(--radius-full);
-  color: var(--color-text-on-dark);
-  transition: background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-}
-
-.socialLink:hover,
-.socialLink:focus {
-  border-color: var(--color-accent-vivid);
-  background: var(--color-accent-vivid);
-  color: var(--color-text-on-dark);
-}
-
-.socialLink:focus-visible {
-  outline: 2px solid var(--color-text-on-dark);
-  outline-offset: 2px;
-}
-
 .heading {
   position: relative;
   margin: 0;
   padding-bottom: var(--space-3);
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-text-on-dark);
+  color: var(--color-text-on-dark-muted);
 }
 
 .heading::after {
@@ -143,113 +306,725 @@
   bottom: 0;
   width: 32px;
   height: 2px;
-  background: var(--color-accent-vivid);
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-accent-vivid), transparent);
 }
 
+/* Brend ustuni */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.logo img {
+  flex: none;
+  width: auto;
+  height: 52px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.address {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+.address svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--color-accent-vivid);
+}
+
+@media (hover: hover) {
+  .address:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  perspective: 400px;
+}
+
+/* «Magnit» tugmalar: translate (JS --mx/--my) + 3D hover */
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark);
+  translate: var(--mx, 0px) var(--my, 0px);
+  transform-style: preserve-3d;
+  transition: translate var(--duration-base) var(--ease-spring), transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+}
+
+.social svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .social:hover {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--color-accent-vivid), var(--color-accent-primary));
+    color: var(--color-text-on-accent);
+    transform: rotateX(12deg) rotateY(-12deg) translateZ(10px);
+    box-shadow: 0 10px 20px -8px var(--color-accent-glow);
+  }
+}
+
+/* Sayt bo'limlari */
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list li {
-  margin: 0;
-}
-
-.link,
-.link:visited {
+.navLink {
+  position: relative;
   display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  color: var(--color-text-on-dark);
+  align-items: center;
+  min-height: 30px;
+  font-size: var(--text-sm);
+  color: var(--color-text-on-dark-muted);
   text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color var(--duration-fast) var(--ease-standard);
+  transition: color var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-out);
 }
 
-.link:hover,
-.link:focus {
+.navLink::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  width: 8px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-out);
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--color-text-on-dark);
+  transform: translateX(14px);
+}
+
+.navLink:hover::before,
+.navLink:focus-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.navAccent {
   color: var(--color-link-on-dark);
-  text-decoration: underline;
+  font-weight: var(--weight-semibold);
 }
 
-.link:focus-visible {
-  outline: 2px solid var(--color-text-on-dark);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
-
-.external {
-  flex-shrink: 0;
-  opacity: 0.6;
-  transform: translateY(2px);
-}
-
+/* Kontaktlar */
 .contacts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-3) var(--space-5);
   margin: 0;
 }
 
-.contact {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.phone[data-wide] {
+  grid-column: 1 / -1;
 }
 
-.contact dt {
-  margin: 0;
+.phone dt {
   font-size: var(--text-xs);
-  font-weight: var(--weight-regular);
   color: var(--color-text-on-dark-muted);
 }
 
-.contact dd {
-  margin: 0;
-  font-weight: var(--weight-medium);
+.phone dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 2px 0 0;
+}
+
+.phoneLink {
   font-family: var(--font-numeric);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
   font-variant-numeric: var(--numeric);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .phoneLink:hover {
+    color: var(--color-link-on-dark);
+  }
+}
+
+.copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-on-dark-muted);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--duration-base) var(--ease-standard), background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-spring);
+}
+
+.phone:hover .copy,
+.copy:focus-visible,
+.copy[data-copied] {
+  opacity: 1;
+}
+
+.copy:hover {
+  border-color: var(--color-border-on-dark);
+  background: var(--color-fill-on-dark);
   color: var(--color-text-on-dark);
 }
 
-.map {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-inverse-raised);
+.copy[data-copied] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-success, var(--color-link-on-dark)) 25%, transparent);
+  color: var(--color-text-on-dark);
+  animation: pop var(--duration-slow) var(--ease-spring);
 }
 
-.map iframe {
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.hours {
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.statusDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-on-dark-muted);
+}
+
+.status[data-open] {
+  background: color-mix(in srgb, var(--color-accent-vivid) 18%, transparent);
+  color: var(--color-text-on-dark);
+}
+
+.status[data-open] .statusDot {
+  background: var(--color-accent-vivid);
+}
+
+.status[data-open] .statusDot::after {
+  content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent-vivid);
+  animation: ping 2s var(--ease-out) infinite;
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ---------- Xarita ---------- */
+.mapCard {
+  position: relative;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-on-dark);
+  box-shadow: 0 20px 40px -24px var(--color-overlay);
+  transform: perspective(900px)
+    rotateX(calc(var(--ry, 0) * var(--tilt-angle) * -1))
+    rotateY(calc(var(--rx, 0) * var(--tilt-angle)));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.mapCard[data-tilting] {
+  transition-duration: var(--duration-fast);
+}
+
+.mapFrame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+@media (min-width: 1200px) {
+  .mapCard {
+    flex: 1;
+    min-height: 200px;
+  }
+
+  .mapFrame {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+.mapFrame iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter var(--duration-slow) var(--ease-standard);
 }
 
+.mapCard:hover .mapFrame iframe,
+.mapCard[data-active] .mapFrame iframe {
+  filter: none;
+}
+
+/* Qoplama: bosilganda xarita interaktiv bo'ladi */
+.mapCover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--color-bg-inverse) 55%, transparent));
+  color: var(--color-text-on-dark);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-full) 0;
+  background: linear-gradient(135deg, var(--color-accent-vivid), var(--color-accent-primary));
+  color: var(--color-text-on-accent);
+  box-shadow: 0 10px 20px -6px var(--color-accent-glow);
+  transform: rotate(-45deg);
+  animation: pinBob 2.4s ease-in-out infinite;
+}
+
+.pin svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(45deg);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--color-accent-vivid);
+  border-radius: inherit;
+  animation: ping 2s var(--ease-out) infinite;
+}
+
+@keyframes pinBob {
+  50% {
+    transform: rotate(-45deg) translate(3px, -3px);
+  }
+}
+
+.mapCoverLabel {
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg-inverse) 75%, transparent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-out);
+}
+
+.mapCover:hover .mapCoverLabel,
+.mapCover:focus-visible .mapCoverLabel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .mapCoverLabel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.directions {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  box-shadow: var(--shadow-md, 0 8px 18px -8px var(--color-overlay));
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .directions:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+/* ---------- Ulkan wordmark ---------- */
+.wordmark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-4);
+  overflow: hidden;
+  container: wordmark / inline-size;
+  user-select: none;
+}
+
+.wordInner {
+  display: grid;
+  font-family: var(--font-heading);
+  font-size: min(10.4cqw, 12rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.wordBase,
+.wordLit {
+  grid-area: 1 / 1;
+  display: block;
+  padding-block: 0.06em 0.02em;
+}
+
+/* Har harf o'z gradient bo'lagi (background-clip ota-onada transform qilingan bolalarni bo'yamaydi) */
+.letter {
+  display: inline-block;
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-text-on-dark) 16%, transparent),
+    color-mix(in srgb, var(--color-text-on-dark) 2%, transparent) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.letter[data-bright] {
+  background-image: linear-gradient(90deg, var(--color-wordmark-end), var(--color-accent-vivid), var(--color-wordmark-end));
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: calc(var(--i) / (var(--n) - 1) * 100%) 0;
+}
+
+/* Yoritilgan qatlam faqat kursor atrofida ko'rinadi */
+.wordLit {
+  -webkit-mask-image: radial-gradient(circle 220px at var(--sx, -999px) var(--sy, -999px), #000, transparent 70%);
+  mask-image: radial-gradient(circle 220px at var(--sx, -999px) var(--sy, -999px), #000, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.wordInner[data-lit] .wordLit {
+  opacity: 1;
+}
+
+/* Harflar navbat bilan pastdan ko'tariladi */
+.footer:not([data-inview]) .wordBase .letter {
+  opacity: 0;
+}
+
+.footer[data-inview] .wordBase .letter {
+  animation: letterRise calc(var(--duration-reveal) * 1.4) var(--ease-spring) backwards;
+  animation-delay: calc(200ms + var(--i) * var(--stagger-step));
+}
+
+@keyframes letterRise {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotateX(-60deg);
+  }
+}
+
+/* ---------- Pastki qator ---------- */
 .bottom {
   border-top: 1px solid var(--color-border-on-dark);
-  background: var(--color-bg-inverse);
+  background: color-mix(in srgb, var(--color-bg-inverse) 60%, transparent);
 }
 
 .bottomInner {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-8);
-  padding-block: var(--space-5);
-  font-size: var(--text-xs);
-  color: var(--color-text-on-dark-muted);
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-3);
+}
+
+.copyright {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .bottomInner p {
-  font-family: var(--font-sans); /* template: p { font-family: Rubik } */
   margin: 0;
-  color: inherit;
-  font-size: inherit;
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--color-text-on-dark-muted);
+}
+
+.toTop {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-on-dark);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.toTopRing {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.toTopRing > svg:last-child {
+  transform: rotate(-90deg);
+}
+
+.toTopRing svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.toTopRing circle {
+  fill: none;
+  stroke-width: 2;
+}
+
+.toTopRing circle:first-child {
+  stroke: var(--color-border-on-dark);
+}
+
+.toTopRing circle:last-child {
+  stroke: var(--color-accent-vivid);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 0));
+  stroke-linecap: round;
+}
+
+/* O'ng pastki burchakdagi chat tugmasi (ChatLauncher) bilan ustma-ust tushmasin */
+@media (max-width: 1499px) {
+  .toTop {
+    margin-right: 76px;
+  }
+}
+
+@media (hover: hover) {
+  .toTop:hover .toTopRing {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.toTop:active .toTopRing {
+  transform: scale(var(--press-scale));
+}
+
+/* ---------- Bir ekran (≥992px, ≥640px balandlik) ----------
+   Navigator footer'ga o'tganda uning tepasidan 88px yuqoriga (CTA 72px chiqib turadi + 16px) to'xtaydi,
+   shuning uchun footer = ekran − 88px. Wordmark qolgan balandlikni egallaydi va shriftini shu balandlik (cqh)
+   va kenglikdan (cqw) oladi; joy juda kam qolsa (past ekran) yashiriladi. */
+@media (min-width: 992px) and (min-height: 640px) {
+  .footer {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(var(--screen-height) - 88px);
+  }
+
+  .wordmark {
+    flex: 1 1 0;
+    min-height: 0;
+    container-type: size;
+  }
+
+  .wordInner {
+    font-size: min(10.4cqw, 92cqh, 12rem);
+  }
+
+  @container wordmark (max-height: 48px) {
+    .wordInner {
+      display: none;
+    }
+  }
+}
+
+/* ---------- Kirish animatsiyasi ---------- */
+.footer:not([data-inview]) .cta,
+.footer:not([data-inview]) .grid > * {
+  opacity: 0;
+}
+
+.footer[data-inview] .cta {
+  animation: ctaIn calc(var(--duration-reveal) * 1.3) var(--ease-spring) backwards;
+}
+
+.footer[data-inview] .grid > * {
+  animation: colIn var(--duration-reveal) var(--ease-out) backwards;
+}
+
+.footer[data-inview] .grid > :nth-child(2) {
+  animation-delay: calc(var(--stagger-step) * 1);
+}
+
+.footer[data-inview] .grid > :nth-child(3) {
+  animation-delay: calc(var(--stagger-step) * 2);
+}
+
+.footer[data-inview] .grid > :nth-child(4) {
+  animation-delay: calc(var(--stagger-step) * 3);
+}
+
+@keyframes ctaIn {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(25deg) translateY(calc(var(--reveal-distance) * 2));
+  }
+}
+
+@keyframes colIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+/* ---------- Harakatsiz rejimlar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .glowA,
+  .glowB,
+  .pin,
+  .pin::after,
+  .status[data-open] .statusDot::after,
+  .footer[data-inview] .ctaSweep {
+    animation: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .glowA,
+:global(:root[data-contrast="bw"]) .glowB,
+:global(:root[data-contrast="bw"]) .pin,
+:global(:root[data-contrast="bw"]) .pin::after,
+:global(:root[data-contrast="bw"]) .status[data-open] .statusDot::after,
+:global(:root[data-contrast="bw"]) .footer[data-inview] .ctaSweep {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .dots,
+:global(:root[data-contrast="bw"]) .wordLit {
+  display: none;
+}
+
+@media print {
+  .footer {
+    background: none;
+    color: var(--color-text-primary);
+  }
+
+  .dots,
+  .glowA,
+  .glowB,
+  .wordmark,
+  .mapCard,
+  .toTop,
+  .ctaActions {
+    display: none;
+  }
+
+  .footer .cta,
+  .footer .grid > * {
+    opacity: 1;
+    animation: none;
+  }
 }

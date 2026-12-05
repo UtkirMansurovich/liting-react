@@ -74,14 +74,21 @@
 /* Sahifa aylantirilganda: shisha qatlam + ko'p qatlamli yumshoq soya. Balandlik o'zgarmaydi (CLS yo'q). */
 .header[data-scrolled] {
   border-bottom-color: transparent;
-  box-shadow: var(--shadow-depth);
+  /* Yumshoq, korporativ ko'k tusli soya — header sahifa ustida «suzadi» */
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-border) 60%, transparent),
+    0 10px 30px -14px color-mix(in srgb, var(--color-accent-secondary) 22%, transparent);
 }
 
+/* «Muzli oq shisha»: 92–94% oq + logotip ko'kidan juda yengil iliq tus. Avvalgi 80% oq to'q Hero ustida
+   kulrang-ko'kimtir «iflos» tus berardi; endi har qanday fon ustida toza oq, ostidan o'tgan rasm rang dog'iga aylanadi */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .header[data-scrolled] {
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: saturate(160%) blur(var(--glass-blur));
-    backdrop-filter: saturate(160%) blur(var(--glass-blur));
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--color-bg) 94%, transparent),
+      color-mix(in srgb, color-mix(in srgb, var(--color-bg) 96%, var(--color-wordmark-end)) 92%, transparent));
+    -webkit-backdrop-filter: saturate(180%) blur(calc(var(--glass-blur) * 1.5));
+    backdrop-filter: saturate(180%) blur(calc(var(--glass-blur) * 1.5));
   }
 }
 
@@ -107,6 +114,8 @@
 
 /* Oq-qora rejim: shisha va rangli chiziq o'rniga aniq qora chegara */
 :global(:root[data-contrast="bw"]) .header[data-scrolled] {
+  background: var(--color-bg);
+  box-shadow: none;
   border-bottom-color: var(--color-border-strong);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -129,12 +138,14 @@
 }
 
 .logo {
+  /* Scroll'da (--collapse 0→1) logo va nom birga biroz kichrayadi — pastki chiziq tekisligi buzilmaydi */
+  transform-origin: 0 50%;
+  scale: calc(1 - var(--collapse, 0) * 0.1);
   display: inline-flex;
   flex: 0 1 auto;
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
-  padding-block: 2px; /* 64×55 logo ixcham 60px qatorga sig'adi */
   font-size: var(--text-md);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
@@ -163,14 +174,18 @@
   display: inline-flex;
   flex: 0 0 auto;
   transform-style: preserve-3d;
+  /* Optik tekislash: logo 2px yuqoriroq (alohida translate — transform hover'dagi 3D uchun bo'sh) */
+  translate: 0 -2px;
   transition: transform var(--duration-slow) var(--ease-spring);
 }
 
+/* login-logo1.png (168×145, to'liq logo: tomchi + UNG + O'ZLITINEFTGAZ) balandlik bo'yicha: mobil 44px,
+   desktop 50px — ixcham 60px qatorga sig'adi */
 .logo img {
   display: block;
   flex: 0 0 auto;
-  width: 52px;
-  height: auto;
+  width: auto;
+  height: 44px;
   /* Oq va shisha fonda chegarasi aniqroq ko'rinsin */
   filter: drop-shadow(0 1px 1.5px rgba(3, 14, 39, 0.18));
   transition: transform var(--duration-slow) var(--ease-spring);
@@ -214,46 +229,18 @@
   }
 }
 
-/* Ixcham holatda logo biroz kichrayadi (faqat transform — qator balandligi o'zgarmaydi) */
-.header[data-scrolled] .logo img {
-  transform: scale(0.9);
-}
-
 .logoText {
-  overflow-wrap: anywhere;
-}
-
-/* Logo yonidagi nom (faqat ≥1600px): yirik qalin nom + ajratgich chiziq ustida kichik izoh */
-.lockup {
-  display: none;
-  flex-direction: column;
-  gap: 3px;
-  padding-inline-start: var(--space-3);
-  border-inline-start: 1px solid var(--color-border);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 
-.lockupName {
-  font-family: var(--font-heading);
-  font-size: calc(1.125rem * var(--font-scale));
-  font-weight: var(--weight-bold);
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  color: var(--color-text-heading);
-}
-
-.lockupTag {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-/* Nom hover'da aksent rangga o'tadi (logo bilan birga egiladi — transform logoMark'da) */
-.logo:hover .lockupName {
-  color: var(--color-link);
+/* Nom bloki (BrandLockup): telefon/planshetda va ≥1600px da ko'rinadi; 1200–1599px da joy 7 ta menyu bandiga */
+.lockup {
+  flex: 0 1 auto;
 }
 
 .desktopNav {
@@ -332,17 +319,13 @@
   }
 
   .logo img {
-    width: 64px;
+    height: 50px;
   }
+}
 
-  /* Desktop'da kompaniya nomi faqat ekran o'quvchi uchun (havola nomi) — joy menyuga */
-  .logoText {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  .logo .lockup {
+    display: none;
   }
 }
 
@@ -353,18 +336,18 @@
     --header-container: 1440px;
   }
 
-  .lockup {
-    display: flex;
+}
+
+/* Shrift 2–3 marta kattalashtirilganda desktop menyu joyini olmasin */
+@media (min-width: 1200px) {
+  :global(:root[data-font-scale="2"]) .logo .lockup,
+  :global(:root[data-font-scale="3"]) .logo .lockup {
+    display: none;
   }
 }
 
-/* Shrift 2–3 marta kattalashtirilganda menyu joyini olmasin */
-:global(:root[data-font-scale="2"]) .lockup,
-:global(:root[data-font-scale="3"]) .lockup {
-  display: none;
-}
-
-@media (max-width: 374.98px) {
+/* Tor telefon: «Menyu» yozuvi yashiriladi (faqat belgi) — logo yonidagi nom blokiga joy */
+@media (max-width: 399.98px) {
   .menuButton span {
     position: absolute;
     width: 1px;
@@ -372,9 +355,5 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  .logoText {
-    font-size: var(--text-sm);
   }
 }

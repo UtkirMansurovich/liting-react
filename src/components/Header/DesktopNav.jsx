@@ -3,7 +3,8 @@ import {Link, useLocation} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {MenuList} from "./MenuTree";
 import {containsPath, menuHref, menuLabel} from "./menu";
-import {IconChevron} from "./icons";
+import {IconChevronMini} from "./icons";
+import {LOGO_MARK_SRC} from "./siteInfo";
 import styles from "./DesktopNav.module.css";
 
 const HOVER_CLOSE_DELAY = 200;
@@ -11,6 +12,38 @@ const HOVER_CLOSE_DELAY = 200;
 const PANEL_FOCUSABLE = "a[href], button:not([disabled])";
 
 const visible = (el) => el.offsetParent !== null;
+// 9+ bandli panellarda chap tomonda bo'lim kartochkasi; fonida logo belgisining xira silueti (mask)
+const CARD_MIN_ITEMS = 9;
+const CARD_STYLE = {"--mark-url": `url("${LOGO_MARK_SRC}")`};
+
+/**
+ * Panel ichidagi suzuvchi hover foni: sichqoncha / fokus ostidagi qatorga (MenuTree [data-row]) siljiydi.
+ * Qator .panelBody ga nisbatan o'lchanadi (offsetParent — u yagona positioned ajdod). Faqat transform animatsiya
+ * qilinadi; birinchi paydo bo'lishi animatsiyasiz.
+ */
+function movePanelHighlight(e) {
+    const body = e.currentTarget;
+    const highlight = body.firstElementChild;
+    const row = e.target instanceof Element ? e.target.closest("[data-row]") : null;
+    if (!highlight || !row || !body.contains(row) || row.offsetParent !== body) return;
+    highlight.style.setProperty("--x", `${row.offsetLeft}px`);
+    highlight.style.setProperty("--y", `${row.offsetTop}px`);
+    highlight.style.setProperty("--w", `${row.offsetWidth}px`);
+    highlight.style.setProperty("--h", `${row.offsetHeight}px`);
+    if (highlight.dataset.visible === undefined) {
+        highlight.dataset.visible = "";
+        requestAnimationFrame(() => {
+            if (highlight.dataset.visible !== undefined) highlight.dataset.ready = "";
+        });
+    }
+}
+
+function hidePanelHighlight(e) {
+    const highlight = e.currentTarget.firstElementChild;
+    if (!highlight) return;
+    delete highlight.dataset.visible;
+    delete highlight.dataset.ready;
+}
 
 /**
  * Desktop asosiy menyu: yuqori darajadagi elementlar gorizontal qatorda, bolalari dropdown panelda
@@ -20,7 +53,7 @@ const visible = (el) => el.offsetParent !== null;
  * Klaviatura: ← / → yuqori qatorda yuradi, Home / End — birinchi / oxirgi band; ↓ panelni ochib birinchi
  * havolaga o'tadi; panel ichida ↑ / ↓, Home / End; birinchi banddan ↑ — panelni ochgan tugmaga qaytadi.
  *
- * Siljuvchi indikator: hover / fokusdagi (bo'lmasa joriy bo'limdagi) band ortidagi ko'tarilgan oq «chip» (menyu kapsulasi ichida).
+ * Siljuvchi indikator: hover / fokusdagi yoki ochiq paneli bor band ortidagi yumshoq tusli pill.
  * Faqat transform bilan siljiydi; o'lchami DOM'dan o'qiladi, oyna / shrift o'lchami o'zgarsa qayta hisoblanadi.
  */
 export function DesktopNav({items, lang, onNavigate}) {
@@ -38,6 +71,18 @@ export function DesktopNav({items, lang, onNavigate}) {
     const pointedId = useRef(null);
 
     useEffect(() => setOpenId(null), [pathname]);
+
+    // Panel ochilish animatsiyasi ochgan band markazidan boshlanadi (transform-origin; panel chapga, o'ngga
+    // yoki nav chetiga tekislangan bo'lishi mumkin)
+    useLayoutEffect(() => {
+        if (openId === null) return;
+        const panel = document.getElementById(`header-menu-${openId}`);
+        const li = itemRefs.current[openId];
+        if (!panel || !li) return;
+        const a = li.getBoundingClientRect();
+        const p = panel.getBoundingClientRect();
+        panel.style.setProperty("--caret-x", `${Math.round(a.left + a.width / 2 - p.left)}px`);
+    }, [openId]);
     useEffect(() => () => clearTimeout(closeTimer.current), []);
 
     // ---------- Siljuvchi indikator ----------
@@ -48,8 +93,11 @@ export function DesktopNav({items, lang, onNavigate}) {
         const li = id != null ? itemRefs.current[id] : null;
         if (!indicator) return;
         // <1200px menyu yashirin (o'lcham 0) — joylashtirilmaydi, kengayganda ResizeObserver qayta chaqiradi
+        // id yo'q (sichqoncha/fokus menyudan chiqdi) — pill so'nadi; keyingi safar animatsiyasiz o'sha joyda paydo bo'ladi
         if (!li || !li.offsetWidth) {
             indicator.style.opacity = "0";
+            delete indicator.dataset.placed;
+            delete indicator.dataset.ready;
             return;
         }
         // Chip uch bo'lakdan: ikki yarim doira uch (o'lchami o'zgarmaydi, faqat siljiydi) va o'rta qism
@@ -74,9 +122,10 @@ export function DesktopNav({items, lang, onNavigate}) {
         }
     }, []);
 
+    // Pill faqat hover / fokus / ochiq panelda; joriy bo'lim pastki chiziq bilan belgilanadi (CSS, data-active)
     const restIndicator = useCallback(() => {
-        placeIndicator(openId ?? pointedId.current ?? activeId);
-    }, [placeIndicator, openId, activeId]);
+        placeIndicator(openId ?? pointedId.current);
+    }, [placeIndicator, openId]);
 
     // Menyu, til yoki ochiq panel o'zgarganda indikator joyiga qaytadi
     useLayoutEffect(() => {
@@ -123,9 +172,9 @@ export function DesktopNav({items, lang, onNavigate}) {
     const onBlur = (e) => {
         if (navRef.current?.contains(e.relatedTarget)) return;
         setOpenId(null);
-        // Fokus menyudan chiqdi — indikator joriy bo'limga qaytadi
+        // Fokus menyudan chiqdi — pill so'nadi
         pointedId.current = null;
-        placeIndicator(activeId);
+        placeIndicator(null);
     };
 
     const hoverOpen = (e, id) => {
@@ -212,7 +261,7 @@ export function DesktopNav({items, lang, onNavigate}) {
     return (
         <nav ref={navRef} className={styles.nav} aria-label={t("Header.mainMenu")} onBlur={onBlur}
              onKeyDown={onKeyDown}>
-            {/* Indikator (ko'tarilgan chip) bandlar ortida: DOM'da birinchi, z-index 0 */}
+            {/* Indikator (hover pill) bandlar ortida: DOM'da birinchi, z-index 0 */}
             <span ref={indicatorRef} className={styles.indicator} aria-hidden="true">
                 <span className={styles.chipStart}/>
                 <span className={styles.chipMid}/>
@@ -234,6 +283,7 @@ export function DesktopNav({items, lang, onNavigate}) {
                     // nisbatan o'ng chetga joylashadi, shuning uchun bunday li positioned emas — data-mega)
                     const count = item.children.length;
                     const mega = count > 12;
+                    const withCard = count >= CARD_MIN_ITEMS;
                     const panelCls = [
                         styles.panel,
                         mega ? styles.cols3 : count > 8 ? styles.cols2 : "",
@@ -270,22 +320,40 @@ export function DesktopNav({items, lang, onNavigate}) {
                                         aria-label={href ? t("Header.submenu", {name: label}) : undefined}
                                         onClick={() => onTriggerClick(item.id)}>
                                     {!href && <span>{label}</span>}
-                                    <IconChevron className={styles.chevron}/>
+                                    <IconChevronMini className={styles.chevron}/>
                                 </button>
                             )}
                             {hasChildren && (
-                                <div id={panelId} className={panelCls} hidden={!open} data-panel="">
-                                    <div className={styles.panelHead}>
-                                        <span className={styles.panelTitle} aria-hidden="true">{label}</span>
-                                        {href && (
+                                <div id={panelId} className={panelCls} hidden={!open} data-panel=""
+                                     data-card={withCard || undefined}>
+                                    {withCard ? (
+                                        <div className={styles.panelCard} style={CARD_STYLE}>
+                                            <span className={styles.cardTitle} aria-hidden="true">{label}</span>
+                                            <span className={styles.cardCount} aria-hidden="true">
+                                                {t("Header.sectionCount", {count})}
+                                            </span>
+                                            {href && (
+                                                <Link to={href} className={styles.cardLink} onClick={handleNavigate}>
+                                                    {t("Header.viewSection")}
+                                                    <span className={styles.panelArrow} aria-hidden="true"/>
+                                                </Link>
+                                            )}
+                                        </div>
+                                    ) : href && (
+                                        <div className={styles.panelHead}>
+                                            <span className={styles.panelTitle} aria-hidden="true">{label}</span>
                                             <Link to={href} className={styles.panelLink} onClick={handleNavigate}>
                                                 {t("Header.viewSection")}
                                                 <span className={styles.panelArrow} aria-hidden="true"/>
                                             </Link>
-                                        )}
+                                        </div>
+                                    )}
+                                    <div className={styles.panelBody} onPointerOver={movePanelHighlight}
+                                         onFocus={movePanelHighlight} onPointerLeave={hidePanelHighlight}>
+                                        <span className={styles.panelHighlight} aria-hidden="true"/>
+                                        <MenuList items={item.children} lang={lang} onNavigate={handleNavigate}
+                                                  variant="dropdown" level={1}/>
                                     </div>
-                                    <MenuList items={item.children} lang={lang} onNavigate={handleNavigate}
-                                              variant="dropdown" level={1}/>
                                 </div>
                             )}
                         </li>

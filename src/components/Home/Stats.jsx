@@ -10,17 +10,22 @@ const format = (n) => n.toLocaleString("ru-RU");
  * (--duration-count; reduced motion / oq-qora rejimda darhol yakuniy qiymat).
  * Kenglik sakramasin: yakuniy qiymat ko'rinmas holda joyni band qiladi, sanoq uning ustida turadi.
  * Ekran o'quvchi faqat yakuniy qiymatni o'qiydi (sanoq aria-hidden).
+ * variant="panel" — shisha «asboblar paneli»: 3D plitkadagi ikonka, gradientli raqam, plitkalar orasida chiziq.
  */
-export function Stats({items, className = ""}) {
+export function Stats({items, variant, className = ""}) {
     const ref = useRef(null);
     const inView = useInViewOnce(ref);
     const progress = useProgress(inView);
 
     return (
-        <ul ref={ref} className={`${styles.stats} ${className}`}>
+        <ul ref={ref} className={`${styles.stats} ${variant === "panel" ? styles.panel : ""} ${className}`}>
             {items.map(({icon, value, suffix = "", label}) => (
                 <Reveal as="li" key={label} className={styles.stat}>
-                    {icon && <img src={icon} alt="" width="48" height="48" loading="lazy" decoding="async" className={styles.icon}/>}
+                    {icon && (
+                        <span className={styles.iconTile}>
+                            <img src={icon} alt="" width="48" height="48" loading="lazy" decoding="async" className={styles.icon}/>
+                        </span>
+                    )}
                     <strong className={styles.value}>
                         <span className={styles.ghost} aria-hidden="true">{format(value)}{suffix}</span>
                         <span className={styles.count} aria-hidden="true">{format(Math.round(value * progress))}{suffix}</span>

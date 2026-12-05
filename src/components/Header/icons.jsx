@@ -10,6 +10,13 @@ const Svg = ({children, size = 20, ...rest}) => (
 );
 
 export const IconChevron = (props) => <Svg size={16} {...props}><path d="m6 9 6 6 6-6"/></Svg>;
+// Menyu bandlari uchun mikro-chevron: 12px'lik o'z viewBox'i, kengroq ochiq «v», qalinroq yumaloq chiziq
+export const IconChevronMini = ({size = 11, ...rest}) => (
+    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...rest}>
+        <path d="M2.25 4.5 6 8.25 9.75 4.5"/>
+    </svg>
+);
 export const IconMenu = (props) => <Svg {...props}><path d="M4 6h16M4 12h16M4 18h16"/></Svg>;
 export const IconClose = (props) => <Svg {...props}><path d="M18 6 6 18M6 6l12 12"/></Svg>;
 export const IconSearch = (props) => <Svg {...props}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></Svg>;

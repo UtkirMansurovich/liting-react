@@ -18,6 +18,8 @@ const BlogPages = lazy(() => import("./Pages/BlogPages"));
 const SearchPage = lazy(() => import("./Pages/SearchPage"));
 const QuizPage = lazy(() => import("./Pages/QuizPage"));
 const NotFound = lazy(() => import("./Pages/NotFound"));
+// Chat tugmasi va «bog'lanish markazi» (Pavior vidjeti ustidan) — alohida kichik chunk, sahifa bilan talashmaydi
+const ChatLauncher = lazy(() => import("./components/Chat/ChatLauncher"));
 
 // Bosh sahifadan kirilganda: sahifa chunk'i va banner ma'lumoti tarjimalar bilan parallel yuklana boshlaydi
 // (useFetch keshi so'rovni Hero bilan ulashadi — ikkinchi marta yuborilmaydi).
@@ -55,6 +57,9 @@ function App() {
                     </Routes>
                 </Suspense>
             </Router>
+            <Suspense fallback={null}>
+                <ChatLauncher/>
+            </Suspense>
         </div>
     );
 }

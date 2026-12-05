@@ -5,6 +5,7 @@ import {useTranslation} from "react-i18next";
 import {MenuList} from "./MenuTree";
 import {A11yControls, LanguageButtons} from "./Controls";
 import {ContactLinks, LOGO_SRC, SocialLinks} from "./siteInfo";
+import BrandLockup from "../Brand/BrandLockup";
 import {IconClose, IconSearch} from "./icons";
 import {usePresence} from "../../ui/motion";
 import styles from "./MobileDrawer.module.css";
@@ -72,8 +73,9 @@ export function MobileDrawer({id, open, onClose, onNavigate, items, lang, return
              aria-modal="true" aria-label={t("Header.menu")} aria-hidden={closing || undefined}>
             <div className={styles.top}>
                 <Link to="/" className={styles.logo} onClick={onNavigate}>
-                    <img src={LOGO_SRC} alt="" width="48" height="41"/>
-                    <span>{t("Title")}</span>
+                    <img src={LOGO_SRC} alt="" width="168" height="145"/>
+                    <span className={styles.srOnly}>{t("Title")}</span>
+                    <BrandLockup/>
                 </Link>
                 <button ref={closeRef} type="button" className={styles.close} onClick={onClose} aria-label={t("Header.closeMenu")}>
                     <IconClose size={24}/>

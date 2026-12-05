@@ -1,0 +1,769 @@
+/* ---------- Bo'lim: millimetrli qog'oz, chetda o'lchov shkalasi, halqa ortida nur ---------- */
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-wordmark-end) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-wordmark-end) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--color-wordmark-end) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-wordmark-end) 5%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Chap chetda o'lchov chizg'ichi: har 8px da kichik, har 40px da uzun chiziq */
+.ruler {
+  position: absolute;
+  z-index: -1;
+  top: var(--space-12);
+  bottom: var(--space-12);
+  left: 0;
+  width: 18px;
+  background-image:
+    repeating-linear-gradient(to bottom, var(--color-border-strong) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to bottom, var(--color-border) 0 1px, transparent 1px 8px);
+  background-size: 18px 100%, 9px 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 12%;
+  width: 640px;
+  height: 640px;
+  margin-top: -320px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--color-wordmark-end) 20%, transparent), transparent 60%),
+    radial-gradient(circle at 65% 65%, color-mix(in srgb, var(--color-accent-vivid) 12%, transparent), transparent 60%);
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Joylashuv: matn | vitrina ---------- */
+.layout {
+  display: grid;
+  gap: var(--space-10);
+}
+
+@media (min-width: 992px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.heading {
+  margin-block-end: 0;
+}
+
+/* «Xizmatlar» kartasi */
+.service {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: calc(var(--radius-lg) * 1.25);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .service {
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+.serviceTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-heading);
+}
+
+.serviceText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.badges b {
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  color: var(--color-accent-primary);
+}
+
+/* «Ochiq» — yashil emas, brend apelsin pulslanuvchi nuqta */
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent-vivid);
+  animation: dotPulse 2s var(--ease-out) infinite;
+}
+
+@keyframes dotPulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 46px;
+  padding: 5px 5px 5px var(--space-5);
+  border-radius: var(--radius-full);
+  background: linear-gradient(120deg, var(--color-accent-primary), var(--color-accent-hover));
+  color: var(--color-text-on-accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-accent-vivid) 30%, transparent);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.contactIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-accent-primary);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.contact:hover {
+  color: var(--color-text-on-accent);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--color-accent-vivid) 40%, transparent);
+}
+
+.contact:hover .contactIcon {
+  transform: rotate(-45deg);
+}
+
+.contact:active {
+  transform: scale(var(--press-scale));
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.allLink svg {
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.allLink:hover svg {
+  transform: translateX(4px);
+}
+
+.contact:focus,
+.allLink:focus,
+.arrow:focus,
+.indexItem:focus,
+.card:focus {
+  outline: none;
+}
+
+.contact:focus-visible,
+.allLink:focus-visible,
+.arrow:focus-visible,
+.indexItem:focus-visible,
+.card:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.showcase {
+  min-width: 0;
+}
+
+/* ---------- Laboratoriya kartochkasi (to'q, och fonda ajralib turadi) ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 12%, transparent);
+  border-radius: calc(var(--radius-lg) * 1.25);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--color-bg-inverse) 28%, transparent);
+}
+
+.card:hover {
+  color: var(--color-text-on-dark);
+}
+
+/* Orqadagi kartochkalar ustidagi xiralik (halqada) */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-muted);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+  pointer-events: none;
+}
+
+.media {
+  position: relative;
+  flex: 0 0 56%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text-on-dark) 6%, transparent);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform calc(var(--duration-slow) * 2) var(--ease-out);
+}
+
+.card:hover .media img {
+  transform: scale(1.06);
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-bg-inverse), transparent 45%);
+}
+
+/* Skaner: oldingi kartochka rasmi ustidan lazer chiziq o'tadi (faqat transform) */
+.scan {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-vivid) 20%, var(--color-text-on-dark) 50%, var(--color-accent-vivid) 80%, transparent);
+  box-shadow: 0 0 12px var(--color-accent-vivid), 0 0 2px var(--color-text-on-dark);
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 48px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-accent-vivid) 22%, transparent), transparent);
+}
+
+.card[data-front] .scan {
+  opacity: 1;
+  animation: scanMove 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes scanMove {
+  from {
+    transform: translateY(-4%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Vizor qavslari: to'rt burchak (ikkitasi span'da, ikkitasi ichki span'da) */
+.viewfinder,
+.viewfinder > span {
+  position: absolute;
+  z-index: 1;
+  inset: var(--space-3);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+  pointer-events: none;
+}
+
+.viewfinder > span {
+  inset: 0;
+  opacity: 1;
+}
+
+.viewfinder::before,
+.viewfinder::after,
+.viewfinder > span::before,
+.viewfinder > span::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--color-text-on-dark);
+  border-style: solid;
+  border-width: 0;
+}
+
+.viewfinder::before {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.viewfinder::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.viewfinder > span::before {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.viewfinder > span::after {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.card[data-front] .viewfinder {
+  opacity: 0.85;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: calc(-1 * var(--space-6));
+  padding: 0 var(--space-5) var(--space-4);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--color-accent-vivid) 50%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent-vivid) 18%, var(--color-bg-inverse));
+  color: var(--color-accent-vivid);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-bg-inverse) 50%, transparent);
+}
+
+.num {
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: color-mix(in srgb, var(--color-text-on-dark) 22%, transparent);
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-accent-vivid);
+}
+
+.more svg {
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.card:hover .more svg {
+  transform: translateX(4px);
+}
+
+/* ---------- 3D halqa ---------- */
+.ringArea {
+  display: none;
+  gap: var(--space-4);
+  /* yon kartochkalar ustunidan chiqsa — kesiladi (3D ichki .stage'da, bu yerda flatten bo'lmaydi) */
+  overflow: clip;
+  overflow-clip-margin: var(--space-6);
+}
+
+.flat {
+  display: block;
+}
+
+@media (min-width: 992px) {
+  .ringArea {
+    display: grid;
+  }
+
+  .flat {
+    display: none;
+  }
+}
+
+/* Harakat o'chiq: halqa o'rniga tekis qator */
+@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+  .ringArea {
+    display: none;
+  }
+
+  .flat {
+    display: block;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .ringArea {
+  display: none;
+}
+
+:global(:root[data-contrast="bw"]) .flat {
+  display: block;
+}
+
+.stage {
+  position: relative;
+  height: 400px;
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+}
+
+.ring {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 0;
+  height: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--radius) * -1)) rotateY(calc(var(--turn) * var(--angle) * -1));
+  transition: transform calc(var(--duration-slow) * 2.4) cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ringItem {
+  position: absolute;
+  top: 0;
+  left: -130px; /* CARD_W / 2 */
+  width: 260px; /* Laboratory.jsx CARD_W */
+  margin: 0;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * var(--angle))) translateZ(var(--radius));
+}
+
+.ringItem[data-offset="1"] .card::after {
+  opacity: 0.35;
+}
+
+.ringItem[data-offset="2"] .card::after,
+.ringItem[data-offset="3"] .card::after {
+  opacity: 0.6;
+}
+
+.ringItem[data-offset="0"] .card {
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--color-bg-inverse) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-accent-vivid) 45%, transparent);
+}
+
+/* Kirish: kartochkalar uzoqdan halqaga «teriladi» */
+.layout:not([data-inview]) .ringItem {
+  opacity: 0;
+}
+
+.layout[data-inview] .ringItem {
+  animation: assemble calc(var(--duration-reveal) * 2) cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * var(--stagger-step) * 1.2) backwards;
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: rotateY(calc(var(--i) * var(--angle) + 40deg)) translateZ(calc(var(--radius) * 2.2));
+  }
+}
+
+/* Boshqaruv: ‹ indeks › */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.arrow:hover {
+  border-color: var(--color-accent-primary);
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+.arrow:active {
+  transform: scale(var(--press-scale));
+}
+
+.index {
+  display: flex;
+  gap: var(--space-1);
+  padding: 4px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+}
+
+.indexItem {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--numeric);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+
+.indexItem:hover {
+  color: var(--color-text-primary);
+}
+
+.indexItem[aria-pressed="true"] {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-dark);
+}
+
+.caption {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: calc(2 * 1.5em); /* 2 qatorli nom ham joy siljitmaydi */
+  line-height: 1.5;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-heading);
+  text-align: center;
+}
+
+.captionNum {
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: var(--text-xs);
+  flex: none;
+  white-space: nowrap;
+  color: var(--color-accent-primary);
+}
+
+/* Tekis qatorda kartochka balandligi biroz kichik */
+.flat .card {
+  height: 340px;
+}
+
+/* ---------- Kirish va harakatsiz rejimlar ---------- */
+.layout:not([data-inview]) .intro {
+  opacity: 0;
+}
+
+.layout[data-inview] .intro {
+  animation: introIn calc(var(--duration-reveal) * 1.3) var(--ease-out) backwards;
+}
+
+@keyframes introIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--reveal-distance) * -1.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::after,
+  .scan,
+  .card[data-front] .scan,
+  .layout[data-inview] .ringItem,
+  .layout[data-inview] .intro {
+    animation: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .dot::after,
+:global(:root[data-contrast="bw"]) .card[data-front] .scan,
+:global(:root[data-contrast="bw"]) .layout[data-inview] .intro {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .glow {
+  display: none;
+}
+
+@media print {
+  .grid,
+  .ruler,
+  .glow,
+  .ringArea {
+    display: none;
+  }
+
+  .flat {
+    display: block;
+  }
+
+  .layout:not([data-inview]) .intro {
+    opacity: 1;
+  }
+}
+
+/* «Bitta ekran»: keng va yetarlicha baland ekranda bo'lim kamida ekran balandligida, mazmun markazda */
+@media (min-width: 992px) and (min-height: 640px) {
+  .section:is(section) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--screen-height);
+  }
+}
+
+.captionText {
+  max-width: 56ch;
+  text-wrap: balance;
+}

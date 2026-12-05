@@ -1,0 +1,148 @@
+/* ================= Logo yonidagi nom bloki ================= */
+.lockup {
+  --name-start: var(--color-wordmark-start);
+  --name-end: var(--color-wordmark-end);
+  --sep: var(--color-border-strong);
+  --tag-color: var(--color-text-secondary);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  /* Logo balandligiga cho'ziladi, matn pastga tekislanadi: izoh qatori logo ostidagi yozuv bilan bitta
+     chiziqda, ajratgich logo bo'yi bo'ylab */
+  align-self: stretch;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  padding-inline-start: var(--space-4);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.lockup[data-tone="dark"] {
+  --name-start: var(--color-text-on-dark);
+  --name-end: var(--color-link-on-dark);
+  --sep: var(--color-border-on-dark);
+  --tag-color: var(--color-text-on-dark-muted);
+}
+
+/* Ajratgich: tepa va pastga so'nuvchi chiziq, o'rtasida to'q sariq uchqun */
+.lockup::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, transparent, var(--sep) 20%, var(--color-accent-vivid) 50%, var(--sep) 80%, transparent);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Nom: gradient harflar; hover/fokusda yorug'lik tasmasi chapdan o'ngga o'tadi (background-position) */
+.name {
+  font-family: var(--font-heading);
+  font-size: calc(1.125rem * var(--font-scale));
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--name-start);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .name {
+    background: linear-gradient(100deg, var(--name-start) 0%, var(--name-end) 38%,
+      color-mix(in srgb, var(--name-end) 30%, var(--color-bg)) 46%, var(--name-end) 54%, var(--name-start) 100%)
+      100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+:where(a:hover, a:focus-visible) .name {
+  background-position: 0 0;
+  transition: background-position var(--duration-reveal) var(--ease-out);
+}
+
+/* Kompaniya shakli belgisi */
+.form {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--name-end) 35%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--name-end) 10%, transparent);
+  color: var(--name-end);
+  font-size: calc(0.625rem * var(--font-scale));
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+}
+
+.lockup[data-tone="light"] .form {
+  color: var(--color-wordmark-start);
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  font-size: calc(0.6875rem * var(--font-scale));
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  color: var(--tag-color);
+}
+
+.tag::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+  box-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+/* Tor ustun (footer): nom kichikroq, izoh qatorlarga bo'linadi */
+.lockup[data-compact] {
+  white-space: normal;
+}
+
+.lockup[data-compact] .name {
+  font-size: calc(1rem * var(--font-scale));
+  white-space: nowrap;
+}
+
+.lockup[data-compact] .tag {
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.lockup[data-compact] .tag::before {
+  margin-top: 0.4em;
+}
+
+/* Tor telefon: shakl belgisi va izoh joy olmasin */
+@media (max-width: 399.98px) {
+  .form {
+    display: none;
+  }
+
+  .name {
+    font-size: calc(1rem * var(--font-scale));
+  }
+
+  .tag {
+    font-size: calc(0.625rem * var(--font-scale));
+    letter-spacing: 0.04em;
+  }
+}

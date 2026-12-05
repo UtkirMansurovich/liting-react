@@ -1,4 +1,45 @@
 {
+  "Chat": {
+    "back": "Ortga",
+    "open": "Çat va kontaktlarni oçiş",
+    "close": "Yopiş",
+    "closeChat": "Çatni yopiş",
+    "teaser": "Savolingiz bormi? Biz aloqadamiz — yozing",
+    "greeting": "Assalomu alaykum! Qanday yordam bera olamiz?",
+    "lead": "Qulay aloqa usulini tanlang — loyihalar, tadqiqotlar va hamkorlik böyiça savollarga javob beramiz.",
+    "operator": "Operator bilan çat",
+    "operatorHint": "Şu yerning özida javob beramiz"
+  },
+  "Footer": {
+    "ctaTitle": "Savolingiz yoki loyiha ğoyangiz bormi?",
+    "ctaText": "«ÖZLITINEFTGAZ» AJ mutaxassislari loyihalaş, tadqiqotlar va hamkorlik böyiça savollaringizga javob beradi.",
+    "call": "Qönğiroq qiliş",
+    "write": "E-mail yoziş",
+    "sections": "Sayt bölimlari",
+    "checkCertificate": "Sertifikatni tekşiriş",
+    "copy": "Raqamdan nusxa oliş",
+    "copied": "Nusxa olindi",
+    "openNow": "Hozir oçiq",
+    "closedNow": "Hozir yopiq",
+    "directions": "Yönaliş oliş",
+    "openMap": "Xaritani oçiş",
+    "toTop": "Yuqoriga"
+  },
+  "Partners": {
+    "nav": "Hamkorlar",
+    "lead": "Hamkor kompaniyalar va ilmiy markazlar rahbarlari biz bilan hamkorlik haqida.",
+    "countLabel": "hamkor"
+  },
+  "People": {
+    "chiefs": "Boş muhandislar",
+    "mentors": "Murabbiylar",
+    "mentorsTitle": "Bizning murabbiylarimiz",
+    "chiefsLabel": "loyiha boş muhandisi",
+    "projectsLabel": "loyiha",
+    "projects": "Loyihalar",
+    "since": "Iş boşlagan yili",
+    "viewProjects": "Loyihalarni körish"
+  },
   "Title": "«ÖZLITINEFTGAZ» AJ",
   "TopBar": {
     "address": "Özbekiston, Toşkent, köç. T.Şevçenko, 2"
@@ -17,8 +58,8 @@
     "skipToContent": "Asosiy mazmunga ötiş",
     "social": "Ijtimoiy tarmoqlar",
     "viewSection": "Bölimga ötiş",
-    "tagline": "Loyihalaş · Tadqiqot",
-    "reset": "Qayta tiklaş"
+    "reset": "Qayta tiklaş",
+    "sectionCount": "{{count}} ta bölim"
   },
   "Contrast": {
     "contrast": "Kontrast",
@@ -32,6 +73,10 @@
   },
   "StartAbout": {
     "project": "2000+ ta loyiha muvaffaqiyatli yakunlandi",
+    "projectLabel": "loyiha muvaffaqiyatli yakunlandi",
+    "directions": "{{count}} ta yönalish",
+    "contactUs": "Batafsil maʼlumot uchun biz bilan boğlaning",
+    "activities": "Faoliyat yönalişlari",
     "about": "Biz töğrimizda",
     "history": "Bizning hikoyamiz",
     "text": "«ÖZLITINEFTGAZ» AJ neft-gaz majmuasining işlab çiqariş obʼektlarini, şu jumladan neft va gazni qayta işlaş tizimlarini, tabiiy gazni taşişni quriş va ulardan foydalanişni qöllab-quvvatlovçi integratsiyalaşgan ilmiy-texnologik va loyihalaş kompaniyasidir.",
@@ -40,6 +85,8 @@
     "automation": "Avtomatlaştiriş"
   },
   "StartOurCategory": {
+    "department": "Departament",
+    "unit": "Bölinma",
     "ourCategory": "BIZNING BÖLIMLARIMIZ",
     "ourLevel": "Bizning jahon darajasidagi muhandislik toifamiz",
     "text": "«ÖZLITINEFTGAZ» AJ tarkibida 4 ta bölim, AUP va umumiy bölimlar mavjud.",
@@ -49,6 +96,18 @@
     "control": "Iş yillari"
   },
   "StartFullWidth": {
+    "eyebrow": "Ilmiy kengaş",
+    "shortTitle": "Ilmiy darajalar beriş böyiça ilmiy kengaş",
+    "degreesLabel": "Ilmiy darajalar",
+    "degreesNote": "falsafa doktori va fan doktori",
+    "specialtyLabel": "Mutaxassislik",
+    "specialtyNote": "Neft va gaz konlarini işlaş va ekspluatatsiya qiliş",
+    "timeline": "Taşkil etiliş tarixi",
+    "step1": "Prezidentning UP-6097-son farmoni: ilm-fanni 2030-yilgaça rivojlantiriş konsepsiyasi",
+    "step2": "Vazirlar Mahkamasi huzuridagi OAKning 369-son qarori",
+    "step3": "Ixtisoslaşgan ilmiy kengaş taşkil etildi",
+    "more": "Batafsil",
+    "page": "Kengaş sahifasi",
     "believe": "Işonç",
     "playVideo": "Video ijro etiş",
     "title": "«ÖZLITINEFTGAZ» AJ ILMIY DARAJALARI BERIŞ TÖĞRISIDA ILMIY KENGIS DSC.23/25.08.2021.T.136.01.",
@@ -66,6 +125,11 @@
     "readMore": "Davomini öqiş"
   },
   "StartHistory": {
+    "projectsShort": "loyiha",
+    "yearsShort": "yil",
+    "projectsLabel": "Bajarilgan loyihalar",
+    "yearsLabel": "Yillik faoliyat",
+    "periodLabel": "Davr",
     "ourHistory": "Tarixiy Davrlar",
     "title": "Tugallangan loyihalar",
     "text": "Bu matbaa va matn teriş sanoatining uydirma matnidir. Sanoatdagi standart qöğirçoq matn edi.",
@@ -687,11 +751,20 @@
     "readMore": "Davomini öqiş"
   },
   "Laboratory": {
+    "labs": "Laboratoriyalar",
+    "labsLabel": "laboratoriya",
+    "services": "Kompaniyalar uchun xizmatlar",
+    "openForClients": "Tashqi buyurtmachilar uchun ochiq",
+    "contact": "Boğlanish",
     "Title": "«ÖZLITINEFTGAZ» AJ SINOV BAZASI",
     "Text": "Mahsulotning sifati töğrisida sinov paytidayoq hulosa qiliş mumkin. Bizning vazifamiz maksimal darajadagi sifatni taʼminlaşdan iboratdir; uşbu maqsadlarda biz mahsulotimizni qatʼiy sinovdan ötkazamiz va tegişli standartlarga muvofiqligini töliq tekşiramiz. Buning uçun biz özimizning sinov laboratoriyalarimizningprofessonal malakali mutaxassislari xizmatlaridan foydalanamiz, Ular bugungi kunda  boşqa kompaniyalarga ham xizmat körsatişga tayyorlar.",
     "Text-2": "Samaradorlikni tekşiriş va tasdiqlaş. Köpgina işlab çiqaruvçilar öz mahsulotlarini tejamkor sinovdan ötkaziş uçun bizning imkoniyatlarimizdan foydalanadilar. Bu ularga öz laboratoriyalarini yaratiş va uni işçi holatda saqlab turiş uçun sarf-xarajatlarni tejaş imkonini beradi. Şu bilan birga, ular yuqori sifatli sinov uskunalari va malakali kadrlar xizmatlaridan doimiy foydalaniş imkoniyatiga ham ega böladilar."
   },
   "Training": {
+    "center": "Öquv markazi",
+    "program": "Dastur",
+    "programsLabel": "öquv dasturi",
+    "experts": "Soha yetakçi mutaxassislari kurslari",
     "Enhancing": "\"NEFTGAZ MALAKA\" öquv va tadqiqot markazi",
     "Improving": "Şaxsiy va taşkiliy samaradorlikni oşiriş",
     "WeBuild": "Sizning biznes maqsadlaringizga erişiş uçun sanoatning eng ilğor E&P kurslarini doimiy ravişda işlab çiqiş, sozlaş va yangilaş uçun biz neft va gaz böyiça köp yillik tajribamiz va öqitiş tajribamizga tayanamiz. Bizning öquv dasturlarimiz nazariyani dasturiy vositalar va fanlar böyiça iş jarayonlari bilan birlaştiriş uçun yetakçi soha mutaxassislari tomonidan işlab çiqilgan.",
@@ -819,6 +892,7 @@
     "hintClose": "yopiş"
   },
   "Visitors": {
+    "updated": "yangilangan",
     "visit": "Taşriflar",
     "year": "Yil",
     "month": "Oy",
@@ -826,6 +900,7 @@
     "total": "Jami"
   },
   "UsefulResources": {
+    "lead": "Davlat va soha idoralarining rasmiy portallari — bir bosishda.",
     "title": "Foydali manbalar"
   },
   "LoadingText" : {
@@ -859,6 +934,10 @@
     "errorOccurred": "PDF yaratişda xatolik yuz berdi. Iltimos, qayta urinib köring."
   },
   "Common": {
+    "latest": "Eng sönggi",
+    "sections": "Sahifa bölimlari",
+    "prevSection": "Oldingi bölim",
+    "nextSection": "Keyingi bölim",
     "breadcrumb": "Siz şu yerdasiz",
     "close": "Yopiş",
     "loading": "Yuklanmoqda…",
@@ -875,6 +954,8 @@
     "play": "Slayderni işga tuşiriş",
     "goToSlide": "{{n}}-slayd",
     "watchVideo": "Videoni köriş",
-    "more": "Batafsil"
+    "more": "Batafsil",
+    "nextSlide": "Keyingi slayd",
+    "scrollDown": "Mazmunga ötiş"
   }
 }

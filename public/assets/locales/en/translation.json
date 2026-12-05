@@ -1,4 +1,45 @@
 {
+  "Chat": {
+    "back": "Back",
+    "open": "Open chat and contacts",
+    "close": "Close",
+    "closeChat": "Close chat",
+    "teaser": "Have a question? We are here — write to us",
+    "greeting": "Hello! How can we help?",
+    "lead": "Choose a convenient way to reach us — we will answer questions about projects, research and cooperation.",
+    "operator": "Chat with an operator",
+    "operatorHint": "We reply right here on the site"
+  },
+  "Footer": {
+    "ctaTitle": "Have a question or a project idea?",
+    "ctaText": "The specialists of JSC «ÖZLITINEFTGAZ» will answer your questions about design, research and cooperation.",
+    "call": "Call us",
+    "write": "Send an e-mail",
+    "sections": "Site sections",
+    "checkCertificate": "Check a certificate",
+    "copy": "Copy number",
+    "copied": "Number copied",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "directions": "Get directions",
+    "openMap": "Open map",
+    "toTop": "Back to top"
+  },
+  "Partners": {
+    "nav": "Partners",
+    "lead": "Heads of partner companies and research centres on working with us.",
+    "countLabel": "partners"
+  },
+  "People": {
+    "chiefs": "Chief engineers",
+    "mentors": "Mentors",
+    "mentorsTitle": "Our mentors",
+    "chiefsLabel": "chief project engineers",
+    "projectsLabel": "projects",
+    "projects": "Projects",
+    "since": "Since",
+    "viewProjects": "View projects"
+  },
   "Title": "JSC «ÖZLITINEFTGAZ»",
   "TopBar": {
     "address": "Uzbekistan, Tashkent, st. T.Shevchenko, 2"
@@ -17,8 +58,8 @@
     "skipToContent": "Skip to content",
     "social": "Social networks",
     "viewSection": "Go to section",
-    "tagline": "Design · Research",
-    "reset": "Reset"
+    "reset": "Reset",
+    "sectionCount": "{{count}} sections"
   },
   "Contrast": {
     "contrast": "Contrast",
@@ -32,6 +73,10 @@
   },
   "StartAbout": {
     "project": "2000+ successfully completed projects",
+    "projectLabel": "successfully completed projects",
+    "directions": "{{count}} areas",
+    "contactUs": "Need more details? Contact us",
+    "activities": "Areas of activity",
     "about": "About Us",
     "history": "Our history",
     "text": "JSC «ÖZLITINEFTGAZ» is an integrated scientific, technological and design company that provides support for the construction and operation of production facilities of the oil and gas complex, including oil and gas processing systems, natural gas transportation.",
@@ -40,6 +85,8 @@
     "automation": "Automation"
   },
   "StartOurCategory": {
+    "department": "Department",
+    "unit": "Division",
     "ourCategory": "OUR DIVISIONS",
     "ourLevel": "Our world-class engineering category",
     "text": "JSC «ÖZLITINEFTGAZ» has 4 departments, AUP and general divisions.",
@@ -49,6 +96,18 @@
     "control": "Years of work"
   },
   "StartFullWidth": {
+    "eyebrow": "Scientific council",
+    "shortTitle": "Scientific Council for Awarding Academic Degrees",
+    "degreesLabel": "Academic degrees",
+    "degreesNote": "Doctor of Philosophy and Doctor of Science",
+    "specialtyLabel": "Specialty",
+    "specialtyNote": "Development and operation of oil and gas fields",
+    "timeline": "How it was founded",
+    "step1": "Presidential Decree No. UP-6097 on the Concept of Science Development until 2030",
+    "step2": "Resolution No. 369 of the Higher Attestation Commission",
+    "step3": "Specialized scientific council established",
+    "more": "Read more",
+    "page": "Council page",
     "believe": "Trust",
     "playVideo": "Play video",
     "title": "SCIENTIFIC COUNCIL DSC.23/25.08.2021.T.136.01 ON AWARDING ACADEMIC DEGREES AT JSC «ÖZLITINEFTGAZ»",
@@ -66,6 +125,11 @@
     "readMore": "Read more"
   },
   "StartHistory": {
+    "projectsShort": "projects",
+    "yearsShort": "years",
+    "projectsLabel": "Projects completed",
+    "yearsLabel": "Years of work",
+    "periodLabel": "Period",
     "ourHistory": "History in numbers",
     "title": "Completed projects",
     "text": "This is just a fictitious text of the printing and typesetting industry. Was the standard dummy text in the industry.",
@@ -687,11 +751,20 @@
     "readMore": "Read more"
   },
   "Laboratory": {
+    "labs": "Laboratories",
+    "labsLabel": "laboratories",
+    "services": "Services for companies",
+    "openForClients": "Open to external clients",
+    "contact": "Contact us",
     "Title": "TEST BASE OF JSC «ÖZLITINEFTGAZ»",
     "Text": "The quality of a product can already be judged during its testing. Our mission is to provide the highest quality; we subject our products to rigorous testing and rigorous testing to ensure they meet the relevant standards. To do this, we use the professional services of our own testing laboratories, which are also ready to provide services for other companies.",
     "Text-2": "Verification and confirmation of effectiveness. Many manufacturers use our facilities to cost-effectively test their products. This allows them to save on the cost of setting up and maintaining their own laboratories. At the same time, they receive constant access to professional testing equipment and the services of qualified personnel."
   },
   "Training": {
+    "center": "Training center",
+    "program": "Program",
+    "programsLabel": "training programs",
+    "experts": "Courses by leading industry experts",
     "Enhancing": "Training and Research Center \"NEFTGAZ MALAKA\"",
     "Improving": "Improving individual and organizational performance",
     "WeBuild": "We build on our years of oil and gas experience and training expertise to continually develop, customize, and update the industry’s most advanced E&amp;P training for meeting your business goals. Our training programs are designed by leading industry experts to blend theory with software tools and workflows across various disciplines.",
@@ -819,6 +892,7 @@
     "hintClose": "close"
   },
   "Visitors": {
+    "updated": "updated",
     "visit": "Visits",
     "year": "Year",
     "month": "Month",
@@ -826,6 +900,7 @@
     "total": "Total"
   },
   "UsefulResources": {
+    "lead": "Official government and industry portals, one click away.",
     "title": "Useful resources"
   },
   "LoadingText" : {
@@ -859,6 +934,10 @@
     "errorOccurred": "An error occurred while creating the PDF. Please try again."
   },
   "Common": {
+    "latest": "Latest",
+    "sections": "Page sections",
+    "prevSection": "Previous section",
+    "nextSection": "Next section",
     "breadcrumb": "You are here",
     "close": "Close",
     "loading": "Loading…",
@@ -875,6 +954,8 @@
     "play": "Play the slideshow",
     "goToSlide": "Slide {{n}}",
     "watchVideo": "Watch the video",
-    "more": "Learn more"
+    "more": "Learn more",
+    "nextSlide": "Next slide",
+    "scrollDown": "Scroll to content"
   }
 }

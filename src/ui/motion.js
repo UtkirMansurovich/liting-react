@@ -1,4 +1,4 @@
-import {useEffect, useLayoutEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useLayoutEffect, useRef, useState} from "react";
 
 /*
  * Harakat (animatsiya) yordamchilari. Kutubxonasiz: IntersectionObserver + CSS transition/keyframes,
@@ -183,4 +183,83 @@ export function useProgress(start) {
     }, [start]);
 
     return progress;
+}
+
+let stopActiveScroll = null;
+const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"];
+
+/**
+ * Sahifani silliq aylantirish (rAF, ease-in-out). getTarget() har kadrda qayta chaqiriladi: yo'lda rasm/ma'lumot
+ * yuklanib joylashuv o'zgarsa ham aniq yetadi (brauzerning smooth scroll'i bunday paytda to'xtab, manzilga yetmasdi).
+ * Yangi chaqiruv oldingisini to'xtatadi; foydalanuvchi g'ildirak/sensor/klaviatura bilan aralashsa to'xtaydi.
+ * motionDisabled() bo'lsa darhol o'tadi. Qaytaradi: to'xtatish funksiyasi.
+ */
+export function smoothScrollTo(getTarget) {
+    const target = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        return Math.max(0, Math.min(max, Math.round(getTarget())));
+    };
+    stopActiveScroll?.();
+    if (motionDisabled()) {
+        window.scrollTo({top: target(), behavior: "instant"});
+        return () => {};
+    }
+    const startY = window.scrollY;
+    const duration = Math.min(900, Math.max(450, Math.abs(target() - startY) * 0.6));
+    const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+    let frame = 0;
+    let startTime = 0;
+    const stop = () => {
+        cancelAnimationFrame(frame);
+        USER_SCROLL_EVENTS.forEach((type) => window.removeEventListener(type, stop));
+        if (stopActiveScroll === stop) stopActiveScroll = null;
+    };
+    const step = (now) => {
+        if (!startTime) startTime = now;
+        const p = Math.min(1, (now - startTime) / duration);
+        window.scrollTo({top: startY + (target() - startY) * ease(p), behavior: "instant"});
+        if (p < 1) frame = requestAnimationFrame(step);
+        else stop();
+    };
+    frame = requestAnimationFrame(step);
+    // Bosishning o'zi allaqachon o'tgan — keyingi foydalanuvchi harakati animatsiyani to'xtatadi
+    USER_SCROLL_EVENTS.forEach((type) => window.addEventListener(type, stop, {passive: true}));
+    stopActiveScroll = stop;
+    return stop;
+}
+
+/** 3D egilish va glare kabi kursor effektlari — faqat sichqonchali keng ekranda va harakat yoqilganda. */
+export const richMotion = () =>
+    !motionDisabled() && window.matchMedia?.("(min-width: 992px) and (hover: hover)").matches;
+
+/**
+ * Kartochkaning 3D egilishi (Departments, NewsSection): elementga --rx/--ry (-0.5…0.5) va glare joyi --gx/--gy (%),
+ * egilish paytida data-tilting; bir kadrda bir marta. Qaytaradi: {onPointerMove, onPointerLeave} — elementga yoyiladi.
+ */
+export function useCardTilt() {
+    const frame = useRef(0);
+    useEffect(() => () => cancelAnimationFrame(frame.current), []);
+    const onPointerMove = useCallback((e) => {
+        if (e.pointerType !== "mouse" || !richMotion()) return;
+        const el = e.currentTarget;
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        cancelAnimationFrame(frame.current);
+        frame.current = requestAnimationFrame(() => {
+            el.style.setProperty("--rx", (x - 0.5).toFixed(3));
+            el.style.setProperty("--ry", (y - 0.5).toFixed(3));
+            el.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+            el.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+            el.dataset.tilting = "";
+        });
+    }, []);
+    const onPointerLeave = useCallback((e) => {
+        cancelAnimationFrame(frame.current);
+        const el = e.currentTarget;
+        el.style.setProperty("--rx", "0");
+        el.style.setProperty("--ry", "0");
+        delete el.dataset.tilting;
+    }, []);
+    return {onPointerMove, onPointerLeave};
 }

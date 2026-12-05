@@ -8,6 +8,7 @@ import {MobileDrawer} from "./MobileDrawer";
 import {SearchPalette} from "./SearchPalette";
 import {Topbar} from "./Topbar";
 import {LOGO_SRC} from "./siteInfo";
+import BrandLockup from "../Brand/BrandLockup";
 import {prepareMenu} from "./menu";
 import {IconMenu} from "./icons";
 import styles from "./Header.module.css";
@@ -146,15 +147,12 @@ export default function Header() {
                     <Link to="/" className={styles.logo} onClick={onNavigate}>
                         {/* logoMark: hover'da 3D egilish va logo shakli bo'yicha yorug'lik yaltirashi (CSS) */}
                         <span className={styles.logoMark} style={LOGO_MASK} aria-hidden="true">
-                            <img src={LOGO_SRC} alt="" width="64" height="55"/>
+                            <img src={LOGO_SRC} alt="" width="168" height="145"/>
                         </span>
                         <span className={styles.logoText}>{t("Title")}</span>
-                        {/* Lockup (≥1600px): nom yangi alifboda, logo rasmidagi mayda yozuv o'rniga. Havola nomi —
-                            yuqoridagi logoText, shuning uchun ekran o'quvchidan yashirilgan */}
-                        <span className={styles.lockup} aria-hidden="true">
-                            <span className={styles.lockupName}>ÖZLITINEFTGAZ</span>
-                            <span className={styles.lockupTag}>{t("Header.tagline")}</span>
-                        </span>
+                        {/* Nom bloki: logo rasmidagi mayda (eski imlodagi) yozuv o'rniga o'qiladigan nom. Telefon/planshetda
+                            va ≥1600px da; 1200–1599px da joy menyuga. Havola nomi — logoText (ekran o'quvchi uchun) */}
+                        <BrandLockup className={styles.lockup}/>
                     </Link>
 
                     <div className={styles.desktopNav}>

@@ -1,0 +1,395 @@
+/* ================= «Tashriflar» paneli (to'q, golografik; UsefulLinks ichida) ================= */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@property --holo-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--color-wordmark-end) 35%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--color-accent-vivid) 22%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--color-bg-inverse-raised), var(--color-bg-inverse) 70%);
+  box-shadow: var(--shadow-depth);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-sans);
+  transform: perspective(1200px)
+    rotateX(calc(var(--ry, 0) * var(--tilt-angle) * -1))
+    rotateY(calc(var(--rx, 0) * var(--tilt-angle) * 1));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.panel[data-tilting] {
+  transition-duration: var(--duration-fast);
+}
+
+/* Chegara bo'ylab sekin aylanuvchi gradient nur */
+.border {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--holo-angle),
+    var(--color-border-on-dark) 0 20%, var(--color-accent-vivid) 32%, var(--color-border-on-dark) 45% 70%,
+    var(--color-wordmark-end) 82%, var(--color-border-on-dark) 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: holoSpin 9s linear infinite;
+}
+
+@keyframes holoSpin {
+  to {
+    --holo-angle: 360deg;
+  }
+}
+
+.glow {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-wordmark-end) 40%, transparent), transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Nozik grain (statik SVG shovqin) */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
+    color-mix(in srgb, var(--color-text-on-dark) 10%, transparent), transparent 50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.panel[data-tilting] .glare {
+  opacity: 1;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* «Jonli» nuqta */
+.live {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+}
+
+.live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent-vivid);
+  animation: livePulse 2s var(--ease-out) infinite;
+}
+
+@keyframes livePulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--color-text-on-dark);
+}
+
+/* Jami (markazda, orbitalar ichida) + 3 plitka */
+.stats {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 200px;
+  text-align: center;
+}
+
+.total dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.total dd {
+  position: relative;
+  font-family: var(--font-numeric);
+  font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Bezak orbitalar: konsentrik halqalar, har birida aylanuvchi nur nuqtasi */
+.orbits {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.orbits span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px dashed var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  transform: translate(-50%, -50%);
+  animation: orbitSpin 18s linear infinite;
+}
+
+.orbits span:nth-child(1) {
+  width: 190px;
+  height: 190px;
+}
+
+.orbits span:nth-child(2) {
+  width: 260px;
+  height: 260px;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--color-border-on-dark) 60%, transparent);
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+.orbits span:nth-child(3) {
+  width: 330px;
+  height: 330px;
+  border-color: color-mix(in srgb, var(--color-border-on-dark) 40%, transparent);
+  animation-duration: 40s;
+}
+
+.orbits span::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+.orbits span:nth-child(2)::after {
+  background: var(--color-wordmark-end);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-wordmark-end) 70%, transparent);
+}
+
+.orbits span:nth-child(3)::after {
+  background: var(--color-text-on-dark);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-text-on-dark) 60%, transparent);
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+/* Yil / oy / kun plitkalari — har biri o'z rangida (--tile) */
+.tile {
+  --tile: var(--color-wordmark-end);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tile) 40%, var(--color-border-on-dark));
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--tile) 22%, transparent), transparent 70%),
+    var(--color-fill-on-dark);
+  backdrop-filter: blur(var(--glass-blur));
+  transition: transform var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-standard);
+}
+
+.tile[data-kind="month"] {
+  --tile: var(--color-link-on-dark);
+}
+
+.tile[data-kind="day"] {
+  --tile: var(--color-accent-vivid);
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    border-color: var(--tile);
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.tile dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-on-dark-muted);
+}
+
+.tile dd {
+  font-family: var(--font-numeric);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--tile), color-mix(in srgb, var(--tile) 55%, var(--color-bg-inverse)));
+  color: var(--color-text-on-dark);
+  box-shadow: 0 8px 16px -8px var(--tile);
+  transform: perspective(200px) rotateX(10deg) rotateY(-12deg);
+}
+
+.updated {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-on-dark-muted);
+}
+
+/* ---------- Odometr ---------- */
+.odometer {
+  display: inline-flex;
+  font-variant-numeric: var(--numeric);
+}
+
+.sep {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.digit {
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d, 0) * -10%));
+  /* chapdagi raqam kechroq to'xtaydi; --duration-count reduced motion / oq-qora rejimda 0 */
+  transition: transform calc(var(--duration-count) * (1 + var(--k, 1) * 0.13)) cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.strip > span {
+  height: 1.05em;
+}
+
+.total .digit[data-last] .strip {
+  color: color-mix(in srgb, var(--color-accent-vivid) 60%, var(--color-text-on-dark));
+}
+
+@media (max-width: 400px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Harakatsiz rejimlar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .border,
+  .live::after,
+  .orbits span {
+    animation: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .border,
+:global(:root[data-contrast="bw"]) .live::after,
+:global(:root[data-contrast="bw"]) .orbits span {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .grain {
+  display: none;
+}
+
+@media print {
+  .border,
+  .glow,
+  .grain,
+  .orbits {
+    display: none;
+  }
+}

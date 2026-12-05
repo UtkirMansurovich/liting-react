@@ -1,0 +1,203 @@
+/* Suzuvchi bo'limlar navigatori: o'ng chetda, vertikal markazda; Hero'dan Tarix oxirigacha */
+.nav {
+  position: fixed;
+  z-index: calc(var(--z-header) - 1);
+  top: 50%;
+  right: var(--space-5);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 6px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(12px, -50%);
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-slow) var(--ease-standard), border-color var(--duration-slow) var(--ease-standard),
+    visibility 0s linear var(--duration-base);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .nav {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  }
+}
+
+@media (min-width: 992px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.nav[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-slow) var(--ease-standard), border-color var(--duration-slow) var(--ease-standard);
+}
+
+/* To'q fonli bo'lim (Hero, Ilmiy kengash, Tarix) ustida: to'q shisha, och nuqtalar va strelkalar */
+.nav[data-tone="dark"] {
+  border-color: var(--color-border-on-dark);
+  background: color-mix(in srgb, var(--color-bg-inverse) 55%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-bg-inverse) 35%, transparent);
+}
+
+.nav[data-tone="dark"] .arrow {
+  color: var(--color-text-on-dark-muted);
+}
+
+.nav[data-tone="dark"] .arrow:hover:not(:disabled) {
+  background: var(--color-fill-on-dark-hover);
+  color: var(--color-text-on-dark);
+}
+
+.nav[data-tone="dark"] .dot::before {
+  background: color-mix(in srgb, var(--color-text-on-dark) 45%, transparent);
+}
+
+.nav[data-tone="dark"] .dot:hover::before {
+  background: var(--color-text-on-dark);
+}
+
+.nav[data-tone="dark"] .dot[aria-current="true"]::before {
+  background: var(--color-accent-vivid);
+}
+
+/* Tooltip to'q fonda oq */
+.nav[data-tone="dark"] .label {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+:global(:root[data-contrast="bw"]) .nav {
+  filter: grayscale(1);
+  transition: none;
+}
+
+/* ↑ / ↓ — chevron'lar 90° burilgan */
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.arrow svg {
+  transform: rotate(90deg);
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-primary);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  margin: 0;
+}
+
+/* Bosiladigan maydon 32×28, ko'rinadigan nuqta 8px; joriysi 24px balandlikka cho'ziladi (scaleY) */
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  border-radius: var(--radius-full);
+}
+
+.dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  transition: transform var(--duration-slow) var(--ease-spring), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.dot:hover::before {
+  background: var(--color-text-secondary);
+}
+
+.dot[aria-current="true"]::before {
+  background: var(--color-accent-vivid);
+  transform: scaleY(2.6);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-vivid) 55%, transparent);
+}
+
+.dot:focus,
+.arrow:focus {
+  outline: none;
+}
+
+.dot:focus-visible,
+.arrow:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* Bo'lim nomi: chap tomonda tooltip, hover/fokusda (faqat transform/opacity) */
+.label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--space-3));
+  display: block;
+  padding: 5px var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  text-transform: lowercase;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Ba'zi sarlavhalar katta harfda yozilgan — nom bir xil ko'rinishda: kichik harf, birinchisi katta */
+.label::first-letter {
+  text-transform: uppercase;
+}
+
+.dot:hover .label,
+.dot:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media print {
+  .nav {
+    display: none;
+  }
+}

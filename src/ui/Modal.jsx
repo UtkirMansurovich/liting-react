@@ -1,4 +1,4 @@
-import React, {useEffect, useId, useRef} from "react";
+import React, {useCallback, useEffect, useId, useLayoutEffect, useRef} from "react";
 import {createPortal} from "react-dom";
 import {useTranslation} from "react-i18next";
 import {IconClose} from "./icons";
@@ -14,19 +14,28 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Ochiq paytda: orqa fon aylanmaydi, Tab oyna ichida aylanadi, Escape va fonga bosish yopadi,
  * yopilganda fokus oynani ochgan elementga qaytadi.
  *   title — oyna sarlavhasi (aria-labelledby); size: "md" | "lg"
+ * Ixtiyoriy (berilmasa oyna oddiy ko'rinishda qoladi):
+ *   icon, eyebrow, meta — «feature» bosh qism: rangli fon, ikonka plitkasi, sarlavha ustida eyebrow, ostida meta
+ *   headerExtra — bosh qism ostidagi qator (masalan, tablar); footer — pastki qator (aylanmaydi)
+ *   contentKey — o'zgarsa mazmun yuqoriga qaytariladi (tab almashganda)
+ * Mazmun aylantirilganda bosh qism soya oladi va pastki chetida o'qilgan qism chizig'i to'ladi (--progress, scaleX).
  * Ochilish va yopilish animatsiyali (usePresence): yopilayotganda oyna yana EXIT_MS DOM'da qoladi,
  * oxirgi sarlavha va mazmun saqlanadi (chaqiruvchi ularni null qilsa ham bo'sh oyna ko'rinmaydi).
  */
-export function Modal({open, onClose, title, size = "lg", children}) {
+export function Modal({open, onClose, title, size = "lg", icon, eyebrow, meta, headerExtra, footer, contentKey, children}) {
     const {t} = useTranslation();
     const titleId = useId();
     const panelRef = useRef(null);
+    const bodyRef = useRef(null);
+    const frame = useRef(0);
     const onCloseRef = useRef(onClose);
     onCloseRef.current = onClose;
     const {mounted, closing} = usePresence(open);
-    const last = useRef({title, children});
-    if (open) last.current = {title, children};
-    const shown = open ? {title, children} : last.current;
+    const props = {title, icon, eyebrow, meta, headerExtra, footer, children};
+    const last = useRef(props);
+    if (open) last.current = props;
+    const shown = open ? props : last.current;
+    const feature = Boolean(shown.icon || shown.eyebrow);
 
     useEffect(() => {
         if (!open) return undefined;
@@ -70,20 +79,55 @@ export function Modal({open, onClose, title, size = "lg", children}) {
         };
     }, [open]);
 
+    // O'qish progressi va «aylantirilgan» holat — bir kadrda bir marta yoziladi
+    const measure = useCallback(() => {
+        const body = bodyRef.current;
+        const panel = panelRef.current;
+        if (!body || !panel) return;
+        const max = body.scrollHeight - body.clientHeight;
+        panel.style.setProperty("--progress", max > 0 ? (body.scrollTop / max).toFixed(3) : "0");
+        if (body.scrollTop > 4) panel.dataset.scrolled = "";
+        else delete panel.dataset.scrolled;
+    }, []);
+
+    const onScroll = useCallback(() => {
+        cancelAnimationFrame(frame.current);
+        frame.current = requestAnimationFrame(measure);
+    }, [measure]);
+
+    useLayoutEffect(() => {
+        if (!mounted || !open) return;
+        if (bodyRef.current) bodyRef.current.scrollTop = 0;
+        measure();
+    }, [mounted, open, contentKey, measure]);
+
+    useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
     if (!mounted) return null;
 
     return createPortal(
         <div className={`${styles.overlay} ${closing ? styles.closing : ""}`} aria-hidden={closing || undefined}
              onMouseDown={(e) => !closing && e.target === e.currentTarget && onClose()}>
             <div ref={panelRef} className={`${styles.panel} ${size === "md" ? styles.md : ""}`} role="dialog"
-                 aria-modal="true" aria-labelledby={shown.title ? titleId : undefined} tabIndex={-1}>
-                <div className={styles.head}>
-                    {shown.title && <h2 id={titleId} className={styles.title}>{shown.title}</h2>}
-                    <button type="button" className={styles.close} onClick={onClose} aria-label={t("Common.close")}>
-                        <IconClose/>
-                    </button>
+                 aria-modal="true" aria-labelledby={shown.title ? titleId : undefined} tabIndex={-1}
+                 data-feature={feature || undefined}>
+                <div className={styles.top}>
+                    <div className={styles.head}>
+                        {shown.icon && <span className={styles.icon} aria-hidden="true">{shown.icon}</span>}
+                        <div className={styles.headText}>
+                            {shown.eyebrow && <p className={styles.eyebrow}>{shown.eyebrow}</p>}
+                            {shown.title && <h2 id={titleId} className={styles.title}>{shown.title}</h2>}
+                            {shown.meta && <p className={styles.meta}>{shown.meta}</p>}
+                        </div>
+                        <button type="button" className={styles.close} onClick={onClose} aria-label={t("Common.close")}>
+                            <IconClose/>
+                        </button>
+                    </div>
+                    {shown.headerExtra && <div className={styles.headExtra}>{shown.headerExtra}</div>}
+                    <span className={styles.progress} aria-hidden="true"/>
                 </div>
-                <div className={styles.body}>{shown.children}</div>
+                <div ref={bodyRef} className={styles.body} onScroll={onScroll}>{shown.children}</div>
+                {shown.footer && <div className={styles.foot}>{shown.footer}</div>}
             </div>
         </div>,
         document.body

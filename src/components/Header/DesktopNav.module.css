@@ -1,5 +1,6 @@
 /* Desktop menyu. Indikator li.offsetLeft/offsetTop dan joylashadi — shuning uchun .nav positioned, .bar esa yo'q.
-   Bandlar yengil botiq «kapsula»da (.bar), hover / joriy bo'lim ortida ko'tarilgan oq chip suzadi. */
+   Bandlar ochiq fonda (kapsulasiz); hover / fokus / ochiq panel ortida yumshoq tusli pill suzadi, joriy bo'lim
+   matn ostidagi apelsin chiziq bilan belgilanadi. */
 .nav {
   position: relative;
   display: flex;
@@ -11,21 +12,10 @@
 .bar {
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: var(--space-1);
   margin: 0;
-  padding: 4px;
+  padding: 0;
   list-style: none;
-  border-radius: var(--radius-full);
-  /* Botiq kapsula: fon biroz kulrang, ichki chegara va tepada ichki soya — chip uning ustida «ko'tariladi» */
-  background: color-mix(in srgb, var(--color-bg-muted) 85%, var(--color-bg));
-  box-shadow:
-    inset 0 0 0 1px var(--color-border-subtle),
-    inset 0 1px 2px color-mix(in srgb, var(--color-bg-inverse) 6%, transparent);
-}
-
-:global(:root[data-contrast="bw"]) .bar {
-  background: var(--color-bg);
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 
 .barItem {
@@ -51,11 +41,11 @@
   font-family: var(--font-sans);
   /* Hamma bandlar bir qatorda: 1200px'da 12.5px, ~1500px dan 14px (eng uzun til — oz, 7 band) */
   font-size: calc(clamp(0.78rem, 0.35rem + 0.55vw, 0.875rem) * var(--font-scale));
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   white-space: nowrap;
-  color: var(--color-text-heading);
+  color: var(--color-text-primary);
   text-align: start;
   text-decoration: none;
   text-transform: none;
@@ -70,11 +60,53 @@
   padding: var(--space-2) clamp(0.5rem, 0.1rem + 0.45vw, 0.875rem);
 }
 
+/* Alohida ochish tugmasi (havola + chevron bandlarda): 24px nishon, hover/fokusda 22px doira fon —
+   matn va chevron alohida bosilishi ko'rinsin. Doira ::before'da, chevron uning ustida */
 .barToggle {
   justify-content: center;
   width: 24px;
   padding: 0;
   margin-inline-start: calc(-1 * var(--space-2));
+}
+
+.barToggle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-accent-secondary) 12%, var(--color-bg));
+  opacity: 0;
+  transform: scale(var(--depth-scale));
+  transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-spring);
+  pointer-events: none;
+}
+
+.barToggle > .chevron {
+  position: relative; /* doira ustida */
+}
+
+.barToggle:hover::before,
+.barToggle:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fokus halqasi butun tugma (24×40) emas, doiraga */
+.barToggle:focus-visible {
+  box-shadow: none !important;
+}
+
+.barToggle:focus-visible::before {
+  box-shadow: var(--focus-ring);
+}
+
+:global(:root[data-contrast="bw"]) .barToggle::before {
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1.5px var(--color-text-primary);
 }
 
 /* Shrift kattalashtirilganda (maxsus imkoniyatlar 2–3) bir qatorga sig'maydi — o'qilishi muhimroq,
@@ -117,15 +149,31 @@
   box-shadow: var(--focus-ring);
 }
 
-/* Joriy sahifa shu bo'lim ichida: matn rangi (chiziq — umumiy indikator) */
+/* Joriy sahifa shu bo'lim ichida: aksent rang + matn ostida apelsin chiziq (matn kengligining yarmi) */
 .barItem[data-active] > .barLink {
   color: var(--color-link);
 }
 
-/* ---------- Siljuvchi indikator: ko'tarilgan oq chip ---------- */
+.barItem[data-active] > .barLink::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+  pointer-events: none;
+}
+
+:global(:root[data-contrast="bw"]) .barItem[data-active] > .barLink::after {
+  background: var(--color-text-primary);
+}
+
+/* ---------- Siljuvchi indikator: yumshoq tusli pill (hover / fokus / ochiq panel) ---------- */
 /* JS --x/--y (band chap-yuqori burchagi), --w/--h (o'lchami), --sx (o'rta qism masshtabi) qo'yadi.
    Uchlar yarim doira (kengligi --h/2) va faqat siljiydi; o'rtasi 100px asosdan scaleX bilan cho'ziladi —
-   radius buzilmaydi, animatsiya faqat transform. Soya va chegara butun shaklga filter bilan beriladi (chok yo'q). */
+   radius buzilmaydi, animatsiya faqat transform. Soyasiz va chegarasiz; oq-qora rejimda kontur filter bilan. */
 .indicator {
   position: absolute;
   top: 0;
@@ -133,10 +181,7 @@
   z-index: 0;
   opacity: 0;
   pointer-events: none;
-  filter:
-    drop-shadow(0 0 0.5px color-mix(in srgb, var(--color-bg-inverse) 22%, transparent))
-    drop-shadow(0 2px 3px color-mix(in srgb, var(--color-bg-inverse) 10%, transparent))
-    drop-shadow(0 6px 12px color-mix(in srgb, var(--color-bg-inverse) 8%, transparent));
+  transition: opacity var(--duration-base) var(--ease-standard);
 }
 
 .chipStart,
@@ -146,8 +191,8 @@
   top: 0;
   left: 0;
   height: var(--h, 40px);
-  /* Yuqorida yorug'roq — yengil qavariqlik */
-  background: linear-gradient(180deg, var(--color-surface) 40%, color-mix(in srgb, var(--color-bg-muted) 55%, var(--color-surface)));
+  /* Kulrang-ko'k tus: korporativ ko'k fon bilan aralashtirilgan */
+  background: color-mix(in srgb, var(--color-accent-secondary) 6%, var(--color-bg));
 }
 
 .chipStart {
@@ -168,10 +213,6 @@
   transform: translate(calc(var(--x, 0px) + var(--w, 0px) - var(--h, 40px) / 2), var(--y, 0));
 }
 
-.indicator[data-ready] {
-  transition: opacity var(--duration-base) var(--ease-standard);
-}
-
 .indicator[data-ready] > span {
   transition: transform var(--duration-slow) var(--ease-spring);
 }
@@ -189,13 +230,41 @@
   background: var(--color-bg);
 }
 
+/* Mikro-chevron (IconChevronMini, 11px): tinch holatda kulrang, matndan 5px o'ngda, kichik harflar
+   balandligiga optik tekislangan (1px pastroq). Sichqoncha band ustiga kelishi bilan panel ochiladi (hoverOpen),
+   shuning uchun hover javobi — prujinali 180° aylanish va apelsin rang; yopilganda darhol qaytadi. */
 .chevron {
   flex: 0 0 auto;
-  transition: transform var(--duration-base) var(--ease-spring);
+  margin-inline-start: 1px;
+  color: var(--color-text-secondary);
+  translate: 0 1px;
+  transition: rotate var(--duration-slow) var(--ease-spring), color var(--duration-fast) var(--ease-standard);
+}
+
+.barToggle:hover > .chevron,
+.barLink:hover > .chevron,
+.barToggle:focus-visible > .chevron,
+[aria-expanded="true"] > .chevron {
+  color: var(--color-link);
 }
 
 [aria-expanded="true"] > .chevron {
-  transform: rotate(180deg);
+  rotate: 180deg;
+}
+
+/* Panel yopilganda chevron darhol qaytadi (menyular faqat ochilishda animatsiyali) */
+[aria-expanded="false"] > .chevron {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+}
+
+:global(:root[data-contrast="bw"]) .chevron {
+  transition: none;
 }
 
 /* ---------- Dropdown panel: chuqurlik seziladigan shisha qatlam ---------- */
@@ -208,10 +277,7 @@
   box-sizing: border-box;
   min-width: 280px;
   max-width: min(380px, 90vw);
-  max-height: calc(100vh - var(--header-height) - var(--space-10));
   padding: var(--space-2);
-  overflow-y: auto;
-  overscroll-behavior: contain;
   /* Deyarli to'liq oq: orqadagi (masalan, Hero'dagi oq) matn panel matni bilan aralashmaydi */
   background: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
@@ -221,7 +287,152 @@
     0 40px 80px -24px rgba(3, 14, 39, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   color: var(--color-text-primary);
-  transform-origin: 50% 0;
+  /* Panel ochgan band markazidan «o'sib» chiqadi (--caret-x — DesktopNav.jsx o'lchaydi) */
+  transform-origin: var(--caret-x, 50%) 0;
+}
+
+/* Ro'yxat qismi o'zi aylanadi (panel emas — caret kesilmasin). Suzuvchi fon uchun positioned — qatorlar
+   (MenuTree [data-row]) uchun yagona positioned ajdod bo'lishi kerak: ul/li/row'ga position bermang.
+   Havolalar va ochish tugmalari position: relative — fon (DOM'da birinchi) ularning ostida chiziladi */
+.panelBody {
+  position: relative;
+  max-height: calc(100vh - var(--header-height) - var(--space-16));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Suzuvchi hover foni: JS --x/--y/--w/--h qo'yadi ([data-row] qatori), faqat transform animatsiya */
+.panelHighlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent-secondary) 6%, var(--color-bg));
+  opacity: 0;
+  transform: translate(var(--x, 0), var(--y, 0));
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.panelHighlight[data-visible] {
+  opacity: 1;
+}
+
+.panelHighlight[data-ready] {
+  transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-spring);
+}
+
+:global(:root[data-contrast="bw"]) .panelHighlight {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-text-primary);
+}
+
+/* ---------- Bo'lim kartochkasi (9+ band): chapda to'q ko'k, o'ngda ro'yxat ---------- */
+.panel[data-card] {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.panelCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 220px;
+  padding: var(--space-5);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-accent-secondary) 85%, var(--color-bg)) 0%, transparent 60%),
+    linear-gradient(160deg, var(--color-accent-secondary), var(--color-bg-inverse));
+  color: var(--color-text-on-dark);
+}
+
+/* Logo belgisining katta, juda xira silueti (rasm emas — maska, rang tokendan) */
+.panelCard::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -18px;
+  z-index: -1;
+  width: 170px;
+  height: 119px;
+  background: var(--color-text-on-dark);
+  opacity: 0.07;
+  -webkit-mask: var(--mark-url) center / contain no-repeat;
+  mask: var(--mark-url) center / contain no-repeat;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  overflow-wrap: break-word;
+}
+
+.cardCount {
+  font-size: var(--text-xs);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.cardLink {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  margin-top: auto;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-fill-on-dark);
+  box-shadow: inset 0 0 0 1px var(--color-border-on-dark);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-spring);
+}
+
+.cardLink:hover,
+.cardLink:focus {
+  background: var(--color-fill-on-dark-hover);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+.cardLink:hover .panelArrow {
+  transform: translateX(3px) rotate(45deg);
+}
+
+.cardLink:active {
+  transform: scale(var(--press-scale));
+}
+
+.cardLink:focus {
+  outline: none;
+}
+
+.cardLink:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+:global(:root[data-contrast="bw"]) .panelCard {
+  background: var(--color-bg-inverse);
+}
+
+:global(:root[data-contrast="bw"]) .panelCard::after {
+  display: none;
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -334,7 +545,7 @@
 }
 
 .cols2 {
-  width: min(640px, 90vw);
+  width: min(840px, 90vw);
 }
 
 /* 13+ band (masalan, «Aksiyadorlar va investorlar», «Faoliyatimiz»): uch ustun, nav'ning o'ng chetiga
@@ -342,21 +553,21 @@
 .cols3 {
   right: 0;
   left: auto;
-  width: min(940px, calc(100vw - 2 * var(--gutter)));
+  width: min(1100px, calc(100vw - 2 * var(--gutter)));
 }
 
 .barItem[data-mega] {
   position: static;
 }
 
-.cols2 > ul,
-.cols3 > ul {
+.cols2 .panelBody > ul,
+.cols3 .panelBody > ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-1) var(--space-2);
 }
 
-.cols3 > ul {
+.cols3 .panelBody > ul {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 

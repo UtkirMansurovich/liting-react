@@ -76,3 +76,135 @@
   line-height: var(--leading-snug);
   color: var(--color-text-secondary);
 }
+
+.iconTile {
+  display: inline-flex;
+}
+
+/* ---------- variant="panel": shisha «asboblar paneli» (Departments) ---------- */
+.panel {
+  gap: 0;
+  overflow: visible;
+  border-color: color-mix(in srgb, var(--color-surface) 70%, var(--color-border));
+  border-radius: calc(var(--radius-lg) * 1.5);
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  box-shadow: var(--shadow-depth);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .panel {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  }
+}
+
+.panel .stat {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon value"
+    "icon label";
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: 0;
+  padding: var(--space-4) var(--space-5);
+  background: transparent;
+}
+
+/* Plitkalar orasidagi ingichka vertikal chiziqlar (so'nuvchi) */
+.panel .stat::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--color-border-strong), transparent);
+}
+
+.panel .stat:nth-child(odd)::before {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .panel .stat:nth-child(odd)::before {
+    display: block;
+  }
+
+  .panel .stat:first-child::before {
+    display: none;
+  }
+}
+
+/* Ikonka 3D egilgan plitkada; hover'da tekislanib ko'tariladi */
+.panel .iconTile {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, var(--color-surface), var(--color-accent-soft));
+  box-shadow: 0 12px 22px -14px color-mix(in srgb, var(--color-accent-secondary) 55%, transparent),
+    inset 0 1px 0 var(--color-surface);
+  transform: perspective(320px) rotateX(calc(var(--tilt-angle) * 2)) rotateY(calc(var(--tilt-angle) * -2));
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.panel .icon {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.panel .stat:hover .iconTile {
+  transform: perspective(320px) translateY(var(--hover-lift)) rotate(calc(var(--tilt-angle) * -1));
+}
+
+.panel .value {
+  grid-area: value;
+  align-self: end;
+  font-size: var(--text-3xl);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.panel .stat:hover .value {
+  transform: translateY(var(--hover-lift));
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .panel .count {
+    background: linear-gradient(120deg, var(--color-wordmark-start), var(--color-wordmark-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .panel .count {
+  background: none;
+  color: var(--color-text-heading);
+}
+
+:global(:root[data-contrast="bw"]) .panel .iconTile {
+  box-shadow: none;
+  border: 1px solid var(--color-border-strong);
+}
+
+.panel .label {
+  grid-area: label;
+  align-self: start;
+}
+
+@media (max-width: 575.98px) {
+  .panel .stat {
+    padding: var(--space-4);
+    column-gap: var(--space-3);
+  }
+
+  .panel .value {
+    font-size: var(--text-3xl);
+  }
+}

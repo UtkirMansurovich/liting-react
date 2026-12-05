@@ -16,3 +16,10 @@
 .muted {
   background: var(--color-bg-muted);
 }
+
+/* Footer'ning «Bog'laning» kartochkasi sahifa ustiga 72px chiqib turadi — shuncha joy */
+@media (min-width: 768px) {
+  .main {
+    padding-bottom: 72px;
+  }
+}

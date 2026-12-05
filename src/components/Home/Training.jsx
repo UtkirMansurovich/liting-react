@@ -1,83 +1,238 @@
-import React, {useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Button, Modal, Reveal, RichText, Section, SectionHeading} from "../../ui";
+import {Modal, RichText, Section, SkeletonArticle} from "../../ui";
 import {IconArrowRight, IconPlay} from "../../ui/icons";
+import {richMotion, useCardTilt, useInViewOnce} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
-import iconWoman from "../../images/icon_woman.png";
-import iconDiscipline from "../../images/icon_Discipline.png";
-import iconTheme from "../../images/icon_theme.png";
-import iconMentor from "../../images/icon_mentor.png";
-import iconProject from "../../images/icon_project.png";
-import iconJob from "../../images/icon_job_profile.png";
 import bgImage from "../../images/training.jpg";
 import styles from "./Training.module.css";
 
+const CENTER = "NEFTGAZ MALAKA";
+const VIDEO_URL = "https://www.youtube-nocookie.com/embed/OHCbiPtMgGg?autoplay=1";
+const pad2 = (n) => String(n).padStart(2, "0");
+
+// ---------- Dastur ikonkalari (yagona uslub: 24px, 1.75 chiziq) ----------
+const Svg = ({children, size = 26}) => (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.75"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>
+);
+const IconTeacher = (p) => <Svg {...p}><rect x="9" y="3" width="12" height="9" rx="1.5"/><path d="M12 8l3-2 2 2 2-2"/><circle cx="6" cy="9" r="2.5"/><path d="M2 21v-3a4 4 0 0 1 4-4h2l3-2"/></Svg>;
+const IconCompass = (p) => <Svg {...p}><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></Svg>;
+const IconBook = (p) => <Svg {...p}><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/><path d="M7 7h2M15 7h2M7 11h2M15 11h2"/></Svg>;
+const IconMentor = (p) => <Svg {...p}><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2 20v-1a5 5 0 0 1 10 0v1M13.5 20v-.5a3.5 3.5 0 0 1 7 0v.5"/></Svg>;
+const IconLayers = (p) => <Svg {...p}><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".6"/></Svg>;
+const IconBadge = (p) => <Svg {...p}><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17a4 4 0 0 1 8 0M10 3v2h4V3"/></Svg>;
+
 // Har bir dastur — /api/blog/all/57 (NEFTGAZ MALAKA) dagi yozuv; id'lar avvalgi sahifadagidek.
 const PROGRAMS = [
-    {id: 120, icon: iconWoman, title: "Training.NewHire", sub: "Training.NewHireSpan"},
-    {id: 121, icon: iconDiscipline, title: "Training.Discipline", sub: "Training.DisciplineSpan"},
-    {id: 122, icon: iconTheme, title: "Training.ThemeBased", sub: "Training.ThemeBasedSpan"},
-    {id: 123, icon: iconMentor, title: "Training.Mentored", sub: "Training.MentoredSpan"},
-    {id: 125, icon: iconProject, title: "Training.ProjectBased", sub: "Training.ProjectBasedSpan"},
-    {id: 126, icon: iconJob, title: "Training.Job", sub: "Training.JobSpan"},
+    {id: 120, Icon: IconTeacher, title: "Training.NewHire"},
+    {id: 121, Icon: IconCompass, title: "Training.Discipline"},
+    {id: 122, Icon: IconBook, title: "Training.ThemeBased"},
+    {id: 123, Icon: IconMentor, title: "Training.Mentored"},
+    {id: 125, Icon: IconLayers, title: "Training.ProjectBased"},
+    {id: 126, Icon: IconBadge, title: "Training.Job"},
 ];
 
-const VIDEO_URL = "https://youtu.be/OHCbiPtMgGg";
+// Ko'tariluvchi «bilim» zarrachalari: x (%), kechikish (s), davomiylik (s), o'lcham (px) — qat'iy, har renderda bir xil
+const PARTICLES = [
+    [6, 0, 14, 3], [14, 5, 18, 2], [22, 2, 16, 4], [31, 9, 20, 2], [39, 4, 15, 3], [47, 11, 19, 2], [55, 1, 17, 3],
+    [62, 7, 21, 2], [70, 3, 14, 4], [77, 10, 18, 2], [84, 6, 16, 3], [91, 2, 20, 2], [97, 8, 15, 3], [35, 13, 22, 2],
+];
+
+/** Fon parallaksi (ref — bo'lim ichidagi element, qiymat <section>'ga yoziladi): bo'lim markazining ekran markazidan siljishi (-1…1) → --scroll; faqat ekranga yaqin bo'lganda. */
+function useParallax(ref) {
+    useEffect(() => {
+        const el = ref.current?.closest("section");
+        if (!el || !richMotion() || !("IntersectionObserver" in window)) return undefined;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const rect = el.getBoundingClientRect();
+            const p = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+            el.style.setProperty("--scroll", Math.max(-1, Math.min(1, p)).toFixed(3));
+        };
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+        const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                update();
+                window.addEventListener("scroll", onScroll, {passive: true});
+            } else {
+                window.removeEventListener("scroll", onScroll);
+            }
+        });
+        io.observe(el);
+        return () => {
+            io.disconnect();
+            window.removeEventListener("scroll", onScroll);
+            cancelAnimationFrame(frame);
+        };
+    }, [ref]);
+}
+
+/** Dastur kartochkasi: 3D egiladi (sichqoncha), glare, ikonka va raqam chuqurlikda. */
+function ProgramCard({program, index, onOpen}) {
+    const {t} = useTranslation();
+    const tilt = useCardTilt();
+    const {Icon} = program;
+    return (
+        <button type="button" className={styles.card} aria-haspopup="dialog" onClick={() => onOpen(program.id)} {...tilt}>
+            <span className={styles.cardGlare} aria-hidden="true"/>
+            <span className={styles.cardNum} aria-hidden="true">{pad2(index + 1)}</span>
+            <span className={styles.cardIcon}><Icon/></span>
+            <span className={styles.cardTitle}>{t(program.title)}</span>
+            <span className={styles.cardMeta}>
+                <span>{t("Training.program")} {pad2(index + 1)}</span>
+                <span className={styles.cardMore} aria-hidden="true">
+                    {t("Common.more")} <IconArrowRight size={14}/>
+                </span>
+            </span>
+        </button>
+    );
+}
+
+/** Modal ichidagi dasturlar tablari: ←/→ Home/End, gorizontal aylantiriladi. */
+function ProgramTabs({current, onChange, panelId}) {
+    const {t} = useTranslation();
+    const refs = useRef([]);
+    const index = Math.max(0, PROGRAMS.findIndex((p) => p.id === current));
+
+    useEffect(() => {
+        refs.current[index]?.scrollIntoView?.({block: "nearest", inline: "nearest"});
+    }, [index]);
+
+    const onKeyDown = (e) => {
+        const last = PROGRAMS.length - 1;
+        const next = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: last}[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const target = (next + PROGRAMS.length) % PROGRAMS.length;
+        onChange(PROGRAMS[target].id);
+        refs.current[target]?.focus();
+    };
+
+    return (
+        <div className={styles.tabs} role="tablist" aria-label={t("Training.Training")} onKeyDown={onKeyDown}>
+            {PROGRAMS.map((p, i) => (
+                <button key={p.id} ref={(el) => { refs.current[i] = el; }} type="button" role="tab"
+                        className={styles.tab} aria-selected={i === index} aria-controls={panelId}
+                        tabIndex={i === index ? 0 : -1} onClick={() => onChange(p.id)}>
+                    <span className={styles.tabNum} aria-hidden="true">{pad2(i + 1)}</span>
+                    {t(p.title)}
+                </button>
+            ))}
+        </div>
+    );
+}
 
 /**
- * «NEFTGAZ MALAKA» o'quv markazi: 6 ta dastur, har biri API matni bilan modal oynada ochiladi.
- * Matnlar (/api/blog/all/57?isText=true, ~2.7 MB) birinchi dastur ochilganda yuklanadi, sahifa bilan emas.
+ * «NEFTGAZ MALAKA» o'quv markazi (to'q bo'lim): chapda belgi, sarlavha, qisqartirilgan lead («Batafsil» → modal),
+ * raqamli chiplar va video kartochka (YouTube faqat modal ochilganda); o'ngda 6 ta 3D egiluvchan dastur kartochkasi
+ * (bo'limga kelganda «tarqatiladi»). Fon: training.jpg duotonda parallaks bilan, aurora tasma va ko'tariluvchi zarrachalar.
+ * Dastur modali: feature bosh qism, dasturlar orasida tablar; matnlar (/api/blog/all/57?isText=true, ~2.7 MB)
+ * birinchi dastur ochilganda yuklanadi, sahifa bilan emas.
  */
 export default function Training() {
     const {t} = useTranslation();
     const lang = useLang();
+    const wrapRef = useRef(null);
+    const inView = useInViewOnce(wrapRef);
+    useParallax(wrapRef);
     const [openId, setOpenId] = useState(null);
+    const [about, setAbout] = useState(false);
+    const [video, setVideo] = useState(false);
     const [requested, setRequested] = useState(false);
     const {data, error} = useFetch(requested ? `${BASE_URL}/api/blog/all/57?isText=true` : null);
     const training = data?.object;
+    const panelId = "training-program-panel";
 
     const open = (id) => {
         setRequested(true);
         setOpenId(id);
     };
 
-    const program = PROGRAMS.find((p) => p.id === openId);
+    const programIndex = PROGRAMS.findIndex((p) => p.id === openId);
+    const program = PROGRAMS[programIndex];
     const entry = Array.isArray(training) ? training.find((item) => item?.id === openId) : null;
+    const ProgramIcon = program?.Icon;
 
     return (
-        <Section tone="inverse" className={styles.section} style={{"--training-bg": `url(${bgImage})`}}>
-            <SectionHeading
-                align="center"
-                eyebrow={t("Training.Improving")}
-                title={t("Training.Enhancing")}
-                lead={t("Training.WeBuild")}
-            />
-
-            <ul className={styles.grid}>
-                {PROGRAMS.map((p) => (
-                    <Reveal as="li" key={p.id}>
-                        <button type="button" className={styles.program} aria-haspopup="dialog" onClick={() => open(p.id)}>
-                            <span className={styles.icon}><img src={p.icon} alt="" width="40" height="40" loading="lazy" decoding="async"/></span>
-                            <span className={styles.text}>
-                                <span className={styles.title}>{t(p.title)}</span>
-                                <span className={styles.sub}>{t(p.sub)}</span>
-                            </span>
-                            <IconArrowRight size={18} className={styles.arrow}/>
-                        </button>
-                    </Reveal>
+        <Section id="training" tone="inverse" className={styles.section}
+                 aria-labelledby="home-training-title" style={{"--training-bg": `url(${bgImage})`}}>
+            <span className={styles.bg} aria-hidden="true"/>
+            <span className={styles.aurora} aria-hidden="true"/>
+            <span className={styles.particles} aria-hidden="true">
+                {PARTICLES.map(([x, delay, duration, size], i) => (
+                    <span key={i} style={{"--x": `${x}%`, "--delay": `${delay}s`, "--life": `${duration}s`, "--size": `${size}px`}}/>
                 ))}
-            </ul>
+            </span>
 
-            <div className={styles.footer}>
-                <Button href={VIDEO_URL} variant="inverse" iconEnd={<IconPlay size={16}/>}>{t("Common.watchVideo")}</Button>
+            <div ref={wrapRef} className={styles.layout} data-inview={inView || undefined}>
+                <div className={styles.intro}>
+                    <p className={styles.badge}>
+                        <span className={styles.badgeMark} aria-hidden="true"><IconBook size={14}/></span>
+                        {CENTER}
+                    </p>
+                    <p className={styles.eyebrow}>{t("Training.Improving")}</p>
+                    <h2 id="home-training-title" className={styles.title}>{t("Training.Enhancing")}</h2>
+                    <p className={styles.lead}>{t("Training.WeBuild")}</p>
+                    <button type="button" className={styles.leadMore} aria-haspopup="dialog" onClick={() => setAbout(true)}>
+                        {t("Common.more")} <IconArrowRight size={14}/>
+                    </button>
+
+                    <ul className={styles.chips}>
+                        <li><b>{PROGRAMS.length}</b> {t("Training.programsLabel")}</li>
+                        <li>{t("Training.experts")}</li>
+                    </ul>
+
+                    <button type="button" className={styles.video} aria-haspopup="dialog" onClick={() => setVideo(true)}>
+                        <span className={styles.videoThumb} aria-hidden="true">
+                            <img src={bgImage} alt="" width="160" height="100" loading="lazy" decoding="async"/>
+                            <span className={styles.videoPlay}><IconPlay size={14}/></span>
+                        </span>
+                        <span className={styles.videoText}>
+                            <span className={styles.videoTitle}>{t("Common.watchVideo")}</span>
+                            <span className={styles.videoSub}>{CENTER} · YouTube</span>
+                        </span>
+                    </button>
+                </div>
+
+                <ul className={styles.grid}>
+                    {PROGRAMS.map((p, i) => (
+                        <li key={p.id} className={styles.cell} style={{"--i": i}}>
+                            <ProgramCard program={p} index={i} onOpen={open}/>
+                        </li>
+                    ))}
+                </ul>
             </div>
 
-            <Modal open={Boolean(program)} onClose={() => setOpenId(null)} title={program && t(program.title)}>
-                {entry
-                    ? <RichText html={pick(entry, "text", lang)}/>
-                    : <p className={styles.empty} role="status">{error ? t("Common.error") : t("Common.loading")}</p>}
+            <Modal open={Boolean(program)} onClose={() => setOpenId(null)} contentKey={openId}
+                   title={program && t(program.title)}
+                   icon={ProgramIcon && <ProgramIcon size={22}/>}
+                   eyebrow={CENTER}
+                   meta={program && `${t("Training.program")} ${pad2(programIndex + 1)} / ${pad2(PROGRAMS.length)}`}
+                   headerExtra={program && <ProgramTabs current={openId} onChange={setOpenId} panelId={panelId}/>}>
+                <div id={panelId} role="tabpanel">
+                    {entry
+                        ? <RichText html={pick(entry, "text", lang)}/>
+                        : error
+                            ? <p className={styles.empty} role="status">{t("Common.error")}</p>
+                            : <SkeletonArticle cover={false}/>}
+                </div>
+            </Modal>
+
+            <Modal open={about} onClose={() => setAbout(false)} size="md" title={t("Training.Enhancing")}
+                   icon={<IconBook size={22}/>} eyebrow={CENTER}>
+                <p className={styles.aboutText}>{t("Training.WeBuild")}</p>
+            </Modal>
+
+            <Modal open={video} onClose={() => setVideo(false)} size="lg" title={t("Training.Enhancing")}>
+                <div className={styles.videoFrame}>
+                    <iframe src={VIDEO_URL} title={t("Training.Enhancing")}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen/>
+                </div>
             </Modal>
         </Section>
     );

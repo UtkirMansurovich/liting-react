@@ -44,8 +44,10 @@ function MenuNode({item, lang, onNavigate, variant, level, index}) {
     ) : null;
 
     return (
-        <li className={styles.item} style={level === 0 ? {"--i": Math.min(index, STAGGER_MAX)} : undefined}>
-            <div className={styles.row}>
+        <li className={styles.item}
+            style={level === 0 || (variant === "dropdown" && level === 1) ? {"--i": Math.min(index, STAGGER_MAX)} : undefined}>
+            {/* data-row: desktop paneldagi suzuvchi hover foni shu qatorga joylashadi (DesktopNav) */}
+            <div className={styles.row} data-row="">
                 {href ? (
                     <Link to={href} className={styles.link} aria-current={isCurrent ? "page" : undefined} onClick={onNavigate}>
                         {icon}

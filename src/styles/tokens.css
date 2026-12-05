@@ -33,6 +33,10 @@
   --color-navy-900: #0b1a3a;
   --color-navy-800: #15284f;
 
+  /* Logo tomchisining ko'k rangi (logo-mark.png: #00a0dc) va matn uchun to'qroq varianti (oq fonda AA) */
+  --color-sky-500: #00a0dc;
+  --color-sky-700: #0069a0;
+
   /* ---------- Neytral (ko'kka moyil kul rang) ---------- */
   --color-neutral-0: #ffffff;
   --color-neutral-50: #f4f6f9;
@@ -78,6 +82,9 @@
   --color-accent-glow: rgba(253, 93, 20, 0.45);     /* aksent chiziq/tugma nuri (soya) */
   --color-accent-on-soft: var(--color-brand-700);   /* --color-accent-soft foni ustidagi matn (teg) */
   --color-link-on-dark: var(--color-brand-200);     /* to'q fondagi havola (11:1) */
+  /* Header'dagi nom (lockup): korporativ to'q ko'kdan logo tomchisining ko'kiga gradient */
+  --color-wordmark-start: var(--color-navy-800);
+  --color-wordmark-end: var(--color-sky-700);
 
   /* ---------- Fon va chegara ---------- */
   --color-bg: var(--color-neutral-0);
@@ -161,6 +168,10 @@
   --container-narrow: 820px; /* matnli sahifalar */
   --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
   --header-height: 72px;
+  /* Vitrina bo'limlari (About, Departments, ScienceCouncil, History) keng ekranda kamida shu balandlikda:
+     ekran minus scroll'dagi ixcham header (60px) */
+  --screen-height: calc(100vh - 60px);
+  --screen-height: calc(100svh - 60px);
 
   /* ---------- Shakl ---------- */
   --radius-sm: 4px;
@@ -234,6 +245,8 @@
   --color-accent-hover: #333333;
   --color-accent-secondary: #000000;
   --color-accent-secondary-hover: #333333;
+  --color-wordmark-start: #000000;
+  --color-wordmark-end: #000000;
   --color-accent-vivid: #000000;
   --color-accent-soft: transparent;
   --color-accent-glow: transparent;

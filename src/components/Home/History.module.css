@@ -1,15 +1,552 @@
-.video {
+/* ---------- Bo'lim: to'q fon, perspektivadagi chizma to'ri va nurlar ---------- */
+.section {
   position: relative;
-  aspect-ratio: 16 / 9;
-  max-width: 960px;
-  margin: 0 auto var(--space-12);
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-navy-900);
-  box-shadow: var(--shadow-lg);
+  isolation: isolate;
+  overflow: clip;
 }
 
-.video iframe {
+.blueprint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 700px;
+  perspective-origin: 50% 0%;
+}
+
+/* Pastga yotqizilgan tekislik; to'rning o'zi ichki qatlamda translateY bilan suzadi (faqat transform) */
+.plane {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: -12%;
+  height: 72%;
+  overflow: hidden;
+  transform: rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.6) 40%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.6) 40%, transparent 92%);
+}
+
+.plane::before {
+  content: "";
+  position: absolute;
+  inset: -56px 0 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-text-on-dark) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-text-on-dark) 9%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridDrift 7s linear infinite;
+}
+
+@keyframes gridDrift {
+  to {
+    transform: translateY(56px);
+  }
+}
+
+/* Tepadagi tekis chizma to'ri: juda xira, yuqori o'ng burchakda so'nadi */
+.blueprint::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 52%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-text-on-dark) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-text-on-dark) 5%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 10%, transparent 70%);
+}
+
+.glowA,
+.glowB {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.glowA {
+  top: 18%;
+  right: 8%;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-wordmark-end) 22%, transparent), transparent 68%);
+}
+
+.glowB {
+  bottom: -220px;
+  left: -160px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-vivid) 18%, transparent), transparent 68%);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* Fonda katta xira davr yozuvi (gradient to'ldirish — Inter'da text-stroke ishlatilmaydi), almashganda suriladi */
+.ghost {
+  position: absolute;
+  z-index: -1;
+  right: -2%;
+  bottom: 2%;
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: clamp(5rem, 15vw, 15rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-on-dark) 9%, transparent), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+  animation: ghostIn calc(var(--duration-slow) * 2.5) var(--ease-out) backwards;
+}
+
+@keyframes ghostIn {
+  from {
+    opacity: 0;
+    transform: translateX(12%);
+  }
+}
+
+/* ---------- Sarlavha va odometr raqamlar ---------- */
+.heading {
+  margin-block-end: var(--space-8);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.stat dt {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text-on-dark);
+}
+
+/* Davr oralig'i — gradient (odometr lentalari transform'da: ularga background-clip: text yetmaydi, shuning uchun oq) */
+.statRange {
+  background: linear-gradient(100deg, var(--color-text-on-dark) 20%, var(--color-wordmark-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.odometer {
+  display: inline-flex;
+}
+
+.digit {
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d, 0) * -10%));
+  /* chapdagi raqam kechroq to'xtaydi; --duration-count reduced motion / oq-qora rejimda 0 */
+  transition: transform calc(var(--duration-count) * (1 + var(--k, 1) * 0.13)) cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.strip > span {
+  height: 1.05em;
+}
+
+/* Oxirgi raqam apelsin tusda */
+.digit[data-last] .strip {
+  color: color-mix(in srgb, var(--color-accent-vivid) 55%, var(--color-text-on-dark));
+}
+
+/* ---------- Sahna: davrlar + video | panel (rasm + yillar) — asl saytdagi tartib ---------- */
+.stage {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.toolbar {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-6);
+  }
+}
+
+/* ---------- Davrlar: «vaqt kapsulalari» ---------- */
+.timeline {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.capsules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.capsule {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "range meta"
+    "spark spark";
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-text-on-dark) 5%, transparent);
+  color: var(--color-text-on-dark-muted);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--duration-slow) var(--ease-spring), background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .capsule,
+  .videoCard,
+  .panel {
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+  }
+}
+
+.capsuleRange {
+  grid-area: range;
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  color: var(--color-text-on-dark);
+}
+
+.capsuleMeta {
+  grid-area: meta;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.capsuleMeta b {
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  color: var(--color-accent-vivid);
+}
+
+.spark {
+  grid-area: spark;
+  width: 100%;
+  height: 28px;
+  overflow: visible;
+}
+
+.sparkArea {
+  fill: color-mix(in srgb, var(--color-text-on-dark) 8%, transparent);
+  transition: fill var(--duration-base) var(--ease-standard);
+}
+
+.sparkLine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-on-dark) 45%, transparent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke var(--duration-base) var(--ease-standard);
+}
+
+.sparkDot {
+  fill: color-mix(in srgb, var(--color-text-on-dark) 60%, transparent);
+}
+
+.capsule:hover {
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 35%, transparent);
+  color: var(--color-text-on-dark);
+}
+
+@media (hover: hover) {
+  .capsule:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+/* Tanlangan davr: 3D ko'tariladi, apelsin ramka va nur */
+.capsule[aria-selected="true"] {
+  border-color: var(--color-accent-vivid);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-accent-vivid) 26%, transparent), color-mix(in srgb, var(--color-accent-vivid) 6%, transparent));
+  color: var(--color-text-on-dark);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-accent-vivid) 28%, transparent);
+  transform: perspective(600px) translateY(calc(var(--hover-lift) * 1.5)) rotateX(calc(var(--tilt-angle) * 0.8));
+}
+
+.capsule[aria-selected="true"] .sparkLine {
+  stroke: var(--color-accent-vivid);
+}
+
+.capsule[aria-selected="true"] .sparkArea {
+  fill: color-mix(in srgb, var(--color-accent-vivid) 22%, transparent);
+}
+
+.capsule[aria-selected="true"] .sparkDot {
+  fill: var(--color-accent-vivid);
+}
+
+.capsule:active {
+  transform: scale(var(--press-scale));
+}
+
+.capsule:focus,
+.videoCard:focus,
+.yearChip:focus,
+.years:focus {
+  outline: none;
+}
+
+.capsule:focus-visible,
+.videoCard:focus-visible,
+.yearChip:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* Chiziq: kartochkalar markazlaridan o'tadi; to'lishi scaleX, nuqta harakatlanuvchi qatlam bilan (translateX %) */
+.rail {
+  position: relative;
+  height: 14px;
+  /* 3 ta teng kartochka: birinchi va oxirgi markazgacha */
+  margin-inline: calc((100% - 2 * var(--space-4)) / 6);
+}
+
+.rail::before,
+.railFill {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.rail::before {
+  background: var(--color-border-on-dark);
+}
+
+.railFill {
+  background: linear-gradient(90deg, var(--color-accent-vivid), color-mix(in srgb, var(--color-accent-vivid) 55%, var(--color-wordmark-end)));
+  transform: scaleX(calc(var(--index) / (var(--count) - 1)));
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.railNode {
+  position: absolute;
+  top: 3px;
+  left: calc(var(--i) / (var(--count) - 1) * 100%);
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-on-dark);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.railNode[data-on] {
+  background: var(--color-accent-vivid);
+}
+
+/* Qatlam chiziq kengligida; o'z kengligi bo'yicha (= chiziq) surilib, nuqta tanlangan davr ostiga uchadi */
+.railMover {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--index) / (var(--count) - 1) * 100%));
+  transition: transform calc(var(--duration-slow) * 1.6) var(--ease-spring);
+  pointer-events: none;
+}
+
+.railDot {
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-text-on-dark);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent-vivid) 25%, transparent), 0 0 18px var(--color-accent-vivid);
+}
+
+/* ---------- Video kartochkasi ---------- */
+.videoCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-2);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-text-on-dark) 5%, transparent);
+  color: var(--color-text-on-dark);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.videoCard:hover {
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 35%, transparent);
+  background: color-mix(in srgb, var(--color-text-on-dark) 10%, transparent);
+}
+
+@media (hover: hover) {
+  .videoCard:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.videoCard:active {
+  transform: scale(var(--press-scale));
+}
+
+.videoThumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 75px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-inverse);
+}
+
+.videoThumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform calc(var(--duration-slow) * 2) var(--ease-out);
+}
+
+.videoThumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-bg-inverse) 35%, transparent);
+}
+
+.videoCard:hover .videoThumb img {
+  transform: scale(1.08);
+}
+
+.videoIcon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+/* Play atrofida to'lqin (oq-qora va reduced motion'da o'chadi) */
+.videoIcon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-accent-vivid);
+  animation: playRing 2.4s var(--ease-out) infinite;
+}
+
+@keyframes playRing {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.videoText {
+  display: grid;
+  gap: 2px;
+}
+
+.videoTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.videoSub {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--color-text-on-dark-muted);
+}
+
+.videoFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-inverse);
+}
+
+.videoFrame iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -17,212 +554,544 @@
   border: 0;
 }
 
-.tabs {
-  display: flex;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-  padding: var(--space-1);
-  overflow-x: auto;
-  border-radius: var(--radius-full);
-  background: var(--color-fill-on-dark);
-  width: max-content;
-  max-width: 100%;
-}
-
-.tab {
-  flex-shrink: 0;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-5);
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text-on-dark-muted);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  font-family: var(--font-numeric);
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
-}
-
-.tab:active {
-  transform: scale(var(--press-scale));
-}
-
-.tab:hover {
-  color: var(--color-text-on-dark);
-}
-
-.tab[aria-selected="true"] {
-  background: var(--color-neutral-0);
-  color: var(--color-navy-950);
-}
-
-.tab:focus {
-  outline: none;
-}
-
-.tab:focus-visible {
-  outline: 2px solid var(--color-neutral-0);
-  outline-offset: 2px;
-}
-
+/* ---------- Panel: chapda rasm, o'ngda yillar ---------- */
 .panel {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: var(--space-5);
   padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  color: var(--color-ink-900);
-  /* Panel oq fonda: tokenlarni yana yorug' holatga qaytaramiz */
-  --color-text-primary: var(--color-ink-900);
-  --color-text-secondary: var(--color-ink-600);
-  --color-text-heading: var(--color-navy-950);
-  --color-border: var(--color-neutral-200);
-}
-
-:global(:root[data-contrast="bw"]) .panel {
-  --color-text-primary: #000000;
-  --color-text-secondary: #2b2b2b;
-  --color-text-heading: #000000;
-  --color-border: #555555;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: calc(var(--radius-lg) * 1.5);
+  background: color-mix(in srgb, var(--color-text-on-dark) 5%, transparent);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--color-bg-inverse) 50%, transparent);
 }
 
 @media (min-width: 992px) {
   .panel {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-8);
-    padding: var(--space-6);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    padding: var(--space-5);
   }
 }
 
-.media img {
-  animation: historyIn var(--duration-slow) var(--ease-out);
-  display: block;
+/* 3D rasm kartochkasi: egilish shu elementda (--rx/--ry), kesish ichki qatlamda (preserve-3d saqlansin) */
+.media {
+  --rx: 0;
+  --ry: 0;
+  position: relative;
+  min-height: 240px;
+  margin: 0;
+  perspective: 1000px;
+}
+
+@media (max-width: 991.98px) {
+  .media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.flip {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(calc(var(--ry) * var(--tilt-angle) * -1)) rotateY(calc(var(--rx) * var(--tilt-angle)));
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease-out);
+  animation: pageTurn calc(var(--duration-slow) * 2.2) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.media[data-tilting] .flip {
+  transition-duration: var(--duration-fast);
+}
+
+/* Davr almashganda: varaqdek chap qirradan aylanib ochiladi */
+@keyframes pageTurn {
+  from {
+    opacity: 0;
+    transform: rotateY(-75deg);
+    transform-origin: 0% 50%;
+  }
+
+  to {
+    transform-origin: 0% 50%;
+  }
+}
+
+.mediaInner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-inverse);
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--color-bg-inverse) 55%, transparent);
+}
+
+/* Ken Burns: juda sekin yaqinlashish (o'z animatsiyasi — reduced motion / oq-qora rejimda o'chadi) */
+.mediaInner img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 520px;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  animation: kenBurns 22s ease-in-out infinite alternate;
 }
 
-.years {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-  max-height: 560px;
-  overflow-y: auto;
-  padding-right: var(--space-2);
-  scrollbar-width: thin;
+@keyframes kenBurns {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+
+  to {
+    transform: scale(1.12) translate(-2%, -2%);
+  }
 }
 
-.year {
-  animation: historyIn var(--duration-slow) var(--ease-out) both;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 52px;
-  padding: var(--space-3) var(--space-4);
-  cursor: pointer;
-  list-style: none;
-  font-family: var(--font-sans);
-}
-
-.summary::-webkit-details-marker {
-  display: none;
-}
-
-.summary::after {
+/* Pastdan qorong'ilik */
+.mediaInner::after {
   content: "";
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid var(--color-text-secondary);
-  border-bottom: 2px solid var(--color-text-secondary);
-  transform: rotate(45deg) translateY(-3px);
-  transition: transform var(--duration-fast) var(--ease-standard);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-bg-inverse) 90%, transparent), transparent 55%);
+  pointer-events: none;
 }
 
-.year[open] > .summary::after {
-  transform: rotate(-135deg) translateY(-3px);
+.glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), color-mix(in srgb, var(--color-text-on-dark) 26%, transparent), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
 }
 
-.summary:focus {
-  outline: none;
+.media[data-tilting] .glare {
+  opacity: 1;
 }
 
-.summary:focus-visible {
-  border-radius: var(--radius-md);
-  box-shadow: var(--focus-ring);
+/* Yozuvlar chuqurlikda «suzadi» */
+.mediaCaption {
+  position: absolute;
+  z-index: 2;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-on-dark);
+  transform: translateZ(40px);
 }
 
-.yearTitle {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  color: var(--color-text-heading);
+.mediaPeriod {
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.count {
-  flex-shrink: 0;
-  min-width: 28px;
-  padding: 2px var(--space-2);
+.mediaFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mediaFacts > span {
+  padding: 3px var(--space-3);
+  border: 1px solid var(--color-border-on-dark);
   border-radius: var(--radius-full);
-  background: var(--color-bg-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  text-align: center;
-  color: var(--color-text-secondary);
-}
-
-.list {
-  margin: 0;
-  padding: 0 var(--space-4) var(--space-4) var(--space-8);
-  list-style: disc;
+  background: color-mix(in srgb, var(--color-bg-inverse) 45%, transparent);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-primary);
+  font-size: var(--text-xs);
+  color: var(--color-text-on-dark-muted);
 }
 
-.list li {
-  margin: 0 0 var(--space-2);
-  font-size: inherit;
-  color: inherit;
-}
-
-.list li::marker {
+.mediaFacts b {
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
   color: var(--color-accent-vivid);
 }
 
-/* Tab almashganda rasm va yillar ro'yxati yangidan paydo bo'ladi (key orqali qayta mount),
-   ochilgan yil ichidagi ro'yxat ham yumshoq chiqadi. Reduced motion / oq-qora — tokenlar 0. */
-.year:nth-child(2) { animation-delay: calc(1 * var(--stagger-step)); }
-.year:nth-child(3) { animation-delay: calc(2 * var(--stagger-step)); }
-.year:nth-child(4) { animation-delay: calc(3 * var(--stagger-step)); }
-.year:nth-child(n + 5) { animation-delay: calc(4 * var(--stagger-step)); }
-
-.year[open] > .list {
-  animation: historyIn var(--duration-base) var(--ease-out);
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
 }
 
-@keyframes historyIn {
+/* Yil chiplari */
+.yearChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.yearChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 4px 6px 4px var(--space-3);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-on-dark-muted);
+  font-family: var(--font-numeric);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--numeric);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.chipCount {
+  min-width: 26px;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-on-dark) 10%, transparent);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.yearChip:hover {
+  color: var(--color-text-on-dark);
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 40%, transparent);
+}
+
+.yearChip[aria-pressed="true"] {
+  border-color: var(--color-accent-vivid);
+  background: color-mix(in srgb, var(--color-accent-vivid) 16%, transparent);
+  color: var(--color-text-on-dark);
+}
+
+.yearChip[aria-pressed="true"] .chipCount {
+  background: var(--color-accent-vivid);
+  color: var(--color-text-on-accent);
+}
+
+/* Ro'yxat va o'ng chetdagi o'qish chizig'i */
+.listWrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.years {
+  position: relative;
+  flex: 1;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: var(--space-4);
+  border-radius: var(--radius-md);
+  scrollbar-width: none;
+}
+
+.years::-webkit-scrollbar {
+  display: none;
+}
+
+.years:focus-visible {
+  box-shadow: inset var(--focus-ring);
+}
+
+.progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-on-dark) 10%, transparent);
+}
+
+.progress > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, var(--color-accent-vivid), var(--color-wordmark-end));
+  transform: scaleY(var(--p, 0));
+  transform-origin: top;
+}
+
+.year + .year {
+  margin-top: var(--space-4);
+}
+
+/* Yopishqoq yil sarlavhasi: yil, soni va davrdagi ulushi */
+.yearTitle {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-on-dark);
+  background: var(--color-bg-inverse);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-on-dark);
+}
+
+.yearCount {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-accent-vivid) 18%, transparent);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-variant-numeric: var(--numeric);
+  color: var(--color-accent-vivid);
+}
+
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--numeric);
+  color: var(--color-text-on-dark-muted);
+}
+
+.shareBar {
+  position: relative;
+  width: 64px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-on-dark) 12%, transparent);
+}
+
+.shareBar > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent-vivid);
+  transform: scaleX(var(--share));
+  transform-origin: left;
+  animation: shareGrow calc(var(--duration-slow) * 2) var(--ease-out) backwards;
+}
+
+@keyframes shareGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+
+.list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-on-dark);
+  counter-increment: item;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+  animation: itemIn var(--duration-slow) var(--ease-out) calc(var(--n, 0) * var(--stagger-step) * 0.6) backwards;
+}
+
+/* Tartib raqami — CSS hisoblagich (01, 02 …) */
+.list li::before {
+  content: counter(item, decimal-leading-zero);
+  padding-top: 1px;
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--numeric);
+  color: var(--color-accent-vivid);
+}
+
+/* Hover: chap chetda apelsin chiziq o'sadi */
+.list li::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 0;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-vivid);
+  transform: scaleY(0);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.list li:hover {
+  background: color-mix(in srgb, var(--color-text-on-dark) 6%, transparent);
+}
+
+.list li:hover::after {
+  transform: scaleY(1);
+}
+
+@keyframes itemIn {
   from {
     opacity: 0;
-    transform: translateY(calc(var(--reveal-distance) / 2));
+    transform: translateX(calc(var(--reveal-distance) * 0.8));
+  }
+}
+
+/* Kirish: davrlar va panel pastdan ko'tariladi */
+.stage:not([data-inview]) .panel,
+.stage:not([data-inview]) .toolbar {
+  opacity: 0;
+}
+
+.stage[data-inview] .toolbar {
+  animation: fadeUp calc(var(--duration-reveal) * 1.2) var(--ease-out) backwards;
+}
+
+.stage[data-inview] .panel {
+  animation: fadeUp calc(var(--duration-reveal) * 1.4) var(--ease-out) calc(var(--stagger-step) * 2) backwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--reveal-distance) * 1.5));
+  }
+}
+
+/* ---------- Harakatsiz rejimlar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .plane::before,
+  .ghost,
+  .videoIcon::after,
+  .flip,
+  .mediaInner img,
+  .shareBar > span,
+  .list li,
+  .stage[data-inview] .toolbar,
+  .stage[data-inview] .panel {
+    animation: none;
+  }
+
+  .flip,
+  .capsule[aria-selected="true"] {
+    transform: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .plane::before,
+:global(:root[data-contrast="bw"]) .ghost,
+:global(:root[data-contrast="bw"]) .videoIcon::after,
+:global(:root[data-contrast="bw"]) .flip,
+:global(:root[data-contrast="bw"]) .mediaInner img,
+:global(:root[data-contrast="bw"]) .shareBar > span,
+:global(:root[data-contrast="bw"]) .list li,
+:global(:root[data-contrast="bw"]) .stage[data-inview] .toolbar,
+:global(:root[data-contrast="bw"]) .stage[data-inview] .panel {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .flip,
+:global(:root[data-contrast="bw"]) .capsule[aria-selected="true"] {
+  transform: none;
+}
+
+:global(:root[data-contrast="bw"]) .glowA,
+:global(:root[data-contrast="bw"]) .glowB,
+:global(:root[data-contrast="bw"]) .glare,
+:global(:root[data-contrast="bw"]) .ghost {
+  display: none;
+}
+
+:global(:root[data-contrast="bw"]) .statRange {
+  background: none;
+  color: var(--color-text-on-dark) !important;
+}
+
+/* Telefon: kapsulalarda mini grafik yashirin, ixchamroq */
+@media (max-width: 575.98px) {
+  .capsules {
+    gap: var(--space-2);
+  }
+
+  .rail {
+    margin-inline: calc((100% - 2 * var(--space-2)) / 6);
+  }
+
+  .capsule {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "range"
+      "meta";
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .capsuleRange {
+    font-size: var(--text-sm);
+  }
+
+  .spark {
+    display: none;
+  }
+
+  .videoCard {
+    justify-self: start;
+  }
+}
+
+@media print {
+  .blueprint,
+  .ghost,
+  .videoCard,
+  .progress {
+    display: none;
+  }
+
+  .stage:not([data-inview]) .panel,
+  .stage:not([data-inview]) .toolbar {
+    opacity: 1;
+  }
+
+  .years {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* «Bitta ekran»: keng va yetarlicha baland ekranda bo'lim kamida ekran balandligida, mazmun markazda;
+   panel balandligi ekranga bog'liq (ro'yxat panel ichida aylanadi) */
+@media (min-width: 992px) and (min-height: 640px) {
+  .section:is(section) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--screen-height);
+    padding-block: var(--space-12);
+  }
+
+  .heading {
+    margin-block-end: var(--space-6);
+  }
+
+  .panel {
+    height: clamp(400px, calc(var(--screen-height) - 400px), 620px);
+  }
+
+  .years {
+    max-height: none;
+    min-height: 0;
   }
 }
