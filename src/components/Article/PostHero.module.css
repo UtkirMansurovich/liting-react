@@ -1,0 +1,389 @@
+/* Yangilik sarlavhasi: to'q «kinematik» qism, fonda yangilik rasmi, so'zma-so'z ko'tariladigan sarlavha. */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-sans);
+}
+
+.backdrop {
+  position: absolute;
+  inset: -8%;
+  z-index: -3;
+  background: var(--bg) center / cover no-repeat;
+  filter: blur(18px) saturate(1.2) brightness(0.6);
+  opacity: 0.6;
+  transform: scale(1.05);
+  animation: kenBurns 28s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  to {
+    transform: scale(1.16) translate(2%, -1%);
+  }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 110%, transparent 20%, color-mix(in srgb, var(--color-bg-inverse) 55%, transparent) 70%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-bg-inverse) 82%, transparent), color-mix(in srgb, var(--color-bg-inverse) 55%, transparent) 55%, var(--color-bg-inverse));
+}
+
+/* Chizma to'ri: perspektivada yotgan tekislik, sekin suriladi */
+.grid {
+  position: absolute;
+  inset: auto -20% -45% -20%;
+  z-index: -1;
+  height: 95%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-text-on-dark) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-text-on-dark) 9%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  transform: perspective(600px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+  animation: gridDrift 14s linear infinite;
+}
+
+@keyframes gridDrift {
+  to {
+    background-position: 0 52px, 0 0;
+  }
+}
+
+.glow {
+  position: absolute;
+  top: -35%;
+  left: -15%;
+  z-index: -1;
+  width: 60%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-vivid) 24%, transparent), transparent);
+  animation: glowDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes glowDrift {
+  to {
+    transform: translate(12%, 10%) scale(1.15);
+  }
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: var(--space-10) var(--space-12);
+}
+
+/* Pastdan muqova rasm chiqib turadi — unga joy */
+.hero[data-cover] .inner {
+  padding-bottom: calc(var(--cover-overlap, 0px) + var(--space-10));
+}
+
+@media (min-width: 992px) {
+  .inner {
+    padding-top: var(--space-12);
+  }
+}
+
+.crumbsNav {
+  max-width: 100%;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-sm);
+}
+
+.crumbs li {
+  min-width: 0;
+}
+
+/* Oxirgi qism (sarlavhaning o'zi) bir qatorda qisqartiriladi — h1 da to'liq turibdi */
+.crumbs li:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-inline: var(--space-2);
+  opacity: 0.6;
+}
+
+.crumbLink {
+  color: var(--color-text-on-dark-muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-text-on-dark) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.crumbLink:hover {
+  color: var(--color-text-on-dark);
+}
+
+.crumbLink:focus-visible,
+.eyebrowLink:focus-visible {
+  outline: 2px solid var(--color-text-on-dark);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 4px var(--space-3);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrowLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.eyebrowLink:hover {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-vivid);
+}
+
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-accent-vivid);
+  animation: pulse 1.8s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-on-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Har so'z o'z niqobi ichidan ko'tariladi; niqob pastga biroz kengaygan — harflar dumi kesilmasin */
+.word {
+  display: inline-block;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  overflow: clip;
+  vertical-align: top;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+.wordInner[data-brand] {
+  background: linear-gradient(100deg, var(--color-accent-vivid), color-mix(in srgb, var(--color-accent-vivid) 55%, var(--color-text-on-dark)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.titleSkeleton {
+  width: min(560px, 90%);
+  height: 6rem;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-on-dark);
+}
+
+/* ---------- Meta: kalendar varag'i va chiplar ---------- */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.dateTile {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-4) 6px var(--space-3);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-text-on-dark) 7%, transparent);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  line-height: 1.05;
+}
+
+.day {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.monthYear {
+  display: grid;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-on-dark) 7%, transparent);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: var(--text-sm);
+}
+
+.chip svg {
+  color: var(--color-accent-vivid);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .dateTile,
+  .chip {
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+/* ---------- Kirish animatsiyasi (bir marta, data-inview) ---------- */
+.hero[data-inview] .crumbsNav,
+.hero[data-inview] .eyebrow,
+.hero[data-inview] .meta {
+  animation: rise var(--duration-slow) var(--ease-out) backwards;
+}
+
+.hero[data-inview] .eyebrow {
+  animation-delay: var(--stagger-step);
+}
+
+.hero[data-inview] .meta {
+  animation-delay: calc(var(--stagger-step) * 4);
+}
+
+.hero[data-inview] .wordInner {
+  animation: wordUp var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger-step) * 1.5 + var(--w) * 45ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@keyframes wordUp {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(4deg);
+  }
+}
+
+/* Birinchi chizishda (data-inview'dan oldin) so'zlar sakramasin */
+.hero:not([data-inview]) .wordInner {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .grid,
+  .glow,
+  .pulse::after,
+  .hero[data-inview] .wordInner {
+    animation: none;
+  }
+
+  .hero:not([data-inview]) .wordInner {
+    opacity: 1;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .backdrop,
+:global(:root[data-contrast="bw"]) .grid,
+:global(:root[data-contrast="bw"]) .glow,
+:global(:root[data-contrast="bw"]) .pulse::after,
+:global(:root[data-contrast="bw"]) .hero[data-inview] .wordInner {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .hero:not([data-inview]) .wordInner {
+  opacity: 1;
+}
+
+:global(:root[data-contrast="bw"]) .backdrop {
+  filter: blur(18px) grayscale(1) brightness(0.5);
+}
+
+:global(:root[data-contrast="bw"]) .wordInner[data-brand] {
+  background: none;
+  color: var(--color-text-on-dark);
+}
+
+@media print {
+  .hero:not([data-inview]) .wordInner {
+    opacity: 1;
+  }
+}

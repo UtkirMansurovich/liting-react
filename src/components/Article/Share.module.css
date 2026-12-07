@@ -1,0 +1,101 @@
+/* Ulashish tugmalari: yon panelda ustun (faqat ikonka), maqola oxirida qator (ikonka + yozuv). */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.share[data-layout="column"] {
+  flex-direction: column;
+  align-items: center;
+}
+
+.button {
+  --net: var(--color-accent-secondary);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-spring);
+}
+
+.share[data-layout="column"] .button {
+  width: 44px;
+  padding: 0;
+}
+
+.button svg {
+  flex: none;
+  color: var(--net);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* Har tarmoq o'z tokenidagi rangda (oq-qora rejim tokenlarni almashtiradi) */
+.button[data-net="telegram"] {
+  --net: var(--color-accent-secondary);
+}
+
+.button[data-net="facebook"] {
+  --net: var(--color-text-heading);
+}
+
+.button[data-copied] {
+  --net: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+}
+
+.button:hover {
+  border-color: var(--net);
+  background: var(--net);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+.button:hover svg {
+  color: currentColor;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.button:active {
+  transform: scale(var(--press-scale));
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: var(--focus-ring);
+}

@@ -1,0 +1,38 @@
+.cell {
+  min-width: 0;
+  margin: 0;
+  perspective: 1400px;
+}
+
+/* Hali ko'rinmagan katak yashirin; ekranga kirganda pastdan aylanib chiqadi */
+.cell:not([data-in]) > * {
+  opacity: 0;
+}
+
+.cell[data-in] > * {
+  animation: dealIn calc(var(--duration-slow) * 1.6) var(--ease-spring) backwards;
+  animation-delay: calc(var(--stagger, 0) * var(--stagger-step));
+}
+
+@keyframes dealIn {
+  from {
+    opacity: 0;
+    transform: translateY(48px) rotateX(-28deg) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell[data-in] > * {
+    animation: none;
+  }
+}
+
+@media print {
+  .cell:not([data-in]) > * {
+    opacity: 1;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .cell[data-in] > * {
+  animation: none;
+}

@@ -872,7 +872,20 @@
     "home": "Main page",
     "readMore": "Read more"
   },
+  "BlogList": {
+    "eyebrow": "Publications feed",
+    "total": "Total publications",
+    "pages": "Pages",
+    "latest": "Latest publication",
+    "pageOf": "Page {{n}} of {{count}}",
+    "latestNews": "Latest publications",
+    "view": "List view",
+    "grid": "Grid",
+    "list": "List"
+  },
   "Pagination": {
+    "goTo": "Go to",
+    "go": "Go",
     "label": "Pages",
     "page": "Page {{n}}",
     "previous": "Previous",
@@ -944,6 +957,23 @@
     "saveCertificate": "certificate",
     "errorPDF:": "Error while creating PDF:",
     "errorOccurred": "An error occurred while creating the PDF. Please try again."
+  },
+  "Article": {
+    "readTime": "{{count}} min read",
+    "share": "Share",
+    "shareTelegram": "Share on Telegram",
+    "shareFacebook": "Share on Facebook",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "backToList": "Back to news",
+    "progress": "Reading progress",
+    "gallery": "Image gallery",
+    "openImage": "Enlarge image",
+    "endTitle": "Was this news useful?",
+    "endText": "Share it with your colleagues and friends.",
+    "related": "More news",
+    "allNews": "All news",
+    "textSize": "Text size"
   },
   "Common": {
     "latest": "Latest",

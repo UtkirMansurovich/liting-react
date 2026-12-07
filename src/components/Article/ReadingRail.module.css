@@ -1,0 +1,200 @@
+/* O'qish jarayoni: header ostidagi chiziq, chap yon panel (≥1200px), pastki «Ulashish» tugmasi (<1200px). */
+
+.bar {
+  --p: 0;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  z-index: calc(var(--z-header) - 1);
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent-vivid), var(--color-accent-primary) 60%, var(--color-wordmark-end));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent-vivid) 60%, transparent);
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@media print {
+  .bar,
+  .fab {
+    display: none !important;
+  }
+}
+
+/* ---------- Yon panel ---------- */
+.rail {
+  --p: 0;
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .rail {
+    position: sticky;
+    top: calc(60px + var(--space-10));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 6px;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    box-shadow: var(--shadow-md);
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .rail {
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+    }
+  }
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-on-soft);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.back svg {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.back:hover {
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+.back:focus {
+  outline: none;
+}
+
+.back:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* O'qilgan foiz halqasi */
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ringTrack,
+.ringFill {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ringTrack {
+  stroke: var(--color-border);
+}
+
+.ringFill {
+  stroke: var(--color-accent-primary);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p) * 100);
+  stroke-linecap: round;
+}
+
+.percent {
+  color: var(--color-text-heading);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+}
+
+.divider {
+  width: 24px;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ---------- Telefon/planshet: pastki «Ulashish» tugmasi ---------- */
+.fab {
+  --p: 0;
+  position: fixed;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-overlay);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5) 0 var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-inverse);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(calc(100% + var(--space-6)));
+  visibility: hidden;
+  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-slow) var(--ease-spring),
+    visibility 0s linear var(--duration-slow);
+}
+
+.fab[data-visible] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.fab svg {
+  color: var(--color-accent-vivid);
+}
+
+/* Tugma ostidagi ingichka chiziq ham o'qilgan qismni ko'rsatadi */
+.fabRing {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-accent-vivid);
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+}
+
+.fab:focus {
+  outline: none;
+}
+
+.fab:focus-visible {
+  box-shadow: var(--focus-ring), var(--shadow-lg);
+}
+
+.fab:active {
+  scale: var(--press-scale);
+}
+
+@media (min-width: 1200px) {
+  .fab {
+    display: none;
+  }
+}

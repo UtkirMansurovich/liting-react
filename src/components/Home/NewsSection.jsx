@@ -9,25 +9,13 @@ import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
 import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {AllNewsLink} from "../Blog/AllNewsLink";
 import {blogsPath} from "../../utills/slug";
+import {dateParts} from "../../utills/dateParts";
 import styles from "./NewsSection.module.css";
 
 // Keng ekranda: 1 asosiy + shuncha ixcham yozuv (qolganlari «Barchasi» sahifasida)
 const COMPACT_COUNT = 4;
-const MONTH_LOCALE = {ru: "ru-RU", en: "en-GB", uz: "uz-Cyrl", oz: "uz-Latn"};
-
-/** Sana qismlari «kalendar varag'i» uchun: kun (25), qisqa oy (нояб) va yil. Noto'g'ri sana → null. */
-function dateParts(value, lang) {
-    const date = value ? new Date(value) : null;
-    if (!date || Number.isNaN(date.getTime())) return null;
-    let month = "";
-    try {
-        month = date.toLocaleDateString(MONTH_LOCALE[lang] ?? "ru-RU", {month: "short"}).replace(/\.$/, "");
-    } catch {
-        month = String(date.getMonth() + 1).padStart(2, "0");
-    }
-    return {day: String(date.getDate()).padStart(2, "0"), month, year: date.getFullYear()};
-}
 
 /** Kalendar varag'i: katta kun, ostida oy va yil; ekran o'quvchiga to'liq sana (<time>). */
 function DateTile({value, lang, className = ""}) {
@@ -117,25 +105,6 @@ function CompactItem({item, lang}) {
  * «Barcha materiallar»: kapsula, gradient ramka, o'ngda strelka doirasi; hover/fokusda apelsin fon chapdan to'ladi,
  * strelka ↗ ga buriladi. Matn oldida oxirgi yozuvlarning kichik rasmlari ustma-ust (stek, hover'da yoyiladi).
  */
-function AllLink({to, label, items}) {
-    const thumbs = items.map((item) => photoUrl(item?.mainImage)).filter(Boolean).slice(0, 3);
-    return (
-        <Link to={to} className={styles.allLink}>
-            <span className={styles.allFill} aria-hidden="true"/>
-            {thumbs.length > 0 && (
-                <span className={styles.stack} aria-hidden="true">
-                    {thumbs.map((src, i) => (
-                        <img key={src} src={src} alt="" width="32" height="32" loading="lazy" decoding="async"
-                             style={{"--i": i}}/>
-                    ))}
-                </span>
-            )}
-            <span className={styles.allLabel}>{label}</span>
-            <span className={styles.allIcon} aria-hidden="true"><IconArrowRight size={16}/></span>
-        </Link>
-    );
-}
-
 /**
  * Bosh sahifadagi yozuvlar bo'limi (yangiliklar, sinov bazasi): sarlavha + «Eng so'nggi» belgisi, lead matnlar,
  * keng ekranda (≥992px) «jurnal» kompozitsiyasi — bitta katta 3D kartochka va 4 ta ixcham qator
@@ -170,7 +139,7 @@ export default function NewsSection({id, anchor, title, lead, categoryId, tone =
                 )}
                 title={<span id={id}>{title}</span>}
                 lead={leads[0]}
-                action={categoryId && <AllLink to={blogsPath(list[0]?.category ?? categoryId, lang)} label={t("Common.all")} items={list}/>}
+                action={categoryId && <AllNewsLink to={blogsPath(list[0]?.category ?? categoryId, lang)} label={t("Common.all")} items={list}/>}
             />
             {leads.slice(1).map((text) => <p key={text} className={styles.extra}>{text}</p>)}
             <div ref={rowRef}>

@@ -1,35 +1,124 @@
-import React, {useContext} from "react";
+import React, {useContext, useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
 import {Button, Container, EmptyState, PageHeader, RichText, SkeletonArticle} from "../../ui";
-import {IconCalendar, IconEye} from "../../ui/icons";
+import {motionDisabled, observeOnce, richMotion, useCardTilt} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
-import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
+import {fullDate} from "../../utills/dateParts";
+import {isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useDocumentMeta} from "../../utills/useDocumentMeta";
 import {useCanonicalPath} from "../../utills/useCanonicalPath";
-import {postPath, slugId, textOf} from "../../utills/slug";
+import {blogsPath, postPath, slugId, textOf} from "../../utills/slug";
 import {findMenuPath} from "../Header/menu";
+import {LOGO_SRC} from "../Header/siteInfo";
 import {photoUrl} from "../Blog/BlogCard";
 import CertificateSearch from "../CertificateSearch/CertificateSearch";
 import {categoryCrumbs, categoryName} from "./breadcrumbs";
+import {Lightbox} from "./Lightbox";
+import {PostHero} from "./PostHero";
+import {ReadingRail} from "./ReadingRail";
+import {RelatedNews} from "./RelatedNews";
+import {IconShare, ShareButtons} from "./Share";
+import {TEXT_SIZES, markBrand, readingBlocks, useReaderLine, useTextSize} from "./useReader";
 import styles from "./Article.module.css";
 
 // Shu kategoriya sahifasida matn o'rniga sertifikat qidirish formasi ko'rsatiladi
 const CERTIFICATE_CATEGORY = "74";
+// O'qish tezligi (so'z/daqiqa) — «N daqiqalik o'qish»
+const WORDS_PER_MINUTE = 180;
+// Bundan kichik rasmlar (ikonka, belgi) galereyaga kirmaydi
+const MIN_ZOOM_WIDTH = 160;
 
 const normalize = (s) => (s || "").replace(/\s+/g, " ").trim().toLowerCase();
+
+/** HTML'ning oddiy matni (entity'lar ochilgan). */
+function plainText(html) {
+    if (!html) return "";
+    try {
+        return new DOMParser().parseFromString(html, "text/html").body.textContent || "";
+    } catch {
+        return html.replace(/<[^>]*>/g, " ");
+    }
+}
+
+/**
+ * Muqova rasm: 3D kartochka — kursorga egiladi, ustidan nur aksi o'tadi, aylantirilganda rasm sekinroq siljiydi
+ * (parallaks, --scroll −1…1, faqat richMotion()). Bosilganda galereya ochiladi.
+ */
+function PostCover({src, label, onOpen}) {
+    const ref = useRef(null);
+    const tilt = useCardTilt();
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || !richMotion()) return undefined;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+            const center = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+            el.style.setProperty("--scroll", Math.max(-1, Math.min(1, center)).toFixed(3));
+        };
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+        update();
+        window.addEventListener("scroll", onScroll, {passive: true});
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            cancelAnimationFrame(frame);
+        };
+    }, []);
+
+    return (
+        <figure ref={ref} className={styles.cover} {...tilt}>
+            <button type="button" className={styles.coverButton} onClick={onOpen} aria-label={label}>
+                <img src={src} alt="" width="1200" height="675" decoding="async" fetchpriority="high"/>
+                <span className={styles.zoomHint} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"
+                         strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+            </button>
+            <span className={styles.glare} aria-hidden="true"/>
+        </figure>
+    );
+}
+
+/** Maqola matni o'lchami: 3 ta «A» tugmasi (aria-pressed). */
+function TextSizeControl({value, onChange}) {
+    const {t} = useTranslation();
+    return (
+        <div className={styles.sizes} role="group" aria-label={t("Article.textSize")}>
+            {TEXT_SIZES.map((scale, i) => (
+                <button key={scale} type="button" className={styles.sizeButton} aria-pressed={value === i}
+                        aria-label={`${t("Article.textSize")}: ${Math.round(scale * 100)}%`}
+                        title={`${Math.round(scale * 100)}%`} onClick={() => onChange(i)}>
+                    <span aria-hidden="true" style={{fontSize: `${0.75 + i * 0.2}rem`}}>A</span>
+                </button>
+            ))}
+        </div>
+    );
+}
 
 /**
  * Bitta matnli sahifa yoki yangilik.
  *   /page/:catId           → /api/blog/all/<catId>?isText=true dagi birinchi yozuv; h1 — kategoriya nomi
  *   /blogs/:catId/:blogId  → /api/blog/one/<blogId>; h1 — yozuv sarlavhasi, sana va ko'rishlar soni
+ * Yangilikda: to'q kinematik sarlavha (PostHero), 3D muqova, qisqa mazmun «lead» abzats, birinchi harf katta,
+ * maqola oxirida ulashish kartochkasi va «Boshqa yangiliklar». Ikkalasida (sertifikat sahifasidan tashqari):
+ * o'qish jarayoni (ReadingRail) va matndagi rasmlar galereyasi (Lightbox).
  */
 export default function Article({catId, blogId}) {
     const {t} = useTranslation();
     const lang = useLang();
     const {navParent} = useContext(AppContext);
     const isPost = Boolean(blogId);
+    const isCertificate = String(catId) === CERTIFICATE_CATEGORY;
+    const mainRef = useRef(null);
+    const contentRef = useRef(null);
+    const readerRef = useRef(null);
+    const [textSize, setTextSize] = useTextSize();
+    const [gallery, setGallery] = useState({images: [], index: null});
 
     const url = isPost
         ? `${BASE_URL}/api/blog/one/${encodeURIComponent(blogId)}`
@@ -57,76 +146,207 @@ export default function Article({catId, blogId}) {
         ? (blog && postPath({...blog, category: blog.category ?? menuNode ?? {id: catId}}, lang))
         : (menuNode ?? blog?.category) ? `/page/${slugId(catId, textOf(menuNode ?? blog.category, "name", lang), lang)}` : null;
     useCanonicalPath(canonical);
+    const listTo = isPost ? blogsPath(menuNode ?? blog?.category ?? catId, lang) : null;
 
     const notFound = !loading && !error && !full;
     const image = photoUrl(blog?.mainImage);
-    const date = formatDate(blog?.publishDate);
     const showSubtitle = !isPost && blogTitle && normalize(blogTitle) !== normalize(category);
     // newLatin.js katta matnda (base64 rasmli sahifalar) sekin — bir marta hisoblanadi
     const html = pick(full, "text", lang);
+    const anons = isPost ? pick(blog, "anons", lang) : "";
+
+    // Faqat yangilikda (matn kichik): o'qish vaqti va «lead» abzats matn boshini takrorlamasligi uchun
+    const plain = useMemo(() => (isPost ? plainText(html) : ""), [isPost, html]);
+    const words = plain ? plain.split(/\s+/).filter(Boolean).length : 0;
+    const minutes = words ? Math.max(1, Math.round(words / WORDS_PER_MINUTE)) : 0;
+    const lead = isPost && full && anons
+        && normalize(anons) !== normalize(blogTitle)
+        && !normalize(plain).startsWith(normalize(anons).slice(0, 80))
+        ? anons : "";
+    const hasLead = Boolean(lead);
+    const dateline = isPost ? fullDate(blog?.publishDate, lang) : "";
 
     useDocumentMeta({
         title: title || (notFound ? t("Common.notFound") : ""),
-        description: (isPost && pick(blog, "anons", lang)) || html,
+        description: (isPost && anons) || html,
         image,
         noindex: notFound || Boolean(error),
     });
 
+    // Matndagi rasmlar: bosilsa galereya (havola ichidagilari havolaligicha qoladi), pastdagilari ekranga kirganda
+    // yumshoq paydo bo'ladi; yangilikda birinchi abzatsning bosh harfi katta (drop cap).
+    useEffect(() => {
+        const root = contentRef.current;
+        if (!root || !html) return undefined;
+        const images = [...root.querySelectorAll("img")].filter((img) => !img.closest("a"));
+        images.forEach((img) => {
+            img.dataset.zoom = "";
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
+            img.setAttribute("aria-label", img.alt ? `${t("Article.openImage")}: ${img.alt}` : t("Article.openImage"));
+        });
+        markBrand(root);
+        if (isPost) {
+            // Birinchi abzats — «kirish» (qisqa mazmun alohida chiqmagan bo'lsa kattaroq); bosh harfi katta.
+            // ::first-letter oldidagi « yoki " ni ham o'z ichiga oladi.
+            const first = [...root.querySelectorAll("p")].find((p) => p.textContent.trim());
+            const text = first?.textContent.trim() || "";
+            if (first && !hasLead) first.dataset.intro = "";
+            if (first && text.length > 140 && /^[«"„“'(]*\p{L}/u.test(text)) first.dataset.dropcap = "";
+        }
+        const stops = [];
+        if (!motionDisabled()) {
+            // Ekrandan pastdagi abzatslar, rasmlar va iqtiboslar birinchi kirganda yumshoq paydo bo'ladi
+            const targets = new Set([...(isPost ? readingBlocks(root) : []), ...root.querySelectorAll("img, blockquote")]);
+            targets.forEach((el) => {
+                if (el.getBoundingClientRect().top < window.innerHeight) return;
+                el.dataset.appear = "";
+                stops.push(observeOnce(el, () => { el.dataset.appear = "in"; }));
+            });
+        }
+        return () => stops.forEach((stop) => stop());
+    }, [html, isPost, hasLead, t]);
+
+    useReaderLine(readerRef, contentRef, isPost && Boolean(html), html);
+
+    const collectImages = () => {
+        const list = image ? [{src: image, alt: "", el: null}] : [];
+        contentRef.current?.querySelectorAll("img[data-zoom]").forEach((img) => {
+            if (img.complete && img.naturalWidth && img.naturalWidth < MIN_ZOOM_WIDTH) return;
+            list.push({src: img.currentSrc || img.src, alt: img.alt || "", el: img});
+        });
+        return list;
+    };
+    const openGallery = (el) => {
+        const images = collectImages();
+        const index = Math.max(0, images.findIndex((item) => item.el === el));
+        if (images.length) setGallery({images, index});
+    };
+    const onContentClick = (e) => {
+        const img = e.target.closest?.("img[data-zoom]");
+        if (!img) return;
+        e.preventDefault();
+        openGallery(img);
+    };
+    const onContentKeyDown = (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("img[data-zoom]")) {
+            e.preventDefault();
+            openGallery(e.target);
+        }
+    };
+
+    const ready = Boolean(full) && !isCertificate;
+
     return (
-        <article className={styles.article}>
-            <PageHeader
-                size="narrow"
-                crumbs={crumbs}
-                title={title || (notFound || error ? t("Common.notFound") : "")}
-                breadcrumbLabel={t("Common.breadcrumb")}
-                meta={isPost && blog && (
-                    <>
-                        {date && (
-                            <span className={styles.metaItem}>
-                                <IconCalendar/>
-                                <time dateTime={isoDate(blog.publishDate)}>{date}</time>
-                            </span>
+        <article className={styles.article} data-post={isPost || undefined}>
+            {isPost ? (
+                <PostHero
+                    crumbs={crumbs}
+                    breadcrumbLabel={t("Common.breadcrumb")}
+                    title={title || (notFound || error ? t("Common.notFound") : "")}
+                    category={blog && category ? {label: category, to: listTo} : null}
+                    date={blog?.publishDate}
+                    views={blog?.view_count}
+                    minutes={minutes}
+                    image={image}
+                    lang={lang}
+                    hasCover={blog ? Boolean(image) : !notFound && !error}
+                />
+            ) : (
+                <PageHeader
+                    size="narrow"
+                    crumbs={crumbs}
+                    title={title || (notFound || error ? t("Common.notFound") : "")}
+                    breadcrumbLabel={t("Common.breadcrumb")}
+                />
+            )}
+
+            <Container className={styles.body}>
+                <div className={styles.layout}>
+                    {ready && (
+                        <aside className={styles.railCol} aria-label={t("Article.share")}>
+                            <ReadingRail targetRef={mainRef} title={title} backTo={listTo}
+                                         backLabel={t("Article.backToList")}/>
+                        </aside>
+                    )}
+
+                    <div ref={mainRef} className={styles.main}>
+                        {loading && !blog && <SkeletonArticle cover={isPost} coverClassName={styles.coverSkeleton}/>}
+
+                        {!loading && error && (
+                            <EmptyState variant="error" title={t("Common.error")}
+                                        action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
                         )}
-                        {blog.view_count != null && (
-                            <span className={styles.metaItem} title={t("Common.views")}>
-                                <IconEye/>
-                                <span className={styles.srOnly}>{t("Common.views")}:</span>
-                                {blog.view_count}
-                            </span>
+
+                        {notFound && (
+                            <EmptyState variant="empty" title={t("Common.notFound")} text={t("Common.notFoundText")}
+                                        action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
                         )}
-                    </>
-                )}
-            />
 
-            <Container size="narrow" className={styles.body}>
-                {loading && !blog && <SkeletonArticle cover={isPost} coverClassName={styles.coverSkeleton}/>}
+                        {blog && (
+                            <>
+                                {image && (
+                                    <PostCover src={image} label={t("Article.openImage")}
+                                               onOpen={() => openGallery(null)}/>
+                                )}
+                                {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}
+                                {!full
+                                    ? <SkeletonArticle cover={false}/>
+                                    : isCertificate
+                                        ? <CertificateSearch/>
+                                        : (
+                                            <div ref={readerRef} className={styles.reader} data-line={isPost || undefined}
+                                                 style={{"--reader-scale": TEXT_SIZES[textSize]}}>
+                                                {isPost && (
+                                                    <span className={styles.track} aria-hidden="true">
+                                                        <span className={styles.trackFill}/>
+                                                        <span className={styles.trackDot}/>
+                                                    </span>
+                                                )}
+                                                <div className={styles.readerBar}>
+                                                    {dateline && (
+                                                        <p className={styles.dateline}>
+                                                            <span className={styles.datelineBrand}>ÖZLITINEFTGAZ</span>
+                                                            <span className={styles.datelineSep} aria-hidden="true"/>
+                                                            <time dateTime={isoDate(blog.publishDate)}>{dateline}</time>
+                                                        </p>
+                                                    )}
+                                                    <TextSizeControl value={textSize} onChange={setTextSize}/>
+                                                </div>
+                                                {lead && <p className={styles.lead}>{lead}</p>}
+                                                <div ref={contentRef} onClick={onContentClick} onKeyDown={onContentKeyDown}>
+                                                    <RichText html={html} className={styles.content}/>
+                                                </div>
+                                                {isPost && (
+                                                    <div className={styles.endMark} aria-hidden="true">
+                                                        <img src={LOGO_SRC} alt="" width="168" height="145"
+                                                             loading="lazy" decoding="async"/>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
 
-                {!loading && error && (
-                    <EmptyState variant="error" title={t("Common.error")}
-                                action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
-                )}
-
-                {notFound && (
-                    <EmptyState variant="empty" title={t("Common.notFound")} text={t("Common.notFoundText")}
-                                action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
-                )}
-
-                {blog && (
-                    <>
-                        {image && (
-                            <figure className={styles.cover}>
-                                <img src={image} alt="" width="1200" height="675" decoding="async" fetchpriority="high"/>
-                            </figure>
+                                {isPost && full && (
+                                    <aside className={styles.endCard} aria-labelledby="article-end-title">
+                                        <span className={styles.endIcon} aria-hidden="true"><IconShare/></span>
+                                        <div className={styles.endText}>
+                                            <h2 id="article-end-title" className={styles.endTitle}>{t("Article.endTitle")}</h2>
+                                            <p>{t("Article.endText")}</p>
+                                        </div>
+                                        <ShareButtons title={title} layout="row" className={styles.endShare}/>
+                                    </aside>
+                                )}
+                            </>
                         )}
-                        {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}
-                        {!full
-                            ? <SkeletonArticle cover={false}/>
-                            : String(catId) === CERTIFICATE_CATEGORY
-                                ? <CertificateSearch/>
-                                : <RichText html={html} className={styles.content}/>}
-                    </>
-                )}
+                    </div>
+                </div>
             </Container>
+
+            {isPost && full && <RelatedNews catId={catId} currentId={blogId} lang={lang} allTo={listTo}/>}
+
+            <Lightbox images={gallery.images} index={gallery.index}
+                      onIndex={(index) => setGallery((g) => ({...g, index}))}
+                      onClose={() => setGallery((g) => ({...g, index: null}))}/>
         </article>
     );
 }

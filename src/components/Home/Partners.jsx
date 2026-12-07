@@ -8,7 +8,7 @@ import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
 import {photoUrl} from "../Blog/BlogCard";
-import {LOGO_MARK_SRC} from "../Header/siteInfo";
+import {LOGO_SRC} from "../Header/siteInfo";
 import styles from "./Partners.module.css";
 
 const CATEGORY = 58;
@@ -121,7 +121,7 @@ function Orbit({partners, active, onSelect}) {
             <span className={styles.beam} aria-hidden="true"><span/></span>
             <span className={styles.core} aria-hidden="true">
                 <span className={styles.halo}/>
-                <img src={LOGO_MARK_SRC} alt="" width="163" height="114" decoding="async"/>
+                <img src={LOGO_SRC} alt="" width="168" height="145" decoding="async"/>
             </span>
             {partners.map((p, i) => (
                 <button key={p.id} ref={(el) => { itemRefs.current[i] = el; }} type="button" className={styles.planet}

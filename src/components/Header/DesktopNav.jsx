@@ -4,7 +4,7 @@ import {useTranslation} from "react-i18next";
 import {MenuList} from "./MenuTree";
 import {containsPath, menuHref, menuLabel} from "./menu";
 import {IconChevronMini} from "./icons";
-import {LOGO_MARK_SRC} from "./siteInfo";
+import {LOGO_SRC} from "./siteInfo";
 import styles from "./DesktopNav.module.css";
 
 const HOVER_CLOSE_DELAY = 200;
@@ -14,7 +14,7 @@ const PANEL_FOCUSABLE = "a[href], button:not([disabled])";
 const visible = (el) => el.offsetParent !== null;
 // 9+ bandli panellarda chap tomonda bo'lim kartochkasi; fonida logo belgisining xira silueti (mask)
 const CARD_MIN_ITEMS = 9;
-const CARD_STYLE = {"--mark-url": `url("${LOGO_MARK_SRC}")`};
+const CARD_STYLE = {"--mark-url": `url("${LOGO_SRC}")`};
 
 /**
  * Panel ichidagi suzuvchi hover foni: sichqoncha / fokus ostidagi qatorga (MenuTree [data-row]) siljiydi.

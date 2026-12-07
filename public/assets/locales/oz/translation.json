@@ -872,7 +872,20 @@
     "home": "Boş sahifa",
     "readMore": "Davomini öqiş"
   },
+  "BlogList": {
+    "eyebrow": "Materiallar tasmasi",
+    "total": "Jami materiallar",
+    "pages": "Sahifalar",
+    "latest": "Sönggi naşr",
+    "pageOf": "{{count}} tadan {{n}}-sahifa",
+    "latestNews": "Sönggi materiallar",
+    "view": "Köriniş",
+    "grid": "Tör",
+    "list": "Röyxat"
+  },
   "Pagination": {
+    "goTo": "Sahifaga ötiş",
+    "go": "Ötiş",
     "label": "Sahifalar",
     "page": "{{n}}-sahifa",
     "previous": "Avvalgisi",
@@ -944,6 +957,23 @@
     "saveCertificate": "sertifikati",
     "errorPDF:": "PDF yaratişda xatolik:",
     "errorOccurred": "PDF yaratişda xatolik yuz berdi. Iltimos, qayta urinib köring."
+  },
+  "Article": {
+    "readTime": "{{count}} daqiqalik öqiş",
+    "share": "Ulaşiş",
+    "shareTelegram": "Telegram orqali ulaşiş",
+    "shareFacebook": "Facebook orqali ulaşiş",
+    "copyLink": "Havoladan nusxa oliş",
+    "copied": "Havola nusxalandi",
+    "backToList": "Yangiliklarga qaytiş",
+    "progress": "Öqilgan qism",
+    "gallery": "Rasmlar galereyasi",
+    "openImage": "Rasmni kattalaştiriş",
+    "endTitle": "Yangilik sizga foydali böldimi?",
+    "endText": "Uni hamkasblaringiz va döstlaringiz bilan ulaşing.",
+    "related": "Boşqa yangiliklar",
+    "allNews": "Barça yangiliklar",
+    "textSize": "Matn ölçami"
   },
   "Common": {
     "latest": "Eng sönggi",
