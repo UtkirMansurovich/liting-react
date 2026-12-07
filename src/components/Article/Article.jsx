@@ -142,7 +142,7 @@ export default function Article({catId, blogId}) {
     const url = isPost
         ? `${BASE_URL}/api/blog/one/${encodeURIComponent(blogId)}`
         : `${BASE_URL}/api/blog/all/${encodeURIComponent(catId)}?isText=true`;
-    const {data, loading, error} = useFetch(url);
+    const {data, loading, error, retry} = useFetch(url);
     // ?isText=false — o'sha yozuv matnsiz (~1 KB): sarlavha va muqova rasmi katta matn (base64 rasmli sahifalarda
     // 10+ MB) kelishini kutmasdan chiqadi; matn o'rnida skeleton turadi. LCP (muqova) shu bilan tezlashadi.
     // (useFetch url o'zgargan render'da oldingi sahifa ma'lumotini loading=true bilan qaytaradi — u ishlatilmaydi)
@@ -302,7 +302,10 @@ export default function Article({catId, blogId}) {
 
                         {!loading && error && (
                             <EmptyState variant="error" title={t("Common.error")}
-                                        action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
+                                        action={<>
+                                            <Button onClick={retry}>{t("Common.retry")}</Button>
+                                            <Button to="/" variant="secondary">{t("Common.toHome")}</Button>
+                                        </>}/>
                         )}
 
                         {notFound && (

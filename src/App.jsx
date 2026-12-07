@@ -4,6 +4,7 @@ import {useA11yAttributes} from "./ui/useA11yAttributes";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "./context";
 import PageLayout from "./components/Layout/PageLayout";
+import {BrandLoader} from "./ui/Loader";
 import {BASE_URL} from "./utills/constant";
 import {fetchJson} from "./utills/useFetch";
 import {stripLang, useUrlLang} from "./utills/locale";
@@ -36,7 +37,7 @@ const UiKit = import.meta.env.DEV ? lazy(() => import("./Pages/UiKit")) : null;
 // Sahifa chunk'i yuklanguncha header va footer joyida qoladi
 const PageFallback = () => (
     <PageLayout>
-        <div className="app-boot" role="status" aria-label="Loading"><span/></div>
+        <BrandLoader page/>
     </PageLayout>
 );
 

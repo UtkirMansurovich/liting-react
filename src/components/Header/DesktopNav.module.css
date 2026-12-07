@@ -27,6 +27,15 @@
   list-style: none;
 }
 
+/* Menyu yuklanguncha: band o'rnidagi xira pill (balandligi oddiy band bilan bir xil) */
+.skeletonItem {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 var(--space-3);
+  list-style: none;
+}
+
 .barLink,
 .barToggle {
   display: inline-flex;

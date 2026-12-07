@@ -14,6 +14,7 @@ import Training from "../components/Home/Training";
 import Partners from "../components/Home/Partners";
 import UsefulLinks from "../components/Home/UsefulLinks";
 import SectionNav from "../components/Home/SectionNav";
+import {BrandLoader} from "../ui/Loader";
 
 // Bosh sahifadagi API kategoriyalari (NewsSection ekranga yaqinlashganda o'zi yuklaydi)
 const NEWS_CATEGORY = 9;
@@ -28,7 +29,9 @@ function Deferred({children, id, minHeight = "60vh"}) {
     const near = useNearViewport(ref);
     // id — ichidagi birinchi bo'limniki: navigator yuklanmasdan oldin ham joyini topadi
     const placeholder = <div ref={ref} id={id} style={{minHeight}} aria-hidden="true"/>;
-    return near ? <Suspense fallback={placeholder}>{children}</Suspense> : placeholder;
+    // Kod yuklanayotganda — brend ko'rsatkichi (o'sha balandlikda: sahifa sakramaydi)
+    const loading = <div id={id}><BrandLoader size="sm" minHeight={minHeight}/></div>;
+    return near ? <Suspense fallback={loading}>{children}</Suspense> : placeholder;
 }
 
 const Home = () => {

@@ -181,41 +181,8 @@ textarea {
   outline: none;
 }
 
-/* Ilova ishga tushguncha (index.jsx Suspense fallback va lazy sahifalar) */
-.app-boot {
-  display: grid;
-  place-items: center;
-  min-height: 60vh;
-}
-
-/* Sahifa chunk'i yuklanayotganda (header bor): footer ekrandan pastda turadi — sahifa chiqqanda siljimaydi (CLS);
-   ko'rsatkich avvalgidek 30vh balandlikda */
-main .app-boot {
-  place-items: start center;
-  min-height: 100vh;
-  padding-top: calc(30vh - 18px);
-}
-
-.app-boot > span {
-  width: 36px;
-  height: 36px;
-  border: 3px solid var(--color-border);
-  border-top-color: var(--color-accent-vivid);
-  border-radius: 50%;
-  animation: app-boot-spin 0.8s linear infinite;
-}
-
-@keyframes app-boot-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-boot > span {
-    animation-duration: 2.4s;
-  }
-}
+/* Ilova ishga tushguncha va sahifa chunk'i yuklanayotganda — brend ko'rsatkichi (.app-boot, .boot-*): CSS
+   index.html'da (JS'dan oldin ham ishlashi uchun), React komponenti — ui/Loader.jsx */
 
 /* Oq-qora rejim: App.jsx o'rami (.all-contrast) va portal orqali body'ga chiqqan oynalar */
 .all-contrast {

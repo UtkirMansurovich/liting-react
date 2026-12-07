@@ -165,6 +165,15 @@ export function markDocuments(root) {
  */
 export function markHeadings(root) {
     if (!root) return;
+    // Haqiqiy h2–h4 (matnli, rasmsiz) ham data-heading oladi — bezak faqat shularga. Admin muharririda qolgan
+    // bo'sh sarlavhalar (<h3>&nbsp;</h3>) data-empty bilan yashiriladi, rasm o'ralgan sarlavha bezaksiz qoladi
+    // (masalan /page/12 «Rahbariyat»: aks holda chap chiziq bo'sh joyda va rasm yonida chiqardi).
+    root.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => {
+        if (h.closest("table, li, blockquote")) return;
+        const media = h.querySelector("img, iframe, video, svg");
+        if (!squash(h.textContent) && !media) h.dataset.empty = "";
+        else if (!media && /^H[2-4]$/.test(h.tagName)) h.dataset.heading = "";
+    });
     root.querySelectorAll("p").forEach((p) => {
         const text = squash(p.textContent);
         if (!text || text.length >= 120 || p.dataset.doc != null || p.closest("table, li, blockquote")) return;

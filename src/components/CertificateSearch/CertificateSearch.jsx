@@ -25,7 +25,7 @@ export default function CertificateSearch() {
 
     useEffect(() => setValue(query), [query]);
 
-    const {data, loading, error} = useFetch(query ? `${BASE_URL}/api/certificate/pnfl/${encodeURIComponent(query)}` : null);
+    const {data, loading, error, retry} = useFetch(query ? `${BASE_URL}/api/certificate/pnfl/${encodeURIComponent(query)}` : null);
     const rows = data?.success && Array.isArray(data.object) ? data.object : [];
 
     const onSubmit = (e) => {
@@ -56,7 +56,10 @@ export default function CertificateSearch() {
 
                     {loading && <Spinner label={t("SearchCertificate.loading")} minHeight="8rem"/>}
 
-                    {!loading && error && <EmptyState variant="error" title={t("Common.error")}/>}
+                    {!loading && error && (
+                        <EmptyState variant="error" title={t("Common.error")}
+                                    action={<Button variant="secondary" onClick={retry}>{t("Common.retry")}</Button>}/>
+                    )}
 
                     {!loading && !error && rows.length === 0 && (
                         <EmptyState variant="search" title={t("SearchCertificate.notCertificate")}/>

@@ -522,6 +522,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   background: var(--color-navy-950);
 }

@@ -989,6 +989,8 @@
     "breadcrumb": "You are here",
     "close": "Close",
     "loading": "Loading…",
+    "slow": "Slow connection — still loading…",
+    "retry": "Try again",
     "error": "Could not load the data. Please refresh the page.",
     "empty": "Nothing here yet",
     "notFound": "Page not found",

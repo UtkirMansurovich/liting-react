@@ -1,6 +1,6 @@
 import React, {useId, useRef} from "react";
 import {useTranslation} from "react-i18next";
-import {Container} from "../../ui";
+import {Container, SkeletonNewsGrid} from "../../ui";
 import {useInViewOnce} from "../../ui/motion";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
@@ -39,7 +39,7 @@ export function RelatedNews({catId, currentId, lang, allTo}) {
     const ref = useRef(null);
     const near = useNearViewport(ref, "600px");
     const inView = useInViewOnce(ref);
-    const {data} = useFetch(near ? listUrl(catId, 0) : null);
+    const {data, loading} = useFetch(near ? listUrl(catId, 0) : null);
     const others = (Array.isArray(data?.object) ? data.object : [])
         .filter((item) => item && String(item.id) !== String(currentId));
     const items = others.slice(0, COUNT);
@@ -53,6 +53,9 @@ export function RelatedNews({catId, currentId, lang, allTo}) {
     return (
         <section ref={ref} className={styles.section} data-inview={inView || undefined}
                  aria-labelledby={items.length ? titleId : undefined}>
+            {near && loading && !data && (
+                <Container><SkeletonNewsGrid count={COUNT} label={t("Article.related")}/></Container>
+            )}
             {items.length > 0 && (
                 <Container>
                     <div className={styles.head}>

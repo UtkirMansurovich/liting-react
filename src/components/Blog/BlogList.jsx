@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useMemo, useRef, useState} from "react";
 import {useSearchParams} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
-import {Button, Container, EmptyState, Pagination, SkeletonGrid} from "../../ui";
+import {Button, Container, EmptyState, Pagination, SkeletonNewsGrid} from "../../ui";
 import {IconArrowLeft} from "../../ui/icons";
 import {smoothScrollTo} from "../../ui/motion";
 import {monthKey, monthLabel} from "../../utills/dateParts";
@@ -116,7 +116,7 @@ export default function BlogList({catId}) {
     const resultsRef = useRef(null);
     const [view, setView] = useViewMode();
 
-    const {data, loading, error} = useFetch(listUrl(catId, page));
+    const {data, loading, error, retry} = useFetch(listUrl(catId, page));
     const items = Array.isArray(data?.object) ? data.object.filter(Boolean) : [];
     const total = data?.totalElements || 0;
     const pageCount = Math.ceil(total / PAGE_SIZE);
@@ -203,11 +203,14 @@ export default function BlogList({catId}) {
                     </div>
                 )}
 
-                {loading && items.length === 0 && <SkeletonGrid count={6}/>}
+                {loading && items.length === 0 && <SkeletonNewsGrid count={6}/>}
 
                 {!loading && error && (
                     <EmptyState variant="error" title={t("Common.error")}
-                                action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
+                                action={<>
+                                    <Button onClick={retry}>{t("Common.retry")}</Button>
+                                    <Button to="/" variant="secondary">{t("Common.toHome")}</Button>
+                                </>}/>
                 )}
 
                 {!loading && !error && items.length === 0 && (

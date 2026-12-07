@@ -28,7 +28,7 @@ export default function SearchResults() {
     const url = keyword
         ? `${BASE_URL}/api/blog/search?page=${page}&pageSize=${PAGE_SIZE}&keyword=${encodeURIComponent(keyword)}`
         : null;
-    const {data, loading, error} = useFetch(url);
+    const {data, loading, error, retry} = useFetch(url);
     const items = Array.isArray(data?.object) ? data.object.filter(Boolean) : [];
     const total = data?.totalElements || 0;
     const pageCount = Math.ceil(total / PAGE_SIZE);
@@ -64,7 +64,10 @@ export default function SearchResults() {
 
                 {keyword && loading && items.length === 0 && <SkeletonGrid count={6}/>}
 
-                {keyword && !loading && error && <EmptyState variant="error" title={t("Common.error")}/>}
+                {keyword && !loading && error && (
+                    <EmptyState variant="error" title={t("Common.error")}
+                                action={<Button onClick={retry}>{t("Common.retry")}</Button>}/>
+                )}
 
                 {keyword && !loading && !error && items.length === 0 && (
                     <EmptyState variant="search" title={t("Search.noResultsFound")} text={t("Search.notFound3")}

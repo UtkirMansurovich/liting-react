@@ -1,6 +1,7 @@
 import React, {useCallback, useEffect, useLayoutEffect, useRef, useState} from "react";
 import {Link, useLocation} from "react-router-dom";
 import {useTranslation} from "react-i18next";
+import {Skeleton} from "../../ui/Skeleton";
 import {MenuList} from "./MenuTree";
 import {containsPath, menuHref, menuLabel} from "./menu";
 import {IconChevronMini} from "./icons";
@@ -56,6 +57,8 @@ function hidePanelHighlight(e) {
  * Siljuvchi indikator: hover / fokusdagi yoki ochiq paneli bor band ortidagi yumshoq tusli pill.
  * Faqat transform bilan siljiydi; o'lchami DOM'dan o'qiladi, oyna / shrift o'lchami o'zgarsa qayta hisoblanadi.
  */
+const SKELETON_WIDTHS = ["5.5rem", "7rem", "5rem", "6.5rem", "6rem", "7.5rem"];
+
 export function DesktopNav({items, lang, onNavigate}) {
     const {t} = useTranslation();
     const {pathname} = useLocation();
@@ -272,6 +275,12 @@ export function DesktopNav({items, lang, onNavigate}) {
                     pointedId.current = null;
                     restIndicator();
                 }}>
+                {/* Menyu API'dan kelguncha — bandlar o'rnida xira «pill»lar (sarlavha qatori sakramaydi) */}
+                {items.length === 0 && SKELETON_WIDTHS.map((w, i) => (
+                    <li key={i} className={styles.skeletonItem} aria-hidden="true">
+                        <Skeleton width={w} height="0.85rem" radius="var(--radius-full)"/>
+                    </li>
+                ))}
                 {items.map((item, index) => {
                     const href = menuHref(item, lang);
                     const label = menuLabel(item, lang);

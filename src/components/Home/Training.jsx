@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Modal, Section, SkeletonArticle} from "../../ui";
+import {Button, EmptyState, Modal, Section, SkeletonArticle} from "../../ui";
 import {IconArrowRight, IconChevronLeft, IconChevronRight, IconPlay} from "../../ui/icons";
 import {motionDisabled, richMotion, useCardTilt, useInViewOnce} from "../../ui/motion";
 import {prepareHtmlCached} from "../../ui/prepareHtml";
@@ -186,7 +186,7 @@ export default function Training() {
     const [about, setAbout] = useState(false);
     const [video, setVideo] = useState(false);
     const [requested, setRequested] = useState(false);
-    const {data, error} = useFetch(requested ? `${BASE_URL}/api/blog/all/57?isText=true` : null);
+    const {data, error, retry} = useFetch(requested ? `${BASE_URL}/api/blog/all/57?isText=true` : null);
     const training = data?.object;
     const panelId = "training-program-panel";
 
@@ -267,7 +267,8 @@ export default function Training() {
                     {entry
                         ? <TrainingProgram key={openId} html={pick(entry, "text", lang)} lang={lang}/>
                         : error
-                            ? <p className={styles.empty} role="status">{t("Common.error")}</p>
+                            ? <EmptyState variant="error" title={t("Common.error")} headingAs="h3"
+                                          action={<Button onClick={retry}>{t("Common.retry")}</Button>}/>
                             : <SkeletonArticle cover={false}/>}
                 </div>
             </Modal>

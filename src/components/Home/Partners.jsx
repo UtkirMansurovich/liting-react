@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Section, SkeletonRow} from "../../ui";
+import {Button, EmptyState, Section, SkeletonOrbit} from "../../ui";
 import {IconChevronLeft, IconChevronRight} from "../../ui/icons";
 import {motionDisabled, tokenMs, useCardTilt, useInViewOnce} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
@@ -149,7 +149,7 @@ export default function Partners() {
     const near = useNearViewport(wrapRef);
     const inView = useInViewOnce(wrapRef);
     const tilt = useCardTilt();
-    const {data, error} = useFetch(near ? `${BASE_URL}/api/blog/all/${CATEGORY}?isText=true` : null);
+    const {data, error, retry} = useFetch(near ? `${BASE_URL}/api/blog/all/${CATEGORY}?isText=true` : null);
     const [active, setActive] = useState(0);
     const [paused, setPaused] = useState(false);
 
@@ -173,7 +173,6 @@ export default function Partners() {
     }, [companies]);
 
     if (data && !count) return null;
-    if (error && !count) return null;
 
     const current = partners[Math.min(active, count - 1)];
     const go = (index) => setActive((index + count) % count);
@@ -195,7 +194,11 @@ export default function Partners() {
                     )}
                 </header>
 
-                {!count && <SkeletonRow label={title}/>}
+                {!count && !error && <SkeletonOrbit label={title}/>}
+                {!count && error && (
+                    <EmptyState variant="error" title={t("Common.error")} headingAs="h3"
+                                action={<Button variant="secondary" onClick={retry}>{t("Common.retry")}</Button>}/>
+                )}
 
                 {current && (
                     <div className={styles.stage}>

@@ -14,7 +14,7 @@ export default function CertificateModal({open, onClose, certificateNumber, pnfl
     const url = open && certificateNumber && pnfl
         ? `${BASE_URL}/api/certificate/detail?certificateNumber=${encodeURIComponent(certificateNumber)}&pnfl=${encodeURIComponent(pnfl)}`
         : null;
-    const {data, loading, error} = useFetch(url);
+    const {data, loading, error, retry} = useFetch(url);
     const certificate = data?.success ? data.object : null;
 
     const download = async () => {
@@ -34,7 +34,10 @@ export default function CertificateModal({open, onClose, certificateNumber, pnfl
     return (
         <Modal open={open} onClose={onClose} title={`${t("SearchCertificate.certificate")} ${certificateNumber || ""}`}>
             {loading && <Spinner label={t("SearchCertificate.loading")} minHeight="12rem"/>}
-            {!loading && (error || !certificate) && <EmptyState variant="error" title={t("Common.error")}/>}
+            {!loading && (error || !certificate) && (
+                <EmptyState variant="error" title={t("Common.error")}
+                            action={error && <Button variant="secondary" onClick={retry}>{t("Common.retry")}</Button>}/>
+            )}
             {!loading && certificate && (
                 <>
                     <div className={styles.modalActions}>

@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
-import {ScrollRow, Section, SectionHeading, SkeletonRow} from "../../ui";
+import {Button, EmptyState, ScrollRow, Section, SectionHeading, SkeletonRing} from "../../ui";
 import {IconArrowRight, IconChevronLeft, IconChevronRight} from "../../ui/icons";
 import {motionDisabled, useInViewOnce} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
@@ -106,7 +106,7 @@ export default function Laboratory() {
     const ringRef = useRef(null);
     const near = useNearViewport(wrapRef);
     const inView = useInViewOnce(wrapRef);
-    const {data, error} = useFetch(near ? `${BASE_URL}/api/blog/all/${CATEGORY}` : null);
+    const {data, error, retry} = useFetch(near ? `${BASE_URL}/api/blog/all/${CATEGORY}` : null);
     const labs = uniqueLabs(Array.isArray(data?.object) ? data.object.filter(Boolean) : []);
     const count = labs.length;
     // turn — yig'ma burilish (qisqa yo'l bilan aylanish uchun), active — oldingi kartochka
@@ -175,7 +175,11 @@ export default function Laboratory() {
                 </div>
 
                 <div className={styles.showcase}>
-                    {count === 0 && !error && <SkeletonRow label={t("Laboratory.labs")}/>}
+                    {count === 0 && !error && <SkeletonRing label={t("Laboratory.labs")}/>}
+                    {count === 0 && error && (
+                        <EmptyState variant="error" title={t("Common.error")} headingAs="h3"
+                                    action={<Button variant="secondary" onClick={retry}>{t("Common.retry")}</Button>}/>
+                    )}
                     {count > 0 && (
                         <>
                             {/* 3D halqa (≥992px, harakat yoqiq) */}

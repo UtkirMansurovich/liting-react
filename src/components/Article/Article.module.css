@@ -494,8 +494,13 @@
   line-height: 1;
 }
 
+/* Admin muharririda qolgan bo'sh sarlavhalar (<h3>&nbsp;</h3>, JS data-empty) joy egallamaydi */
+.content :global([data-empty]) {
+  display: none;
+}
+
 /* ---------- Sarlavhalar: chapda gradient chiziq (h2–h4 va qalin abzats-sarlavhalar, JS data-heading) ---------- */
-.content :global(:is(h2, h3, h4, p[data-heading])) {
+.content :global([data-heading]) {
   position: relative;
   margin: 1.8em 0 0.7em;
   padding-left: 0.9em;
@@ -511,7 +516,7 @@
   font-size: 1.45em;
 }
 
-.content :global(:is(h3, p[data-heading])) {
+.content :global(:is(h3, p)[data-heading]) {
   font-size: 1.2em;
 }
 
@@ -519,7 +524,7 @@
   font-size: 1.08em;
 }
 
-.content :global(:is(h2, h3, h4, p[data-heading]))::before {
+.content :global([data-heading])::before {
   content: "";
   position: absolute;
   top: 0.18em;
@@ -530,12 +535,12 @@
   background: linear-gradient(to bottom, var(--color-accent-vivid), var(--color-wordmark-end));
 }
 
-.content :global(:is(h2, h3, h4, p[data-heading])):first-child {
+.content :global([data-heading]):first-child {
   margin-top: 0;
 }
 
 /* Sarlavha ichida kompaniya nomi chizig'siz */
-.content :global(:is(h2, h3, h4, p[data-heading]) [data-brand]) {
+.content :global([data-heading] [data-brand]) {
   background: none;
 }
 

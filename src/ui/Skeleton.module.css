@@ -1,4 +1,9 @@
-/* Yuklanish skeletlari (Skeleton.jsx). Shimmer — ::after'ning transform'i, background-position emas. */
+/* Yuklanish skeletlari (Skeleton.jsx). Shimmer — ::after'ning transform'i; kartochkalar opacity bilan
+   «nafas oladi», halqa va orbita — transform. Hammasi reduced motion va oq-qora rejimda to'xtaydi. */
+
+.status {
+  position: relative;
+}
 
 .bone {
   position: relative;
@@ -8,13 +13,15 @@
   background: var(--color-skeleton);
 }
 
+/* Qiya yorug'lik chizig'i (har suyakda o'zi, lekin bir xil vaqtda — bitta to'lqin bo'lib ko'rinadi) */
 .bone::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background: linear-gradient(105deg, transparent 25%, color-mix(in srgb, var(--color-surface) 75%, transparent) 50%,
+    transparent 75%);
   transform: translateX(-100%);
-  animation: shimmer 1.6s var(--ease-standard) infinite;
+  animation: shimmer 1.8s var(--ease-standard) infinite;
 }
 
 @keyframes shimmer {
@@ -23,24 +30,36 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bone::after {
-    animation: none;
-    opacity: 0;
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 8 soniyadan keyin: internet sekin, yuklash davom etmoqda */
+.slow {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  text-align: center;
+  opacity: 0;
+  animation: slowIn var(--duration-slow, 400ms) ease 8s forwards;
+}
+
+@keyframes slowIn {
+  to {
+    opacity: 1;
   }
 }
 
-/* Oq-qora rejim: harakatsiz, kulrang shakllar aniq chegara bilan */
-:global(:root[data-contrast="bw"]) .bone {
-  background: #e0e0e0;
-}
-
-:global(:root[data-contrast="bw"]) .bone::after {
-  animation: none;
-  opacity: 0;
-}
-
-/* ---------- Card shakli (Card.module.css bilan bir xil o'lchamlar) ---------- */
+/* ---------- Kartochka (Card.module.css bilan bir xil o'lchamlar) ---------- */
 .card {
   display: flex;
   flex-direction: column;
@@ -49,6 +68,18 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  animation: breathe 2.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+
+@keyframes breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.72;
+  }
 }
 
 .media {
@@ -65,11 +96,36 @@
 
 .lines {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
 }
 
-/* ---------- To'r (Grid bilan bir xil ustunlar) ---------- */
+/* NewsCard: kattaroq radius, rasm ustida shisha sana varag'i, pastki qator */
+.news {
+  border-radius: calc(var(--radius-lg) * 1.25);
+}
+
+.dateTile {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  width: 56px;
+  height: 60px;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 60%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+/* ---------- To'r ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min, 300px), 100%), 1fr));
@@ -81,8 +137,8 @@
 
 .grid li,
 .row li {
-  margin: 0;
   min-width: 0;
+  margin: 0;
 }
 
 /* ---------- ScrollRow «md» qatori: bir xil kenglik, tugmalar qatori uchun joy ---------- */
@@ -111,6 +167,241 @@
   .row { --per-view: 3; }
 }
 
+/* ---------- Bosh sahifadagi yangiliklar: katta kartochka + 4 qator (≥992px) ---------- */
+.editorial,
+.ringStage,
+.orbit {
+  display: none;
+}
+
+.lead .body {
+  padding: var(--space-6) var(--space-8) var(--space-8);
+}
+
+.leadMedia {
+  flex: 1;
+  min-height: 260px;
+  border-radius: 0;
+}
+
+.compactList {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  animation: breathe 2.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+
+.thumb {
+  flex: none;
+  width: 112px;
+  height: 84px;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 992px) {
+  .editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-6);
+    min-height: 520px;
+  }
+
+  .mobileOnly {
+    display: none;
+  }
+}
+
+/* ---------- Laboratoriya: 3D halqa (≥992px) ---------- */
+.ringStage {
+  position: relative;
+  height: 420px;
+  perspective: 1400px;
+}
+
+.ring {
+  --card-w: 200px;
+  /* Kartochkalar silindr bo'ylab: radius = kenglik / (2·tan(180°/n)), n=6 da ≈ 0.87·kenglik + oraliq */
+  --radius: 210px; /* o'ng ustunga sig'adi (~560px) */
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: var(--card-w);
+  height: 320px;
+  margin-left: calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+  animation: ringSpin 26s linear infinite;
+}
+
+.ringCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-lg) * 1.25);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  transform: rotateY(calc(var(--i) * 360deg / var(--count))) translateZ(var(--radius));
+}
+
+.ringMedia {
+  flex: 1;
+  border-radius: var(--radius-lg);
+}
+
+.ringFloor {
+  position: absolute;
+  right: 15%;
+  bottom: 0;
+  left: 15%;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-secondary) 18%, transparent), transparent);
+}
+
+@keyframes ringSpin {
+  from {
+    transform: translateZ(calc(var(--radius) * -1)) rotateY(0deg);
+  }
+  to {
+    transform: translateZ(calc(var(--radius) * -1)) rotateY(-360deg);
+  }
+}
+
+@media (min-width: 992px) {
+  .ringStage {
+    display: block;
+  }
+}
+
+/* ---------- Hamkorlar: iqtibos + orbita (≥992px) ---------- */
+.orbitLayout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.quote {
+  gap: var(--space-5);
+  padding: var(--space-8);
+  border-radius: calc(var(--radius-lg) * 1.5);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.author .lines {
+  flex: none;
+}
+
+.avatars {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.orbit {
+  position: relative;
+  width: min(440px, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  perspective: 900px;
+}
+
+.orbitCore {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-surface), var(--color-skeleton));
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-accent-vivid) 10%, transparent), var(--shadow-md);
+  animation: breathe 2.4s ease-in-out infinite alternate;
+}
+
+/* Qiyshiq tekislikdagi halqa aylanadi; avatarlar o'z o'rnida teskari aylanib, doim tomoshabinga qaraydi */
+.orbitRing {
+  --tilt: 64deg;
+  --r: 185px; /* .orbit 440px: halqa radiusi 220px, avatarlar biroz ichkarida */
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt));
+  animation: orbitSpin 20s linear infinite;
+}
+
+.orbitDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  transform-style: preserve-3d;
+  animation: dotCounter 20s linear infinite;
+}
+
+.orbitDot .bone {
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotateX(var(--tilt)) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(var(--tilt)) rotateZ(360deg);
+  }
+}
+
+@keyframes dotCounter {
+  from {
+    transform: rotateZ(var(--a)) translateY(calc(var(--r) * -1)) rotateZ(calc(var(--a) * -1)) rotateZ(0deg)
+      rotateX(calc(var(--tilt) * -1));
+  }
+  to {
+    transform: rotateZ(var(--a)) translateY(calc(var(--r) * -1)) rotateZ(calc(var(--a) * -1)) rotateZ(-360deg)
+      rotateX(calc(var(--tilt) * -1));
+  }
+}
+
+@media (min-width: 992px) {
+  .orbitLayout {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .orbit {
+    display: block;
+  }
+}
+
 /* ---------- Maqola ---------- */
 .article {
   display: flex;
@@ -124,14 +415,60 @@
   border-radius: var(--radius-lg);
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+.readerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* ---------- Harakat o'chiq / oq-qora ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bone::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .card,
+  .compact,
+  .orbitCore,
+  .ring,
+  .orbitRing,
+  .orbitDot {
+    animation: none;
+  }
+
+  .ring {
+    transform: translateZ(calc(var(--radius) * -1)) rotateY(-20deg);
+  }
+
+  .orbitDot {
+    transform: rotateZ(var(--a)) translateY(calc(var(--r) * -1)) rotateZ(calc(var(--a) * -1))
+      rotateX(calc(var(--tilt) * -1));
+  }
+}
+
+:global(:root[data-contrast="bw"]) .bone::after {
+  animation: none;
+  opacity: 0;
+}
+
+:global(:root[data-contrast="bw"]) .card,
+:global(:root[data-contrast="bw"]) .compact,
+:global(:root[data-contrast="bw"]) .orbitCore,
+:global(:root[data-contrast="bw"]) .ring,
+:global(:root[data-contrast="bw"]) .orbitRing,
+:global(:root[data-contrast="bw"]) .orbitDot {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .ring {
+  transform: translateZ(calc(var(--radius) * -1)) rotateY(-20deg);
+}
+
+:global(:root[data-contrast="bw"]) .orbitDot {
+  transform: rotateZ(var(--a)) translateY(calc(var(--r) * -1)) rotateZ(calc(var(--a) * -1))
+    rotateX(calc(var(--tilt) * -1));
 }

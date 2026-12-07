@@ -3,6 +3,7 @@ import {createPortal} from "react-dom";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {MenuList} from "./MenuTree";
+import {Skeleton} from "../../ui/Skeleton";
 import {A11yControls, LanguageButtons} from "./Controls";
 import {ContactLinks, LOGO_SRC, SocialLinks} from "./siteInfo";
 import BrandLockup from "../Brand/BrandLockup";
@@ -90,7 +91,19 @@ export function MobileDrawer({id, open, onClose, onNavigate, items, lang, return
                 </button>
 
                 <nav aria-label={t("Header.mainMenu")} className={styles.menu}>
-                    <MenuList items={items} lang={lang} onNavigate={onNavigate} variant="drawer"/>
+                    {items.length > 0
+                        ? <MenuList items={items} lang={lang} onNavigate={onNavigate} variant="drawer"/>
+                        : (
+                            <ul className={styles.skeletonList} role="status">
+                                <li className={styles.srOnly}>{t("Common.loading")}</li>
+                                {["62%", "48%", "70%", "55%", "66%", "44%"].map((w, i) => (
+                                    <li key={i} className={styles.skeletonRow} aria-hidden="true">
+                                        <Skeleton width="40px" height="40px" radius="var(--radius-md)"/>
+                                        <Skeleton width={w} height="1rem" radius="var(--radius-full)"/>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                 </nav>
 
                 <section className={styles.card}>

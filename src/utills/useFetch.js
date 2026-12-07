@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 
 /*
  * API so'rovlari (axios o'rniga oddiy fetch).
@@ -110,12 +110,19 @@ export function fetchJson(url, {signal} = {}) {
 }
 
 /**
- * GET so'rov holati: {data, loading, error}. url o'zgarsa eski so'rov bekor qilinadi
+ * GET so'rov holati: {data, loading, error, retry}. retry() — xatodan keyin qayta so'rash (kesh tozalanadi;
+ * «Qayta urinish» tugmalari, ui/LoadError). url o'zgarsa eski so'rov bekor qilinadi
  * (tez almashtirilgan sahifada eski javob yangisining ustiga yozilmaydi). url null bo'lsa so'rov yuborilmaydi.
  * Effekt async emas — React 18 qoidasi (CLAUDE.md).
  */
 export function useFetch(url) {
     const [state, setState] = useState({data: null, loading: Boolean(url), error: null, url});
+    const [attempt, setAttempt] = useState(0);
+    const retry = useCallback(() => {
+        const entry = url && cache.get(url);
+        if (entry?.done) cache.delete(url);
+        setAttempt((n) => n + 1);
+    }, [url]);
 
     useEffect(() => {
         if (!url) {
@@ -131,9 +138,9 @@ export function useFetch(url) {
                 setState({data: null, loading: false, error, url});
             });
         return () => controller.abort();
-    }, [url]);
+    }, [url, attempt]);
 
     // Javob hali kelmagan bo'lsa (url endigina o'zgargan render), eski ma'lumot "yuklanmoqda" deb ko'rsatiladi
     const stale = state.url !== url;
-    return {data: state.data, loading: state.loading || stale, error: stale ? null : state.error};
+    return {data: state.data, loading: state.loading || stale, error: stale ? null : state.error, retry};
 }

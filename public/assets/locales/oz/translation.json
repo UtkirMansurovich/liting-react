@@ -989,6 +989,8 @@
     "breadcrumb": "Siz şu yerdasiz",
     "close": "Yopiş",
     "loading": "Yuklanmoqda…",
+    "slow": "Internet sekin — yuklaniş davom etmoqda…",
+    "retry": "Qayta uriniş",
     "error": "Maʼlumotlarni yuklab bölmadi. Sahifani yangilab köring.",
     "empty": "Hozirça bu yerda heç narsa yöq",
     "notFound": "Sahifa topilmadi",

@@ -94,10 +94,69 @@
         } catch (e) { /* noto'g'ri %-kodlangan manzil — sahifa so'rovni o'zi yuboradi */ }
       })();
     </script>
+    <!--
+      Brend yuklanish ko'rsatkichi (.app-boot / .boot-*): JS kelguncha #root ichida, keyin React ham shu klasslarni
+      ishlatadi (index.jsx Boot, App.jsx PageFallback, ui/Loader.jsx BrandLoader) — CSS faqat shu yerda, animatsiya
+      uzilmaydi. Tokenlar hali yuklanmagan bo'lishi mumkin: har bir var() da zaxira rang; color-mix() yo'q
+      (bu fayl vite-plugins/colorMixFallback'dan o'tmaydi). Logo tangasi 3D aylanadi, ikki orbitada nuqtalar.
+    -->
+    <style>
+      .app-boot{display:grid;place-items:center;min-height:100vh;padding:24px}
+      main .app-boot{place-items:start center;padding-top:calc(30vh - 70px)}
+      .boot{--b-navy:var(--color-accent-secondary,#15284f);--b-orange:var(--color-accent-vivid,#fd5d14);--b-sky:var(--color-wordmark-end,#0069a0);--b-text:var(--color-text-secondary,#475569);--b-ring:rgba(21,40,79,.16);display:grid;justify-items:center;gap:12px;font-family:var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif);text-align:center}
+      .boot[data-tone="dark"]{--b-navy:#15284f;--b-text:var(--color-text-on-dark-muted,#cbd5e1);--b-ring:rgba(248,250,252,.2)}
+      .boot-stage{position:relative;width:132px;height:132px;perspective:520px;transform-style:preserve-3d}
+      .boot[data-size="sm"] .boot-stage{width:96px;height:96px}
+      .boot-orbit{position:absolute;inset:0;border:1.5px solid var(--b-ring);border-radius:50%;transform-style:preserve-3d;transform:rotateX(72deg);animation:boot-orbit 2.8s linear infinite}
+      .boot-orbit-b{inset:12%;animation-name:boot-orbit-b;animation-duration:3.8s}
+      .boot-orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--b-orange);box-shadow:0 0 14px var(--b-orange);animation:boot-dot 2.8s linear infinite}
+      .boot-orbit-b i{background:var(--b-sky);box-shadow:0 0 14px var(--b-sky);animation-name:boot-dot-b;animation-duration:3.8s}
+      .boot-coin{position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#eef2f7 72%);box-shadow:0 12px 26px -12px rgba(3,14,39,.5),inset 0 0 0 1px rgba(21,40,79,.12);transform-style:preserve-3d;animation:boot-coin 2.8s cubic-bezier(.65,0,.35,1) infinite}
+      .boot-face{position:absolute;inset:22% 16%;background:linear-gradient(135deg,var(--b-navy),var(--b-orange));-webkit-mask:url(/assets/images/logo-mark.png) center/contain no-repeat;mask:url(/assets/images/logo-mark.png) center/contain no-repeat}
+      .boot-name{padding-top:.2em;margin-right:-.32em;background:linear-gradient(90deg,var(--b-text) 0 40%,var(--b-orange) 50%,var(--b-text) 60% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-size:12px;font-weight:800;letter-spacing:.32em;line-height:1.2;animation:boot-name 2.4s linear infinite}
+      .boot-label{margin:0;color:var(--b-text);font-size:13px}
+      .boot-slow{max-width:30ch;margin:0;color:var(--b-text);font-size:12px;opacity:0;animation:boot-slow .4s ease 8s forwards}
+      .boot-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+      @keyframes boot-orbit{to{transform:rotateX(72deg) rotateZ(360deg)}}
+      @keyframes boot-orbit-b{from{transform:rotateY(58deg) rotateX(72deg) rotateZ(0)}to{transform:rotateY(58deg) rotateX(72deg) rotateZ(-360deg)}}
+      @keyframes boot-dot{from{transform:rotateZ(0) rotateX(-72deg)}to{transform:rotateZ(-360deg) rotateX(-72deg)}}
+      @keyframes boot-dot-b{from{transform:rotateZ(0) rotateX(-72deg)}to{transform:rotateZ(360deg) rotateX(-72deg)}}
+      @keyframes boot-coin{0%,25%{transform:rotateY(0)}75%,100%{transform:rotateY(360deg)}}
+      @keyframes boot-name{from{background-position:100% 0}to{background-position:0 0}}
+      @keyframes boot-slow{to{opacity:1}}
+      .boot-orbit-b{transform:rotateY(58deg) rotateX(72deg)}
+      @media (prefers-reduced-motion:reduce){.boot-orbit,.boot-orbit i,.boot-coin,.boot-name{animation:none}}
+      :root[data-contrast="bw"] .boot-orbit,:root[data-contrast="bw"] .boot-orbit i,:root[data-contrast="bw"] .boot-coin,:root[data-contrast="bw"] .boot-name{animation:none}
+      :root[data-contrast="bw"] .boot-name{background:none;color:var(--b-text)}
+    </style>
   </head>
   <body>
     <noscript>Saytni ko'rish uchun brauzerda JavaScript'ni yoqing. / Для работы сайта включите JavaScript.</noscript>
-    <div id="root"></div>
+    <!-- React birinchi chizishda shu ko'rsatkichni almashtiradi (createRoot #root ichini tozalaydi) -->
+    <div id="root"><div class="app-boot" role="status"><div class="boot">
+      <div class="boot-stage" aria-hidden="true">
+        <span class="boot-orbit"><i></i></span><span class="boot-orbit boot-orbit-b"><i></i></span>
+        <span class="boot-coin"><span class="boot-face"></span></span>
+      </div>
+      <span class="boot-name" aria-hidden="true">ÖZLITINEFTGAZ</span>
+      <span class="boot-sr" id="boot-label">Загрузка…</span>
+      <p class="boot-slow" id="boot-slow" aria-hidden="true">Интернет медленный — загрузка продолжается…</p>
+    </div></div></div>
+    <script>
+      // Yozuvlar manzildagi til bo'yicha (tarjimalar hali yuklanmagan); matnlar ui/Loader.jsx BOOT_TEXT bilan bir xil
+      (function () {
+        var T = {
+          ru: ['Загрузка…', 'Интернет медленный — загрузка продолжается…'],
+          en: ['Loading…', 'Slow connection — still loading…'],
+          uz: ['Юкланмоқда…', 'Интернет секин — юкланиш давом этмоқда…'],
+          oz: ['Yuklanmoqda…', 'Internet sekin — yuklaniş davom etmoqda…']
+        };
+        var m = /^\/(ru|en|uz|oz)(\/|$)/.exec(location.pathname);
+        var text = T[m ? m[1] : 'ru'];
+        document.getElementById('boot-label').textContent = text[0];
+        document.getElementById('boot-slow').textContent = text[1];
+      })();
+    </script>
     <script type="module" src="/src/index.jsx"></script>
 
     <!--

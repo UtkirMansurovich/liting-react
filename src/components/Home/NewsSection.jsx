@@ -1,7 +1,7 @@
 import React, {useId, useRef} from "react";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
-import {ScrollRow, Section, SectionHeading, SkeletonRow} from "../../ui";
+import {Button, EmptyState, ScrollRow, Section, SectionHeading, SkeletonEditorial} from "../../ui";
 import {IconArrowRight, IconEye} from "../../ui/icons";
 import {useCardTilt, useInViewOnce} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
@@ -119,7 +119,7 @@ export default function NewsSection({id, anchor, title, lead, categoryId, tone =
     const near = useNearViewport(rowRef);
     // Doim mavjud o'ramani kuzatadi: to'r ma'lumot kelgach paydo bo'ladi, uning ref'i birinchi effektda hali null edi
     const inView = useInViewOnce(rowRef);
-    const {data, error} = useFetch(near ? `${BASE_URL}/api/blog/all/${categoryId}` : null);
+    const {data, error, retry} = useFetch(near ? `${BASE_URL}/api/blog/all/${categoryId}` : null);
     const list = Array.isArray(data?.object) ? data.object.filter(Boolean) : [];
     const leads = (Array.isArray(lead) ? lead : [lead]).filter(Boolean);
     const [first, ...rest] = list;
@@ -165,7 +165,11 @@ export default function NewsSection({id, anchor, title, lead, categoryId, tone =
                         </div>
                     </>
                 )}
-                {list.length === 0 && !error && <SkeletonRow label={title}/>}
+                {list.length === 0 && !error && <SkeletonEditorial label={title}/>}
+                {list.length === 0 && error && (
+                    <EmptyState variant="error" title={t("Common.error")} headingAs="h3"
+                                action={<Button variant="secondary" onClick={retry}>{t("Common.retry")}</Button>}/>
+                )}
             </div>
         </Section>
     );

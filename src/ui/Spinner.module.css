@@ -9,29 +9,89 @@
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
+  text-align: center;
 }
 
+.wrap[data-tone="dark"] {
+  color: var(--color-text-on-dark-muted);
+}
+
+/* 3D giroskop: ikki halqa turli o'qlarda aylanadi, o'rtada «nafas oluvchi» yorug' yadro */
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--color-border);
+  position: relative;
+  width: 52px;
+  height: 52px;
+  perspective: 260px;
+  transform-style: preserve-3d;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid transparent;
   border-top-color: var(--color-accent-vivid);
+  border-right-color: color-mix(in srgb, var(--color-accent-vivid) 35%, transparent);
   border-radius: var(--radius-full);
-  animation: spin 0.8s linear infinite;
+  transform: rotateX(62deg);
+  animation: gyroA 1.5s linear infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.ringB {
+  inset: 6px;
+  border-top-color: var(--color-wordmark-end);
+  border-right-color: color-mix(in srgb, var(--color-wordmark-end) 35%, transparent);
+  transform: rotateY(62deg);
+  animation: gyroB 2.1s linear infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 2.4s;
-  }
+.core {
+  position: absolute;
+  inset: 19px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 35% 30%, var(--color-accent-vivid), var(--color-accent-primary));
+  box-shadow: 0 0 14px var(--color-accent-glow);
+  animation: core 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes gyroA {
+  from { transform: rotateX(62deg) rotateZ(0); }
+  to { transform: rotateX(62deg) rotateZ(360deg); }
+}
+
+@keyframes gyroB {
+  from { transform: rotateY(62deg) rotateZ(0); }
+  to { transform: rotateY(62deg) rotateZ(-360deg); }
+}
+
+@keyframes core {
+  from { transform: scale(0.8); opacity: 0.75; }
+  to { transform: scale(1.1); opacity: 1; }
 }
 
 .label {
   margin: 0;
+}
+
+/* 8 soniyadan keyin: internet sekin, yuklash davom etmoqda */
+.slow {
+  max-width: 32ch;
+  font-size: var(--text-xs);
+  opacity: 0;
+  animation: slowIn var(--duration-slow, 400ms) ease 8s forwards;
+}
+
+@keyframes slowIn {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .core {
+    animation: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .ring,
+:global(:root[data-contrast="bw"]) .core {
+  animation: none;
 }

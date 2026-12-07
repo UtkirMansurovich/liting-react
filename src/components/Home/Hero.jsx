@@ -1,7 +1,8 @@
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
-import {Container} from "../../ui";
+import {Button, Container} from "../../ui";
+import {BrandMark} from "../../ui/Loader";
 import {IconArrowRight, IconChevronLeft, IconChevronRight, IconPause, IconPlay} from "../../ui/icons";
 import {BASE_URL} from "../../utills/constant";
 import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
@@ -93,7 +94,7 @@ function useMagnet() {
 export default function Hero() {
     const {t} = useTranslation();
     const lang = useLang();
-    const {data, loading: isLoading} = useFetch(`${BASE_URL}/api/blog/all/main_slider`);
+    const {data, loading: isLoading, error, retry} = useFetch(`${BASE_URL}/api/blog/all/main_slider`);
     const slides = Array.isArray(data?.object) ? data.object.filter(Boolean) : [];
     const count = slides.length;
 
@@ -246,7 +247,16 @@ export default function Hero() {
                 })}
             </div>
 
-            {isLoading && count === 0 && <div className={styles.loading} aria-hidden="true"/>}
+            {isLoading && count === 0 && (
+                <div className={styles.loading} role="status">
+                    <BrandMark tone="dark" label={t("Common.loading")} slow={t("Common.slow")}/>
+                </div>
+            )}
+            {!isLoading && error && count === 0 && (
+                <div className={styles.loading} style={{zIndex: 1}}>
+                    <Button variant="inverse" onClick={retry}>{t("Common.retry")}</Button>
+                </div>
+            )}
 
             <Container className={styles.bottom}>
                 {count > 1 && (
