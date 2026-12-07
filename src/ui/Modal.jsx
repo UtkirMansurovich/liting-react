@@ -13,7 +13,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * grayscale overlay'ning o'ziga beriladi.
  * Ochiq paytda: orqa fon aylanmaydi, Tab oyna ichida aylanadi, Escape va fonga bosish yopadi,
  * yopilganda fokus oynani ochgan elementga qaytadi.
- *   title — oyna sarlavhasi (aria-labelledby); size: "md" | "lg"
+ *   title — oyna sarlavhasi (aria-labelledby); size: "md" | "lg" | "xl"; tone="dark" — to'q navy bosh qism
  * Ixtiyoriy (berilmasa oyna oddiy ko'rinishda qoladi):
  *   icon, eyebrow, meta — «feature» bosh qism: rangli fon, ikonka plitkasi, sarlavha ustida eyebrow, ostida meta
  *   headerExtra — bosh qism ostidagi qator (masalan, tablar); footer — pastki qator (aylanmaydi)
@@ -22,7 +22,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Ochilish va yopilish animatsiyali (usePresence): yopilayotganda oyna yana EXIT_MS DOM'da qoladi,
  * oxirgi sarlavha va mazmun saqlanadi (chaqiruvchi ularni null qilsa ham bo'sh oyna ko'rinmaydi).
  */
-export function Modal({open, onClose, title, size = "lg", icon, eyebrow, meta, headerExtra, footer, contentKey, children}) {
+export function Modal({open, onClose, title, size = "lg", tone, icon, eyebrow, meta, headerExtra, footer, contentKey, children}) {
     const {t} = useTranslation();
     const titleId = useId();
     const panelRef = useRef(null);
@@ -112,9 +112,9 @@ export function Modal({open, onClose, title, size = "lg", icon, eyebrow, meta, h
     return createPortal(
         <div className={`${styles.overlay} ${closing ? styles.closing : ""}`} aria-hidden={closing || undefined}
              onMouseDown={(e) => !closing && e.target === e.currentTarget && onClose()}>
-            <div ref={panelRef} className={`${styles.panel} ${size === "md" ? styles.md : ""}`} role="dialog"
+            <div ref={panelRef} className={`${styles.panel} ${size === "md" ? styles.md : size === "xl" ? styles.xl : ""}`} role="dialog"
                  aria-modal="true" aria-labelledby={shown.title ? titleId : undefined} tabIndex={-1}
-                 data-feature={feature || undefined}>
+                 data-feature={feature || undefined} data-tone={tone}>
                 <div className={styles.top}>
                     <div className={styles.head}>
                         {shown.icon && <span className={styles.icon} aria-hidden="true">{shown.icon}</span>}

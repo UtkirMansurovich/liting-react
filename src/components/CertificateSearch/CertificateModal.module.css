@@ -1,0 +1,807 @@
+/* Sertifikat oynasi (CertificateModal.jsx): 3D sahna + ma'lumot paneli + harakatlar qatori.
+   Harakat faqat transform/opacity; o'z sikllarimiz reduced motion va oq-qora rejimda pastda o'chiriladi. */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Bosh qismdagi muhr ---------- */
+.headSeal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.headSeal .headSealRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: color-mix(in srgb, var(--color-accent-vivid) 90%, transparent);
+  filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--color-accent-vivid) 45%, transparent));
+  animation: spin 18s linear infinite, sealDrop calc(var(--duration-slow) * 2) var(--ease-spring) backwards;
+}
+
+.headSealCore {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62%;
+  height: 62%;
+  border: 2px solid color-mix(in srgb, var(--color-text-on-dark) 70%, transparent);
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+.headSealCore svg {
+  width: 55% !important;
+  height: 55% !important;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sealDrop {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(-90deg);
+  }
+}
+
+/* ---------- Joylashuv: chapda sahna, o'ngda panel (≥992px) ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    gap: var(--space-8);
+  }
+
+  /* Kattalashtirilganda qog'oz to'liq kenglikda, panel yashiriladi */
+  .layout[data-zoomed] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.layout[data-zoomed] .side {
+  display: none;
+}
+
+/* ---------- 3D sahna ---------- */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-2) var(--space-2);
+  container-type: inline-size; /* CertificatePreview o'lchamlari (cqw) shu kenglikka nisbatan */
+  perspective: 1800px;
+}
+
+/* Qog'oz orqasidagi «stol» yorug'ligi */
+.spotlight {
+  position: absolute;
+  inset: 0 6% 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-vivid) 18%, transparent),
+    color-mix(in srgb, var(--color-accent-secondary) 12%, transparent) 55%, transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.tilt {
+  --rx: 0;
+  --ry: 0;
+  --gx: 50%;
+  --gy: 30%;
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--ry) * var(--tilt-angle) * -0.9)) rotateY(calc(var(--rx) * var(--tilt-angle) * 0.9));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Konvertdan chiqqandek: pastdan burilib ko'tariladi */
+.paperRise {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rise calc(var(--duration-slow) * 2.6) var(--ease-spring) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(120px) rotateX(48deg) rotateZ(-3deg) scale(0.86);
+  }
+}
+
+.paperFrame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 50px 70px -40px color-mix(in srgb, var(--color-bg-inverse) 65%, transparent),
+    0 0 0 1px var(--color-border-subtle);
+  cursor: zoom-in;
+}
+
+.layout[data-zoomed] .paperFrame {
+  cursor: zoom-out;
+}
+
+/* Qog'ozning o'z soyasi ramkada bor */
+.paperFrame > div:first-child {
+  box-shadow: none;
+}
+
+/* Golografik himoya chizig'i: o'ng chetda kamalak, transform bilan siljiydi */
+.holo {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  bottom: 0;
+  width: 22px;
+  overflow: hidden;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.holo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-vivid) 40%, transparent),
+    color-mix(in srgb, var(--color-link-on-dark) 40%, transparent), color-mix(in srgb, var(--color-accent-secondary) 30%, transparent),
+    color-mix(in srgb, var(--color-accent-vivid) 40%, transparent), color-mix(in srgb, var(--color-link-on-dark) 40%, transparent),
+    color-mix(in srgb, var(--color-accent-secondary) 30%, transparent), color-mix(in srgb, var(--color-accent-vivid) 40%, transparent));
+  animation: holo 7s linear infinite;
+}
+
+@keyframes holo {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Yorug'lik: kursor ostida dog' (faqat egilganda) + vaqti-vaqti bilan o'tadigan qiya chiziq */
+.glare {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tilt[data-tilting] .glare {
+  background: radial-gradient(circle at var(--gx) var(--gy), color-mix(in srgb, var(--color-surface) 55%, transparent), transparent 40%);
+}
+
+.glare::after {
+  content: "";
+  position: absolute;
+  inset: -10% -50%;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--color-surface) 60%, transparent) 50%, transparent 58%);
+  transform: translateX(-70%);
+  animation: sweep 6s var(--ease-standard) 1.4s infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-70%);
+  }
+  35%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+
+/* «TASDIQLANDI» shtampi: qog'oz ko'tarilgach uriladi */
+.stamp {
+  position: absolute;
+  top: 46%;
+  right: 4%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 3px solid var(--color-success);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  color: var(--color-success);
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 0.5rem + 1.2cqw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  transform: translateZ(50px) rotate(-12deg);
+  pointer-events: none;
+  animation: stamp calc(var(--duration-slow) * 1.5) var(--ease-spring) backwards;
+  animation-delay: calc(var(--duration-slow) * 2.2);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translateZ(140px) rotate(-12deg) scale(1.9);
+  }
+}
+
+.floor {
+  width: 70%;
+  height: 26px;
+  margin-top: calc(-1 * var(--space-2));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-bg-inverse) 28%, transparent), transparent);
+}
+
+.zoomHint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+
+.zoomHint:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.zoomHint:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Konfetti: qog'oz ustidan otilib, pastga tushadi (bir marta) */
+.confetti {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-accent-vivid);
+  opacity: 0;
+  animation: confetti 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+  animation-delay: calc(var(--duration-slow) * 2.4 + var(--d));
+}
+
+.confetti i[data-c="1"] {
+  background: var(--color-accent-secondary);
+}
+
+.confetti i[data-c="2"] {
+  background: var(--color-success);
+  width: 6px;
+  height: 10px;
+}
+
+.confetti i[data-c="3"] {
+  background: var(--color-link-on-dark);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+}
+
+@keyframes confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 6), -220px) rotate(calc(var(--r) * 0.6));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--x) * 9), 260px) rotate(calc(var(--r) * 2));
+  }
+}
+
+/* ---------- Ma'lumot paneli ---------- */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .side {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.verified {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-success) 35%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
+  animation: slideIn var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--duration-slow) * 1.2);
+}
+
+.verified p {
+  margin: 0;
+}
+
+.verifiedIcon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-success);
+  color: var(--color-surface);
+}
+
+.verifiedPulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-success);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.verifiedTitle {
+  color: var(--color-success);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+
+.verifiedText {
+  margin-top: 2px !important;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.checked {
+  margin-top: var(--space-2) !important;
+  color: var(--color-text-secondary);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-variant-numeric: var(--numeric);
+  font-weight: var(--weight-semibold);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  animation: slideIn var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--duration-slow) * 1.4 + var(--i) * var(--stagger-step));
+}
+
+.factWide {
+  grid-column: 1 / -1;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+.fact dt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fact dt svg {
+  flex: none;
+  color: var(--color-accent-primary);
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--color-text-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.big {
+  font-family: var(--font-numeric);
+  font-size: var(--text-lg) !important;
+  font-variant-numeric: var(--numeric);
+}
+
+/* Muddat: boshlanish ●━━━━● tugash, chiziq chapdan to'ladi */
+.timeline {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-variant-numeric: var(--numeric);
+}
+
+.timelineEnd {
+  white-space: nowrap;
+}
+
+.timelineTrack {
+  position: relative;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+}
+
+.timelineTrack::before,
+.timelineTrack::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--color-accent-secondary);
+  z-index: 1;
+}
+
+.timelineTrack::before {
+  left: -2px;
+}
+
+.timelineTrack::after {
+  right: -2px;
+  background: var(--color-accent-vivid);
+}
+
+.timelineFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-accent-secondary), var(--color-accent-vivid));
+  transform-origin: left;
+  animation: fill calc(var(--duration-slow) * 3) var(--ease-out) backwards;
+  animation-delay: calc(var(--duration-slow) * 2);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.daysChip {
+  display: inline-flex;
+  margin-top: var(--space-2);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-on-soft);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+/* QR: kattalashtirilgan kod, ustidan skaner chizig'i o'tadi */
+.qrBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(130deg, var(--color-bg-inverse), var(--color-bg-inverse-raised));
+  color: var(--color-text-on-dark);
+  animation: slideIn var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--duration-slow) * 2);
+}
+
+.qrBlock p {
+  margin: 0;
+}
+
+.qrFrame {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.qrFrame img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  image-rendering: pixelated;
+}
+
+.qrScan {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-accent-vivid) 30%, transparent) 85%,
+    var(--color-accent-vivid));
+  animation: scan 2.4s var(--ease-standard) infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(340%);
+  }
+}
+
+.qrCorners {
+  position: absolute;
+  inset: 2px;
+  background:
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) top left / 14px 2px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) top left / 2px 14px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) top right / 14px 2px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) top right / 2px 14px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) bottom left / 14px 2px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) bottom left / 2px 14px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) bottom right / 14px 2px,
+    linear-gradient(var(--color-accent-vivid), var(--color-accent-vivid)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+
+.qrTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.qrText {
+  margin-top: 4px !important;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ---------- Harakatlar qatori (Modal footer) ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.primary {
+  position: relative;
+  overflow: hidden;
+  padding: 0 var(--space-5) 0 6px;
+  border: 0;
+  background: linear-gradient(120deg, var(--color-accent-primary), var(--color-accent-hover));
+  color: var(--color-text-on-accent);
+  box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--color-accent-primary) 80%, transparent);
+}
+
+.primary[data-state="done"] {
+  background: var(--color-success);
+}
+
+.primaryIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent-primary);
+}
+
+.primary[data-state="done"] .primaryIcon {
+  color: var(--color-success);
+  animation: pop var(--duration-slow) var(--ease-spring);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+/* Yuklanish halqasi: belgining atrofida aylanadi */
+.ring {
+  position: absolute;
+  inset: -3px;
+  border: 3px solid transparent;
+  border-top-color: var(--color-surface);
+  border-right-color: var(--color-surface);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.primary[data-state="saving"] .ring {
+  opacity: 1;
+  animation: spin 0.8s linear infinite;
+}
+
+.primary[data-state="saving"] {
+  cursor: progress;
+}
+
+.ghost {
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-heading);
+}
+
+.ghost svg {
+  color: var(--color-accent-primary);
+}
+
+.ghost[data-done] {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.ghost[data-done] svg {
+  color: var(--color-success);
+}
+
+.ghost:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .ghost:hover:not(:disabled) {
+    border-color: var(--color-accent-primary);
+    color: var(--color-accent-primary);
+  }
+
+  .primary:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.primary:active,
+.ghost:active {
+  transform: scale(var(--press-scale));
+}
+
+.primary:focus-visible,
+.ghost:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 575.98px) {
+  .primary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .ghost {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 var(--space-3);
+  }
+
+  /* Telefonda ikkilamchi tugmalar faqat ikonka + qisqa yozuv sig'adi */
+  .ghost span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Harakat o'chiq / oq-qora ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .headSealRing,
+  .holo::before,
+  .glare::after,
+  .verifiedPulse,
+  .qrScan,
+  .primary[data-state="saving"] .ring {
+    animation: none;
+  }
+
+  .confetti {
+    display: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .headSealRing,
+:global(:root[data-contrast="bw"]) .holo::before,
+:global(:root[data-contrast="bw"]) .glare::after,
+:global(:root[data-contrast="bw"]) .verifiedPulse,
+:global(:root[data-contrast="bw"]) .qrScan,
+:global(:root[data-contrast="bw"]) .primary[data-state="saving"] .ring {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .confetti,
+:global(:root[data-contrast="bw"]) .holo {
+  display: none;
+}

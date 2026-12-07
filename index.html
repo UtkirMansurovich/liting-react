@@ -31,6 +31,8 @@
     <link rel="dns-prefetch" href="https://api.liting.uz">
     <link rel="preload" href="/src/styles/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/src/styles/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Kompaniya logosi (14 KB): yuklanish ekrani tangasida darhol ko'rinsin; header ham shu faylni ishlatadi -->
+    <link rel="preload" href="/assets/images/login-logo1.png" as="image" fetchpriority="high">
     <script>
       // JS bundle yuklanishini kutmasdan: tanlangan til (+ fallback en) tarjimalari va bosh sahifada banner ma'lumoti.
       // i18next-http-backend va useFetch shu javoblarni preload keshidan oladi (fetch, same-origin credentials).
@@ -96,9 +98,16 @@
     </script>
     <!--
       Brend yuklanish ko'rsatkichi (.app-boot / .boot-*): JS kelguncha #root ichida, keyin React ham shu klasslarni
-      ishlatadi (index.jsx Boot, App.jsx PageFallback, ui/Loader.jsx BrandLoader) — CSS faqat shu yerda, animatsiya
+      ishlatadi (App.jsx PageFallback, ui/Loader.jsx BrandLoader/BrandMark) — CSS faqat shu yerda, animatsiya
       uzilmaydi. Tokenlar hali yuklanmagan bo'lishi mumkin: har bir var() da zaxira rang; color-mix() yo'q
-      (bu fayl vite-plugins/colorMixFallback'dan o'tmaydi). Logo tangasi 3D aylanadi, ikki orbitada nuqtalar.
+      (bu fayl vite-plugins/colorMixFallback'dan o'tmaydi). Logo tangasi 3D aylanadi, ikki orbitada nuqtalar. Tangada
+      kompaniyaning to'liq logosi (login-logo1.png: tomchi + UNG + «O'ZLITINEFTGAZ») — yolg'iz tomchi + UNG
+      «O'zbekneftgaz» belgisidek o'qiladi.
+      #boot (.bf-*) — saytning birinchi ochilishidagi to'liq ekran: och «aurora» fon (navy va apelsin nurlar suzadi,
+      nuqtali to'r, gilosh doiralar, vinyetka), header'dagi kabi brend bloki (tanga | ajratgich + uchqun |
+      «ÖZLITINEFTGAZ» gradientda + shakl chipi + «Ilmiy-muhandislik kompaniyasi»), yuklanish chizig'i. #root'dan
+      tashqarida, ustida turadi: sahifa birinchi marta tayyor bo'lganda (App.jsx BootDone → ui/Loader.jsx hideBoot)
+      so'nib, biroz kattalashib yo'qoladi.
     -->
     <style>
       .app-boot{display:grid;place-items:center;min-height:100vh;padding:24px}
@@ -111,8 +120,8 @@
       .boot-orbit-b{inset:12%;animation-name:boot-orbit-b;animation-duration:3.8s}
       .boot-orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--b-orange);box-shadow:0 0 14px var(--b-orange);animation:boot-dot 2.8s linear infinite}
       .boot-orbit-b i{background:var(--b-sky);box-shadow:0 0 14px var(--b-sky);animation-name:boot-dot-b;animation-duration:3.8s}
-      .boot-coin{position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#eef2f7 72%);box-shadow:0 12px 26px -12px rgba(3,14,39,.5),inset 0 0 0 1px rgba(21,40,79,.12);transform-style:preserve-3d;animation:boot-coin 2.8s cubic-bezier(.65,0,.35,1) infinite}
-      .boot-face{position:absolute;inset:22% 16%;background:linear-gradient(135deg,var(--b-navy),var(--b-orange));-webkit-mask:url(/assets/images/logo-mark.png) center/contain no-repeat;mask:url(/assets/images/logo-mark.png) center/contain no-repeat}
+      .boot-coin{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#eef2f7 72%);box-shadow:0 12px 26px -12px rgba(3,14,39,.5),inset 0 0 0 1px rgba(21,40,79,.12);transform-style:preserve-3d;animation:boot-coin 2.8s cubic-bezier(.65,0,.35,1) infinite}
+      .boot-face{position:absolute;inset:15% 13%;background:url(/assets/images/login-logo1.png) center/contain no-repeat}
       .boot-name{padding-top:.2em;margin-right:-.32em;background:linear-gradient(90deg,var(--b-text) 0 40%,var(--b-orange) 50%,var(--b-text) 60% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-size:12px;font-weight:800;letter-spacing:.32em;line-height:1.2;animation:boot-name 2.4s linear infinite}
       .boot-label{margin:0;color:var(--b-text);font-size:13px}
       .boot-slow{max-width:30ch;margin:0;color:var(--b-text);font-size:12px;opacity:0;animation:boot-slow .4s ease 8s forwards}
@@ -128,33 +137,105 @@
       @media (prefers-reduced-motion:reduce){.boot-orbit,.boot-orbit i,.boot-coin,.boot-name{animation:none}}
       :root[data-contrast="bw"] .boot-orbit,:root[data-contrast="bw"] .boot-orbit i,:root[data-contrast="bw"] .boot-coin,:root[data-contrast="bw"] .boot-name{animation:none}
       :root[data-contrast="bw"] .boot-name{background:none;color:var(--b-text)}
+
+      #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;overflow:hidden;background:#f8fafc;font-family:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+      #boot[data-leaving]{opacity:0;transform:scale(1.04);pointer-events:none}
+      #boot::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(15,23,42,.07));pointer-events:none}
+      .bf-glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none}
+      .bf-glow-a{top:-32vmax;left:-24vmax;background:radial-gradient(closest-side,rgba(21,40,79,.22),rgba(21,40,79,0));animation:bf-drift 14s ease-in-out infinite alternate}
+      .bf-glow-b{right:-26vmax;bottom:-34vmax;background:radial-gradient(closest-side,rgba(253,93,20,.2),rgba(253,93,20,0));animation:bf-drift 17s ease-in-out infinite alternate-reverse}
+      .bf-glow-c{top:20%;right:8%;width:30vmax;height:30vmax;background:radial-gradient(closest-side,rgba(0,105,160,.12),rgba(0,105,160,0));animation:bf-drift 12s ease-in-out infinite alternate}
+      .bf-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(21,40,79,.14) 1px,transparent 1.6px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse at center,#000 0,transparent 68%);mask-image:radial-gradient(ellipse at center,#000 0,transparent 68%);pointer-events:none}
+      .bf-rings{position:absolute;top:50%;left:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(21,40,79,.06) 46px 47px);-webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 60%);mask-image:radial-gradient(closest-side,#000 10%,transparent 60%);animation:bf-breathe 6s ease-in-out infinite alternate;pointer-events:none}
+      .bf{position:relative;display:grid;justify-items:center;gap:30px;color:#0f172a;text-align:center}
+      .bf-lockup{display:flex;align-items:center;gap:22px}
+      .bf .boot-stage{flex:none;width:156px;height:156px;animation:bf-float-in .9s cubic-bezier(.16,1,.3,1) both}
+      .bf .boot-coin{inset:12%}
+      .bf .boot-coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);opacity:0;animation:bf-shine 2.8s cubic-bezier(.65,0,.35,1) infinite}
+      .bf-divider{position:relative;flex:none;width:2px;height:76px;background:linear-gradient(rgba(21,40,79,0),rgba(21,40,79,.4),rgba(21,40,79,0));animation:bf-draw .7s .25s cubic-bezier(.16,1,.3,1) both}
+      .bf-divider i{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fd5d14;box-shadow:0 0 0 4px rgba(253,93,20,.18),0 0 16px #fd5d14;animation:bf-spark 2.6s ease-in-out infinite}
+      .bf-text{display:grid;justify-items:start;gap:10px;text-align:left}
+      .bf-title{display:flex;align-items:center;gap:12px}
+      .bf-mask{display:block;overflow:hidden;padding:.08em 0 .12em}
+      .bf-name{display:block;background:linear-gradient(90deg,#15284f 0 38%,#fd5d14 50%,#15284f 62% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:.01em;line-height:1.05;animation:bf-rise .9s .35s cubic-bezier(.16,1,.3,1) both,boot-name 3.2s 1.4s linear infinite}
+      .bf-form{padding:4px 9px;border:1px solid rgba(21,40,79,.22);border-radius:7px;background:rgba(21,40,79,.06);color:#15284f;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1;animation:bf-pop .55s .85s cubic-bezier(.34,1.56,.64,1) both}
+      .bf-tag{display:flex;align-items:center;gap:9px;color:#475569;font-size:12px;font-weight:600;letter-spacing:.16em;line-height:1.3;text-transform:uppercase;animation:bf-fade .6s 1s ease both}
+      .bf-tag::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fd5d14;box-shadow:0 0 0 4px rgba(253,93,20,.16)}
+      .bf-progress{display:grid;justify-items:center;gap:10px;animation:bf-fade .5s 1.15s ease both}
+      .bf-bar{position:relative;display:block;width:min(280px,70vw);height:3px;overflow:hidden;border-radius:3px;background:rgba(21,40,79,.1)}
+      .bf-bar i{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:inherit;background:linear-gradient(90deg,#15284f,#0069a0,#fd5d14);animation:bf-bar 1.5s cubic-bezier(.65,0,.35,1) infinite}
+      .bf-label{margin:0;color:#475569;font-size:13px;letter-spacing:.02em}
+      .bf .boot-slow{margin-top:-18px}
+      @keyframes bf-drift{to{transform:translate(6vmax,4vmax) scale(1.08)}}
+      @keyframes bf-breathe{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+      @keyframes bf-float-in{from{opacity:0;transform:translateY(28px) scale(.85)}}
+      @keyframes bf-shine{0%,35%{opacity:0}50%{opacity:.85}65%,100%{opacity:0}}
+      @keyframes bf-draw{from{opacity:0;transform:scaleY(0)}}
+      @keyframes bf-spark{0%,100%{transform:translateY(-26px)}50%{transform:translateY(26px)}}
+      @keyframes bf-spark-x{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+      @keyframes bf-rise{from{transform:translateY(105%)}}
+      @keyframes bf-pop{from{opacity:0;transform:scale(.6)}}
+      @keyframes bf-fade{from{opacity:0;transform:translateY(8px)}}
+      @keyframes bf-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+      @media (max-width:575.98px){.bf-lockup{flex-direction:column;gap:16px}.bf-divider{width:72px;height:2px;background:linear-gradient(90deg,rgba(21,40,79,0),rgba(21,40,79,.4),rgba(21,40,79,0));animation-name:bf-fade}.bf-divider i{animation-name:bf-spark-x}.bf-text{justify-items:center;text-align:center}.bf-tag{letter-spacing:.1em}}
+      @media (prefers-reduced-motion:reduce){#boot,#boot *,#boot::after{animation:none!important;transition:none!important}}
+      :root[data-contrast="bw"] #boot *{animation:none!important}
+      :root[data-contrast="bw"] .bf-name{background:none;color:#000}
     </style>
   </head>
   <body>
     <noscript>Saytni ko'rish uchun brauzerda JavaScript'ni yoqing. / Для работы сайта включите JavaScript.</noscript>
-    <!-- React birinchi chizishda shu ko'rsatkichni almashtiradi (createRoot #root ichini tozalaydi) -->
-    <div id="root"><div class="app-boot" role="status"><div class="boot">
-      <div class="boot-stage" aria-hidden="true">
-        <span class="boot-orbit"><i></i></span><span class="boot-orbit boot-orbit-b"><i></i></span>
-        <span class="boot-coin"><span class="boot-face"></span></span>
+    <!-- Birinchi ochilish ekrani: #root ustida, sahifa tayyor bo'lganda ui/Loader.jsx hideBoot() olib tashlaydi -->
+    <div id="boot" role="status">
+      <span class="bf-glow bf-glow-a" aria-hidden="true"></span>
+      <span class="bf-glow bf-glow-b" aria-hidden="true"></span>
+      <span class="bf-glow bf-glow-c" aria-hidden="true"></span>
+      <span class="bf-rings" aria-hidden="true"></span>
+      <span class="bf-grid" aria-hidden="true"></span>
+      <div class="bf boot">
+        <div class="bf-lockup" aria-hidden="true">
+          <div class="boot-stage">
+            <span class="boot-orbit"><i></i></span><span class="boot-orbit boot-orbit-b"><i></i></span>
+            <span class="boot-coin"><span class="boot-face"></span></span>
+          </div>
+          <span class="bf-divider"><i></i></span>
+          <div class="bf-text">
+            <span class="bf-title">
+              <span class="bf-mask"><span class="bf-name">ÖZLITINEFTGAZ</span></span>
+              <span class="bf-form" id="boot-form">АО</span>
+            </span>
+            <span class="bf-tag" id="boot-tag">Научно-инжиниринговая компания</span>
+          </div>
+        </div>
+        <div class="bf-progress">
+          <span class="bf-bar" aria-hidden="true"><i></i></span>
+          <p class="bf-label" id="boot-label">Загрузка…</p>
+        </div>
+        <p class="boot-slow" id="boot-slow" aria-hidden="true">Интернет медленный — загрузка продолжается…</p>
       </div>
-      <span class="boot-name" aria-hidden="true">ÖZLITINEFTGAZ</span>
-      <span class="boot-sr" id="boot-label">Загрузка…</span>
-      <p class="boot-slow" id="boot-slow" aria-hidden="true">Интернет медленный — загрузка продолжается…</p>
-    </div></div></div>
+    </div>
+    <div id="root"></div>
     <script>
-      // Yozuvlar manzildagi til bo'yicha (tarjimalar hali yuklanmagan); matnlar ui/Loader.jsx BOOT_TEXT bilan bir xil
+      // Yozuvlar manzildagi til bo'yicha (tarjimalar hali yuklanmagan): Common.loading, Common.slow, LoadingText.text,
+      // kompaniya shakli (components/Brand/BrandLockup.jsx FORM)
       (function () {
         var T = {
-          ru: ['Загрузка…', 'Интернет медленный — загрузка продолжается…'],
-          en: ['Loading…', 'Slow connection — still loading…'],
-          uz: ['Юкланмоқда…', 'Интернет секин — юкланиш давом этмоқда…'],
-          oz: ['Yuklanmoqda…', 'Internet sekin — yuklaniş davom etmoqda…']
+          ru: ['Загрузка…', 'Интернет медленный — загрузка продолжается…', 'Научно-инжиниринговая компания', 'АО'],
+          en: ['Loading…', 'Slow connection — still loading…', 'Scientific and engineering company', 'JSC'],
+          uz: ['Юкланмоқда…', 'Интернет секин — юкланиш давом этмоқда…', 'Илмий-муҳандислик компанияси', 'АЖ'],
+          oz: ['Yuklanmoqda…', 'Internet sekin — yuklaniş davom etmoqda…', 'Ilmiy-muhandislik kompaniyasi', 'AJ']
         };
         var m = /^\/(ru|en|uz|oz)(\/|$)/.exec(location.pathname);
         var text = T[m ? m[1] : 'ru'];
         document.getElementById('boot-label').textContent = text[0];
         document.getElementById('boot-slow').textContent = text[1];
+        document.getElementById('boot-tag').textContent = text[2];
+        document.getElementById('boot-form').textContent = text[3];
+        // Biror sabab bilan ilova ekranni olib tashlamasa ham (xato), 20 soniyadan keyin sayt ko'rinadi
+        setTimeout(function () {
+          var el = document.getElementById('boot');
+          if (el) el.parentNode.removeChild(el);
+        }, 20000);
       })();
     </script>
     <script type="module" src="/src/index.jsx"></script>

@@ -4,20 +4,24 @@ import {useTranslation} from "react-i18next";
 /*
  * Brend yuklanish ko'rsatkichi: 3D aylanadigan logo tangasi (tomchi + UNG, ostida «ÖZLITINEFTGAZ»), atrofida
  * ikki qiyshiq orbitada yuruvchi nuqtalar; 8 soniyadan keyin «internet sekin» yozuvi chiqadi (CSS kechikishi).
- * CSS index.html'da (.app-boot / .boot-*) — sayt JS'i kelguncha ham o'sha ko'rinish, keyin React ham shu
- * klasslarni ishlatadi, animatsiya uzilmaydi. Harakat kamaytirilganda va oq-qora rejimda — harakatsiz.
+ * CSS index.html'da (.app-boot / .boot-*), u yerdagi birinchi ochilish ekrani (#boot) ham shu tangadan foydalanadi. Harakat kamaytirilganda va oq-qora rejimda — harakatsiz.
  */
 
-// Tarjimalar yuklanmasdan oldin (index.jsx Boot) — index.html'dagi skript bilan bir xil matnlar
-export const BOOT_TEXT = {
-    ru: ["Загрузка…", "Интернет медленный — загрузка продолжается…"],
-    en: ["Loading…", "Slow connection — still loading…"],
-    uz: ["Юкланмоқда…", "Интернет секин — юкланиш давом этмоқда…"],
-    oz: ["Yuklanmoqda…", "Internet sekin — yuklaniş davom etmoqda…"],
-};
+/**
+ * Birinchi ochilish ekrani (index.html #boot, .bf-*): sahifa birinchi marta tayyor bo'lganda so'nib, biroz
+ * kattalashib yo'qoladi (CSS transition), keyin DOM'dan olib tashlanadi. Bir necha marta chaqirilsa ham bir marta.
+ */
+export function hideBoot() {
+    const el = document.getElementById("boot");
+    if (!el || el.dataset.leaving != null) return;
+    el.dataset.leaving = "";
+    el.removeAttribute("role");
+    el.setAttribute("aria-hidden", "true");
+    setTimeout(() => el.remove(), 600);
+}
 
 /**
- *   label/slow — yozuvlar (berilmasa — tarjima; i18n'dan oldin BOOT_TEXT bilan beriladi)
+ *   label/slow — yozuvlar (BrandLoader ularni tarjimadan beradi)
  *   tone="dark" — to'q fon ustida; size="sm" — kichikroq (bo'lim ichida)
  *   page — sahifa o'rnida (.app-boot: ekran balandligi, footer siljimaydi); aks holda oqimdagi blok
  *   showLabel — yozuv ko'rinadigan (aks holda faqat ekran o'quvchi uchun)

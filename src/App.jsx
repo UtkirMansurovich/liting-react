@@ -4,7 +4,7 @@ import {useA11yAttributes} from "./ui/useA11yAttributes";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "./context";
 import PageLayout from "./components/Layout/PageLayout";
-import {BrandLoader} from "./ui/Loader";
+import {BrandLoader, hideBoot} from "./ui/Loader";
 import {BASE_URL} from "./utills/constant";
 import {fetchJson} from "./utills/useFetch";
 import {stripLang, useUrlLang} from "./utills/locale";
@@ -41,6 +41,16 @@ const PageFallback = () => (
     </PageLayout>
 );
 
+/**
+ * Sahifa Suspense'i ichida, marshrutlar yonida: sahifa chunk'i yuklanib, birinchi marta chizilganda effekt ishlaydi
+ * (to'xtab turgan Suspense ichidagi komponentlarning effekti birinchi o'rnatishda bajarilmaydi) — shunda
+ * birinchi ochilish ekrani (#boot) yo'qoladi.
+ */
+function BootDone() {
+    useEffect(hideBoot, []);
+    return null;
+}
+
 function App() {
     const {selectContrast, selectFontSmall, selectFontBig} = useContext(AppContext);
     useA11yAttributes({selectContrast, selectFontSmall, selectFontBig});
@@ -57,6 +67,7 @@ function App() {
         <div className={!selectContrast ? "all-contrast" : undefined}>
             <Router basename={`/${urlLang}`} key={urlLang}>
                 <Suspense fallback={<PageFallback/>}>
+                    <BootDone/>
                     <Routes>
                         <Route path='/' element={<Home/>}/>
                         <Route path='/page/:catId' element={<Page/>}/>

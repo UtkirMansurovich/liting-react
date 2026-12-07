@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {AppContext} from "../../context";
 import {Button, Container, EmptyState, RichText, SkeletonArticle} from "../../ui";
-import {motionDisabled, observeOnce, richMotion, useCardTilt} from "../../ui/motion";
+import {motionDisabled, observeOnce, richMotion, smoothScrollTo, useCardTilt} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
 import {fullDate} from "../../utills/dateParts";
 import {isoDate, pick, useLang} from "../../utills/lang";
@@ -22,7 +22,7 @@ import {RelatedNews} from "./RelatedNews";
 import {PageNeighbors, SectionPills, useSectionPages} from "./SectionPages";
 import {IconShare, ShareButtons} from "./Share";
 import {
-    TEXT_SIZES, markBrand, markDocuments, markHeadings, readingBlocks, useReaderLine, useTextSize,
+    TEXT_SIZES, markBrand, markDocuments, markHeadings, markLinks, readingBlocks, useReaderLine, useTextSize,
 } from "./useReader";
 import styles from "./Article.module.css";
 
@@ -210,6 +210,7 @@ export default function Article({catId, blogId}) {
         });
         markBrand(root);
         const docs = markDocuments(root);
+        markLinks(root, {missingLabel: t("Article.fileMissing")});
         markHeadings(root);
         if (!isPost) {
             // Sahifa matni katta bo'lishi mumkin (base64 rasmlar) — DOMParser emas, tayyor DOM'dan
@@ -254,6 +255,24 @@ export default function Article({catId, blogId}) {
         if (images.length) setGallery({images, index});
     };
     const onContentClick = (e) => {
+        // Sahifa ichidagi #bo'lim: sakramasdan silliq o'tiladi (60px — ixcham header), bo'lim bir lahza yoritiladi
+        const anchor = e.target.closest?.('a[data-link="anchor"]');
+        if (anchor && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+            let id = anchor.getAttribute("href").slice(1);
+            try {
+                id = decodeURIComponent(id);
+            } catch { /* xom id */ }
+            const target = document.getElementById(id) || document.getElementsByName(id)[0];
+            if (!target) return;
+            e.preventDefault();
+            smoothScrollTo(() => target.getBoundingClientRect().top + window.scrollY - 60 - 16);
+            window.history.replaceState(window.history.state, "", `#${encodeURIComponent(id)}`);
+            delete target.dataset.flash;
+            void target.offsetWidth; // animatsiya qayta boshlansin
+            target.dataset.flash = "";
+            setTimeout(() => delete target.dataset.flash, 1800);
+            return;
+        }
         const img = e.target.closest?.("img[data-zoom]");
         if (!img) return;
         e.preventDefault();
@@ -269,7 +288,7 @@ export default function Article({catId, blogId}) {
     const ready = Boolean(full) && !isCertificate;
 
     return (
-        <article className={styles.article} data-post={isPost || undefined}>
+        <article className={styles.article} data-post={isPost || undefined} data-certificate={isCertificate || undefined}>
             <PostHero
                 crumbs={crumbs}
                 breadcrumbLabel={t("Common.breadcrumb")}
@@ -283,7 +302,7 @@ export default function Article({catId, blogId}) {
                 documents={isPost ? 0 : pageStats.docs}
                 image={image}
                 lang={lang}
-                hasCover={blog ? Boolean(image) : !notFound && !error}
+                hasCover={isCertificate || (blog ? Boolean(image) : !notFound && !error)}
             >
                 {!isPost && <SectionPills items={section.items}/>}
             </PostHero>
@@ -298,9 +317,12 @@ export default function Article({catId, blogId}) {
                     )}
 
                     <div ref={mainRef} className={styles.main}>
-                        {loading && !blog && <SkeletonArticle cover coverClassName={styles.coverSkeleton}/>}
+                        {/* Sertifikat sahifasi matnni kutmaydi: tekshirish sahnasi darhol chiqadi (muqova o'rnida 3D sertifikat) */}
+                        {isCertificate && <CertificateSearch/>}
 
-                        {!loading && error && (
+                        {loading && !blog && !isCertificate && <SkeletonArticle cover coverClassName={styles.coverSkeleton}/>}
+
+                        {!loading && error && !isCertificate && (
                             <EmptyState variant="error" title={t("Common.error")}
                                         action={<>
                                             <Button onClick={retry}>{t("Common.retry")}</Button>
@@ -308,12 +330,12 @@ export default function Article({catId, blogId}) {
                                         </>}/>
                         )}
 
-                        {notFound && (
+                        {notFound && !isCertificate && (
                             <EmptyState variant="empty" title={t("Common.notFound")} text={t("Common.notFoundText")}
                                         action={<Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
                         )}
 
-                        {blog && (
+                        {blog && !isCertificate && (
                             <>
                                 {image && (
                                     <PostCover src={image} label={t("Article.openImage")}
@@ -322,9 +344,7 @@ export default function Article({catId, blogId}) {
                                 {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}
                                 {!full
                                     ? <SkeletonArticle cover={false}/>
-                                    : isCertificate
-                                        ? <CertificateSearch/>
-                                        : (
+                                    : (
                                             <div ref={readerRef} className={styles.reader} data-line={!pageStats.empty || undefined}
                                                  style={{"--reader-scale": TEXT_SIZES[textSize]}}>
                                                 {!pageStats.empty && (

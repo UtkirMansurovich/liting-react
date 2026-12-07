@@ -21,7 +21,8 @@ async function fetchBase64(url) {
     return btoa(binary);
 }
 
-export async function downloadCertificatePdf(data, fileName) {
+/** Sertifikat PDF hujjati (jsPDF) — yuklab olish va chop etish uchun umumiy. */
+async function buildCertificatePdf(data) {
     const [regular, bold, emblem] = await Promise.all([
         fetchBase64("/fonts/DejaVuSerif.ttf"),
         fetchBase64("/fonts/DejaVuSerif-Bold.ttf"),
@@ -86,5 +87,24 @@ export async function downloadCertificatePdf(data, fileName) {
     doc.setFontSize(12);
     doc.text(formatShort(data?.date), 150, 260);
 
+    return doc;
+}
+
+export async function downloadCertificatePdf(data, fileName) {
+    const doc = await buildCertificatePdf(data);
     doc.save(fileName);
+}
+
+/**
+ * Chop etish: PDF oldindan ochilgan oynada (win — bosish paytida window.open bilan ochiladi, aks holda brauzer
+ * bloklaydi) chop etish oynasi bilan ochiladi. Oyna ochilmagan bo'lsa — yuklab olinadi.
+ */
+export async function printCertificatePdf(data, fileName, win) {
+    const doc = await buildCertificatePdf(data);
+    if (!win || win.closed) {
+        doc.save(fileName);
+        return;
+    }
+    doc.autoPrint();
+    win.location.href = doc.output("bloburl");
 }

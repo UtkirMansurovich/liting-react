@@ -46,6 +46,51 @@
   width: min(640px, 100%);
 }
 
+.xl {
+  width: min(1180px, 100%);
+}
+
+/* tone="dark": to'q navy bosh qism (sertifikat oynasi) — gilosh chiziqlari va apelsin nur */
+.panel[data-tone="dark"] .top {
+  border-bottom-color: var(--color-border-on-dark);
+  background:
+    radial-gradient(60% 140% at 0% 0%, color-mix(in srgb, var(--color-accent-vivid) 26%, transparent), transparent 60%),
+    repeating-radial-gradient(circle at 85% 120%, transparent 0 10px, color-mix(in srgb, var(--color-text-on-dark) 6%, transparent) 10px 11px),
+    linear-gradient(120deg, var(--color-bg-inverse), var(--color-bg-inverse-raised));
+}
+
+.panel[data-tone="dark"] .top::before {
+  display: none;
+}
+
+.panel[data-tone="dark"] .title {
+  color: var(--color-text-on-dark);
+}
+
+.panel[data-tone="dark"] .eyebrow {
+  color: var(--color-link-on-dark);
+}
+
+.panel[data-tone="dark"] .meta {
+  border-color: var(--color-border-on-dark);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark-muted);
+}
+
+.panel[data-tone="dark"] .close {
+  color: var(--color-text-on-dark-muted);
+}
+
+.panel[data-tone="dark"] .close:hover {
+  background: var(--color-fill-on-dark-hover);
+  color: var(--color-text-on-dark);
+}
+
+.panel[data-tone="dark"] .icon {
+  background: transparent;
+  box-shadow: none;
+}
+
 /* Bosh qism (sarlavha + ixtiyoriy headerExtra) — aylanmaydi; mazmun aylantirilganda soya oladi */
 .top {
   position: relative;

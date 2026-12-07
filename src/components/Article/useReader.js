@@ -159,6 +159,68 @@ export function markDocuments(root) {
     return count;
 }
 
+// Faqat bezak belgilari va bo'shliqdan iborat matn (🔗, 📎, •, &nbsp;) — harf yoki raqam yo'q, lekin bo'sh emas
+const isDecor = (text) => /\S/.test(text) && !/[\p{L}\p{N}]/u.test(text);
+const LINK_EMOJI = /[\u{1F517}\u{1F4CE}]/gu; // 🔗 📎
+
+/** Havola yonidagi bezak matnini (🔗) olib tashlaydi: faqat belgilardan iborat qo'shni matn tugunlari. */
+function dropDecor(link) {
+    [link.previousSibling, link.nextSibling].forEach((node) => {
+        if (node?.nodeType === Node.TEXT_NODE && isDecor(node.textContent)) node.remove();
+    });
+}
+
+/**
+ * Matn ichidagi havolalar (hujjat kartochkalaridan tashqari):
+ *   jadval katagidagi fayl havolasi → «chip» tugma (a[data-chip], fayl turi plitkasi + ↗), yonidagi 🔗 olib tashlanadi;
+ *   mailto: / tel: → data-link="mail" / "tel" (oldida belgi), boshqa saytga → data-link="external" (↗, title = domen),
+ *   sahifa ichidagi #bo'lim → data-link="anchor" (Article silliq aylantiradi).
+ * Havola qo'yilmagan, lekin 🔗 bilan yozilgan jadval kataklari («Автореферат 🔗») — span[data-missing] (xira,
+ * punktir chegara, title = missingLabel), shunda foydalanuvchi bosib ko'rmaydi. Qayta chaqirilsa natija o'zgarmaydi.
+ */
+export function markLinks(root, {missingLabel = ""} = {}) {
+    if (!root) return;
+    root.querySelectorAll("a[href]").forEach((a) => {
+        if (a.dataset.link || a.dataset.chip != null || a.closest("p[data-doc]") || a.querySelector("img")) return;
+        const href = a.getAttribute("href") || "";
+        if (a.dataset.file && a.closest("td, th") && a.textContent.trim()) {
+            a.dataset.chip = "";
+            dropDecor(a);
+            return;
+        }
+        if (/^mailto:/i.test(href)) a.dataset.link = "mail";
+        else if (/^tel:/i.test(href)) a.dataset.link = "tel";
+        else if (href.startsWith("#") && href.length > 1) a.dataset.link = "anchor";
+        else {
+            let url;
+            try {
+                url = new URL(href, window.location.href);
+            } catch {
+                return;
+            }
+            if (/^https?:$/.test(url.protocol) && url.host !== window.location.host) {
+                a.dataset.link = "external";
+                if (!a.title) a.title = url.hostname.replace(/^www\./, "");
+            }
+        }
+    });
+    root.querySelectorAll("td, th").forEach((cell) => {
+        LINK_EMOJI.lastIndex = 0;
+        if (cell.querySelector("a[href], [data-missing], img, table") || !LINK_EMOJI.test(cell.textContent)) return;
+        const text = squash(cell.textContent.replace(LINK_EMOJI, ""));
+        if (!text || text.length > 60) return;
+        const pill = document.createElement("span");
+        pill.dataset.missing = "";
+        pill.title = missingLabel;
+        pill.textContent = text;
+        const hint = document.createElement("span");
+        hint.dataset.sr = "";
+        hint.textContent = ` — ${missingLabel}`;
+        pill.append(hint);
+        cell.replaceChildren(pill);
+    });
+}
+
 /**
  * «Soxta sarlavhalar»: admin ko'pincha sarlavhani qalin abzats qilib yozadi — butun matni <strong>/<b> ichida,
  * qisqa (< 120 belgi), havolasiz abzats data-heading oladi va h3 kabi bezaladi.

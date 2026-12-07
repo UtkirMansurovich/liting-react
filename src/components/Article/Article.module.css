@@ -54,6 +54,13 @@
   }
 }
 
+/* Sertifikat sahifasi: yon panel yo'q, tekshirish sahnasi keng ustunda (matn ustuni emas) */
+.article[data-certificate] .main {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: var(--container-max);
+}
+
 /* ---------- Muqova ---------- */
 /* Yuklanish skeletidagi muqova ham sarlavha ostiga chiqib turadi (yuklangach sakramasin) */
 .coverSkeleton {
@@ -722,7 +729,7 @@
 }
 
 /* Jadval ichidagi fayl havolalari: oldida kichik varaq belgisi */
-.content :global(a[data-file]:not(p[data-doc] a))::before {
+.content :global(a[data-file]:not(p[data-doc] a):not([data-chip]))::before {
   content: "";
   display: inline-block;
   width: 0.8em;
@@ -732,6 +739,246 @@
   background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1.5 0h6L12 4.5v8A1.5 1.5 0 0 1 10.5 14h-9A1.5 1.5 0 0 1 0 12.5v-11A1.5 1.5 0 0 1 1.5 0zM7 1v4h4' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1.5 0h6L12 4.5v8A1.5 1.5 0 0 1 10.5 14h-9A1.5 1.5 0 0 1 0 12.5v-11A1.5 1.5 0 0 1 1.5 0zM7 1v4h4' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Matn ichidagi havolalar (JS: markLinks) ---------- */
+/* Oddiy havola: yumshoq apelsin tagchiziq; hover'da qalinlashadi va orqasida marker foni (ko'p qatorda ham) */
+.content :global(a[href]:not([data-chip]):not(p[data-doc] a)) {
+  border-radius: 3px;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent-vivid) 50%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .content :global(a[href]:not([data-chip]):not(p[data-doc] a)):hover {
+    background-color: color-mix(in srgb, var(--color-accent-vivid) 12%, transparent);
+    color: var(--color-link-hover);
+    text-decoration-color: var(--color-accent-vivid);
+    text-decoration-thickness: 2.5px;
+  }
+}
+
+.content :global(a[href]:not([data-chip]):not(p[data-doc] a)):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Boshqa saytga: oxirida ↗ (hover'da burchakka siljiydi) */
+.content :global(a[data-link="external"])::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.8em;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .content :global(a[data-link="external"]):hover::after {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* E-mail va telefon: oldida belgi (fayl belgisi bilan bir xil usul — mask + currentColor) */
+.content :global(a:is([data-link="mail"], [data-link="tel"]))::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  vertical-align: -0.15em;
+  background: currentColor;
+  -webkit-mask: var(--link-icon) center / contain no-repeat;
+  mask: var(--link-icon) center / contain no-repeat;
+}
+
+.content :global(a[data-link="mail"]) {
+  --link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E");
+}
+
+.content :global(a[data-link="tel"]) {
+  --link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.8 6.8l1.4-2.2 4.5 1.5V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");
+}
+
+/* Jadvaldagi fayl havolasi — «chip» tugma: chapda fayl turi plitkasi, o'ngda ↗ */
+.content :global(a[data-chip]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 3px 0.85em 3px 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.content :global(a[data-chip])::before {
+  content: attr(data-file);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 2.5em;
+  height: 28px;
+  padding: 0 0.45em;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-on-soft);
+  font-family: var(--font-numeric);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+/* Google Drive fayli (turi noma'lum) — yozuv o'rniga varaq belgisi */
+.content :global(a[data-chip][data-file="FILE"])::before {
+  content: "";
+  width: 2.5em;
+  background: var(--color-accent-on-soft);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Crect width='30' height='28' rx='14' fill='%23000' fill-opacity='.18'/%3E%3Cpath d='M10.5 7h6l4.5 4.5V19.5A1.5 1.5 0 0 1 19.5 21h-9A1.5 1.5 0 0 1 9 19.5v-11A1.5 1.5 0 0 1 10.5 7zM16 8v4h4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Crect width='30' height='28' rx='14' fill='%23000' fill-opacity='.18'/%3E%3Cpath d='M10.5 7h6l4.5 4.5V19.5A1.5 1.5 0 0 1 19.5 21h-9A1.5 1.5 0 0 1 9 19.5v-11A1.5 1.5 0 0 1 10.5 7zM16 8v4h4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.content :global(a[data-chip])::after {
+  content: "↗";
+  flex: none;
+  color: var(--color-accent-primary);
+  font-size: 0.9em;
+  transition: transform var(--duration-base) var(--ease-spring), color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .content :global(a[data-chip]):hover {
+    border-color: var(--color-accent-primary);
+    background: var(--color-accent-primary);
+    color: var(--color-text-on-accent);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .content :global(a[data-chip]):hover::before {
+    background-color: var(--color-surface);
+    color: var(--color-accent-primary);
+  }
+
+  .content :global(a[data-chip][data-file="FILE"]):hover::before {
+    background-color: var(--color-text-on-accent);
+  }
+
+  .content :global(a[data-chip]):hover::after {
+    color: var(--color-text-on-accent);
+    transform: translate(2px, -2px);
+  }
+}
+
+.content :global(a[data-chip]):active {
+  transform: scale(var(--press-scale));
+}
+
+.content :global(a[data-chip]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Fayl qo'yilmagan katak («Автореферат 🔗», havolasiz): xira, punktir chegara, uzilgan zanjir belgisi */
+.content :global([data-missing]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 36px;
+  padding: 3px 0.85em;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  vertical-align: middle;
+  cursor: help;
+}
+
+.content :global([data-missing])::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9.5 14.5 8 16a3.5 3.5 0 0 1-5-5l1.5-1.5M14.5 9.5 16 8a3.5 3.5 0 0 1 5 5l-1.5 1.5M4 4l16 16'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9.5 14.5 8 16a3.5 3.5 0 0 1-5-5l1.5-1.5M14.5 9.5 16 8a3.5 3.5 0 0 1 5 5l-1.5 1.5M4 4l16 16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.content :global([data-sr]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sahifa ichidagi havola bilan borilgan bo'lim: bir lahza yoritiladi (orqa qatlam, faqat opacity) */
+.content :global([data-flash]) {
+  position: relative;
+  isolation: isolate;
+}
+
+.content :global([data-flash])::after {
+  content: "";
+  position: absolute;
+  inset: -6px -10px;
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent-vivid) 16%, transparent);
+  animation: flash 1.8s var(--ease-standard) forwards;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content :global([data-flash])::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .content :global(a[href]:not([data-chip]):not(p[data-doc] a)) {
+  color: var(--color-text-primary);
+  text-decoration-color: currentColor;
+}
+
+:global(:root[data-contrast="bw"]) .content :global([data-flash])::after {
+  animation: none;
+  opacity: 0;
 }
 
 /* ---------- Bo'sh sahifa: «bo'lim yangilanmoqda» ---------- */

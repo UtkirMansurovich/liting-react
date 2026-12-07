@@ -10,8 +10,10 @@
 .pills {
   display: flex;
   gap: var(--space-2);
-  margin: 0;
-  padding: 2px;
+  /* overflow-x: auto tepa/pastni ham qirqadi: hover'dagi ko'tarilish (--hover-lift), soya va fokus halqasi
+     sig'ishi uchun ichki joy, joylashuv o'zgarmasin deb shuncha manfiy margin */
+  margin: -10px 0;
+  padding: 10px 2px;
   overflow-x: auto;
   list-style: none;
   scrollbar-width: none;
