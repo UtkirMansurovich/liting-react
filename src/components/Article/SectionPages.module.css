@@ -1,0 +1,314 @@
+/* Bo'lim sahifalari: sarlavha qismidagi tabletkalar (to'q fon) va sahifa oxiridagi oldingi/keyingi kartochkalar. */
+
+/* ---------- Tabletkalar qatori ---------- */
+.pillsNav {
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--space-2);
+}
+
+.pills {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 2px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  /* Chetda yana sahifalar bo'lsa — so'nadi */
+  --fade-start: 0px;
+  --fade-end: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+
+.pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pills[data-start="more"] {
+  --fade-start: 48px;
+}
+
+.pills[data-end="more"] {
+  --fade-end: 48px;
+}
+
+.pills li {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4) 0 var(--space-2);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-on-dark) 6%, transparent);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-out);
+}
+
+.pillIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text-on-dark) 9%, transparent);
+  color: var(--color-text-on-dark);
+}
+
+.pillLabel {
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    border-color: color-mix(in srgb, var(--color-text-on-dark) 40%, transparent);
+    background: var(--color-fill-on-dark-hover);
+    color: var(--color-text-on-dark);
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.pill:active {
+  transform: scale(var(--press-scale));
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-text-on-dark);
+  outline-offset: 2px;
+}
+
+/* Joriy sahifa: apelsin gradient, ikonka oq doirada */
+.pill[aria-current="page"] {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--color-accent-primary), color-mix(in srgb, var(--color-accent-vivid) 85%, var(--color-accent-primary)));
+  color: var(--color-text-on-accent);
+  box-shadow: 0 8px 22px -10px var(--color-accent-glow);
+}
+
+.pill[aria-current="page"] .pillIcon {
+  background: color-mix(in srgb, var(--color-text-on-accent) 22%, transparent);
+  color: var(--color-text-on-accent);
+}
+
+/* Kirish: tabletkalar navbat bilan */
+.pills li {
+  animation: pillIn var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger-step) * 4 + min(var(--i), 10) * 40ms);
+}
+
+@keyframes pillIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+/* ---------- Oldingi / keyingi sahifa ---------- */
+.neighbors {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .neighbors {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  --rx: 0;
+  --ry: 0;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 96px;
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-lg) * 1.25);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--color-accent-soft) 70%, transparent), transparent 60%),
+    var(--color-surface);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transform: perspective(900px) rotateX(calc(var(--ry) * var(--tilt-angle) * -1)) rotateY(calc(var(--rx) * var(--tilt-angle)));
+  transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.card[data-dir="next"] {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* Bitta kartochka bo'lsa ham «keyingi» o'ng ustunda */
+@media (min-width: 768px) {
+  .card[data-dir="next"] {
+    grid-column: 2;
+  }
+}
+
+.card[data-tilting] {
+  transition-duration: var(--duration-fast), var(--duration-base), var(--duration-base);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: color-mix(in srgb, var(--color-accent-primary) 45%, var(--color-border));
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.cardGlare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--gx) var(--gy), color-mix(in srgb, var(--color-accent-vivid) 12%, transparent), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.card[data-tilting] .cardGlare {
+  opacity: 1;
+}
+
+.cardIcon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-muted);
+  color: var(--color-accent-secondary);
+  transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+
+.card:hover .cardIcon,
+.card:focus-visible .cardIcon {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-primary);
+}
+
+.cardText {
+  position: relative;
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cardDir {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-text-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.cardArrow {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-accent-primary);
+  transition: transform var(--duration-base) var(--ease-spring), background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+}
+
+.card[data-dir="prev"] .cardArrow svg {
+  transform: scaleX(-1);
+}
+
+.card:hover .cardArrow,
+.card:focus-visible .cardArrow {
+  border-color: transparent;
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+@media (hover: hover) {
+  .card[data-dir="next"]:hover .cardArrow {
+    transform: translateX(4px);
+  }
+
+  .card[data-dir="prev"]:hover .cardArrow {
+    transform: translateX(-4px);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .cardIcon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pills li {
+    animation: none;
+  }
+}
+
+:global(:root[data-contrast="bw"]) .pills li {
+  animation: none;
+}
+
+:global(:root[data-contrast="bw"]) .pill[aria-current="page"] {
+  background: var(--color-accent-primary);
+  box-shadow: none;
+}
+
+@media print {
+  .pillsNav,
+  .neighbors {
+    display: none;
+  }
+}

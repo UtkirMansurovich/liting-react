@@ -1,6 +1,8 @@
 import {defineConfig} from "vite";
 import react from "@vitejs/plugin-react";
 import net from "node:net";
+import {fileURLToPath} from "node:url";
+import {colorMixFallback} from "./vite-plugins/colorMixFallback.mjs";
 
 // Kam o'zgaradigan kutubxonalar alohida chunk'larda: sayt kodi yangilanganda foydalanuvchi ularni
 // keshdan oladi (.htaccess: /static/* 1 yil). jsPDF faqat dinamik import qilinadi — o'z chunk'iga tushadi.
@@ -42,7 +44,9 @@ async function findFreePort(start) {
 }
 
 export default defineConfig(async ({command}) => ({
-    plugins: [react()],
+    // colorMixFallback: eski brauzerlar (Windows 7/8 dagi Chrome 109, eski Safari) uchun har color-mix() oldiga
+    // tokenlardan hisoblangan tayyor rang (vite-plugins/colorMixFallback.mjs)
+    plugins: [react(), colorMixFallback({tokensFile: fileURLToPath(new URL("./src/styles/tokens.css", import.meta.url))})],
     // Port faqat serverlar uchun qidiriladi (build'da emas). strictPort: tanlangan port band bo'lib qolsa,
     // Vite boshqa manzilga jim o'tib ketmasin.
     server: {

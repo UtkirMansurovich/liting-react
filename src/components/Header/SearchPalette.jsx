@@ -395,7 +395,7 @@ export function SearchPalette({open, onClose, items, lang}) {
         if (option.kind === "material") {
             const {item} = option;
             const image = item?.mainImage?.hashId ? BASE_URL_PHOTO + item.mainImage.hashId : null;
-            const date = formatDate(item?.publishDate);
+            const date = formatDate(item?.publishDate, lang);
             const category = pick(item?.category, "name", lang);
             return (
                 <Link key={option.key} {...common}>

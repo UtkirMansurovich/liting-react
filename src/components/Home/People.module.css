@@ -113,6 +113,9 @@
 
 .chiefLayout {
   display: grid;
+  /* Ustun hech qachon kontentdan (gorizontal aylanadigan qator, marquee) kengaymaydi — ba'zi brauzerlarda
+     sarlavha va kartochkalar ekrandan o'ngga chiqib ketardi */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-10);
 }
 
@@ -875,6 +878,9 @@
 
 .mentorLayout {
   display: grid;
+  /* Ustun hech qachon kontentdan (gorizontal aylanadigan qator, marquee) kengaymaydi — ba'zi brauzerlarda
+     sarlavha va kartochkalar ekrandan o'ngga chiqib ketardi */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
@@ -903,6 +909,7 @@
 .wall {
   --card-w: 240px;
   position: relative;
+  min-width: 0;
 }
 
 @media (max-width: 575.98px) {

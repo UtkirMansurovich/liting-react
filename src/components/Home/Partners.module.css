@@ -33,6 +33,9 @@
 
 .layout {
   display: grid;
+  /* Ustun hech qachon kontentdan (gorizontal aylanadigan qator, marquee) kengaymaydi — ba'zi brauzerlarda
+     sarlavha va kartochkalar ekrandan o'ngga chiqib ketardi */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
 }
 
@@ -92,6 +95,9 @@
 /* ---------- Sahna: fikr + orbita ---------- */
 .stage {
   display: grid;
+  /* Ustun hech qachon kontentdan (gorizontal aylanadigan qator, marquee) kengaymaydi — ba'zi brauzerlarda
+     sarlavha va kartochkalar ekrandan o'ngga chiqib ketardi */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 

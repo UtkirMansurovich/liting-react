@@ -219,9 +219,9 @@ export default function Hero() {
                                 {(slide.category || slide.publishDate) && (
                                     <p className={styles.meta}>
                                         {slide.category && <span>{pick(slide.category, "name", lang)}</span>}
-                                        {slide.category && formatDate(slide.publishDate) && <span className={styles.metaDot} aria-hidden="true"/>}
-                                        {formatDate(slide.publishDate) && (
-                                            <time dateTime={isoDate(slide.publishDate)}>{formatDate(slide.publishDate)}</time>
+                                        {slide.category && formatDate(slide.publishDate, lang) && <span className={styles.metaDot} aria-hidden="true"/>}
+                                        {formatDate(slide.publishDate, lang) && (
+                                            <time dateTime={isoDate(slide.publishDate)}>{formatDate(slide.publishDate, lang)}</time>
                                         )}
                                     </p>
                                 )}

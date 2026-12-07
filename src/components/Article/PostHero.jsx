@@ -4,9 +4,16 @@ import {useTranslation} from "react-i18next";
 import {Container} from "../../ui";
 import {IconEye} from "../../ui/icons";
 import {useInViewOnce} from "../../ui/motion";
-import {dateParts} from "../../utills/dateParts";
-import {formatDate, isoDate} from "../../utills/lang";
+import {dateParts, fullDate} from "../../utills/dateParts";
+import {isoDate} from "../../utills/lang";
 import styles from "./PostHero.module.css";
+
+const IconDocs = () => (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>
+    </svg>
+);
 
 const IconClock = () => (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"
@@ -32,8 +39,11 @@ function TitleWords({text}) {
  * Yangilik sarlavhasi (to'q «kinematik» qism): fonda shu yangilikning rasmi (xira, sekin Ken Burns),
  * perspektivadagi chizma to'ri va yorug'lik; breadcrumbs, bo'lim chipi, so'zma-so'z ko'tariladigan h1,
  * kalendar varag'i, ko'rishlar va o'qish vaqti chiplari. hasCover — pastda muqova rasm chiqib turishi uchun joy.
+ * Sahifalarda ham shu (/page/…): category — ota bo'lim, documents — matndagi hujjatlar soni, children — meta
+ * ostida (bo'lim sahifalari qatori).
  */
-export function PostHero({crumbs, breadcrumbLabel, title, category, date, views, minutes, image, lang, hasCover}) {
+export function PostHero({crumbs, breadcrumbLabel, title, category, date, views, minutes, documents, image, lang, hasCover,
+                             children}) {
     const {t} = useTranslation();
     const ref = useRef(null);
     const inView = useInViewOnce(ref);
@@ -77,11 +87,11 @@ export function PostHero({crumbs, breadcrumbLabel, title, category, date, views,
                     ? <h1 className={styles.title}><TitleWords text={title}/></h1>
                     : <div className={styles.titleSkeleton} aria-hidden="true"/>}
 
-                {(parts || views != null || minutes > 0) && (
+                {(parts || views != null || minutes > 0 || documents > 0) && (
                     <div className={styles.meta}>
                         {parts && (
                             <time className={styles.dateTile} dateTime={isoDate(date)}>
-                                <span className={styles.srOnly}>{formatDate(date)}</span>
+                                <span className={styles.srOnly}>{fullDate(date, lang)}</span>
                                 <span className={styles.day} aria-hidden="true">{parts.day}</span>
                                 <span className={styles.monthYear} aria-hidden="true">
                                     <span>{parts.month}</span>
@@ -102,8 +112,15 @@ export function PostHero({crumbs, breadcrumbLabel, title, category, date, views,
                                 {t("Article.readTime", {count: minutes})}
                             </span>
                         )}
+                        {documents > 0 && (
+                            <span className={styles.chip}>
+                                <IconDocs/>
+                                {t("Article.documents", {count: documents})}
+                            </span>
+                        )}
                     </div>
                 )}
+                {children}
             </Container>
         </header>
     );

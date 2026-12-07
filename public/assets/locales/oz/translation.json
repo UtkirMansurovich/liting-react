@@ -973,7 +973,13 @@
     "endText": "Uni hamkasblaringiz va döstlaringiz bilan ulaşing.",
     "related": "Boşqa yangiliklar",
     "allNews": "Barça yangiliklar",
-    "textSize": "Matn ölçami"
+    "textSize": "Matn ölçami",
+    "sectionPages": "Bölim sahifalari",
+    "prevPage": "Oldingi sahifa",
+    "nextPage": "Keyingi sahifa",
+    "documents": "Hujjatlar: {{count}}",
+    "updatingTitle": "Bölim yangilanmoqda",
+    "updatingText": "Materiallar tez orada şu yerda joylanadi. Hozirça bölimning boşqa sahifalarini körib çiqişingiz mumkin."
   },
   "Common": {
     "latest": "Eng sönggi",

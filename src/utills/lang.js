@@ -46,16 +46,5 @@ export function pickStatic(item, field, lang) {
     return item[`${field}_${l}`] ?? item[`${field}_ru`] ?? "";
 }
 
-/** Sana: 03.12.2026 (avvalgi sahifalardagi kabi barcha tillarda bir xil ko'rinish). */
-export function formatDate(value) {
-    if (!value) return "";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString("ru-RU", {day: "2-digit", month: "2-digit", year: "numeric"});
-}
-
-/** <time dateTime> uchun YYYY-MM-DD. */
-export function isoDate(value) {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
-}
+/** Sanalar — utills/dateParts.js (bitta joyda, tilga qarab); mavjud importlar uchun shu yerdan ham eksport. */
+export {formatDate, isoDate} from "./dateParts";

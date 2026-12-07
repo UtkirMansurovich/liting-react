@@ -19,7 +19,7 @@ export const photoUrl = (image) => (image?.hashId ? BASE_URL_PHOTO + image.hashI
  */
 export function BlogCard({item, lang, showCategory = false, headingAs = "h3", priority}) {
     const {t} = useTranslation();
-    const date = formatDate(item?.publishDate);
+    const date = formatDate(item?.publishDate, lang);
     const category = showCategory ? pick(item?.category, "name", lang) : "";
 
     return (

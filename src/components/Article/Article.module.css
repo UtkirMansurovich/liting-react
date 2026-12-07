@@ -49,7 +49,7 @@
   }
 
   /* Yangilikda panel muqovadan keyin boshlanadi (muqova sarlavha qismiga chiqib turadi) */
-  .article[data-post] .railCol {
+  .article .railCol {
     padding-top: var(--space-12);
   }
 }
@@ -57,10 +57,6 @@
 /* ---------- Muqova ---------- */
 /* Yuklanish skeletidagi muqova ham sarlavha ostiga chiqib turadi (yuklangach sakramasin) */
 .coverSkeleton {
-  margin-top: calc(-1 * var(--space-16));
-}
-
-.article[data-post] .coverSkeleton {
   margin-top: calc(-1 * var(--cover-overlap) - var(--space-10));
 }
 
@@ -80,7 +76,7 @@
   transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-base) var(--ease-standard);
 }
 
-.article[data-post] .cover {
+.article .cover {
   margin-top: calc(-1 * var(--cover-overlap) - var(--space-10));
   box-shadow: 0 18px 36px -26px color-mix(in srgb, var(--color-bg-inverse) 38%, transparent), var(--shadow-sm),
     0 0 0 1px var(--color-border-subtle);
@@ -98,7 +94,7 @@
 /* Sichqoncha ustida soya biroz chuqurlashadi */
 @media (hover: hover) {
   .cover:hover,
-  .article[data-post] .cover:hover {
+  .article .cover:hover {
     box-shadow: 0 26px 48px -28px color-mix(in srgb, var(--color-bg-inverse) 45%, transparent), var(--shadow-md),
       0 0 0 1px var(--color-border-subtle);
   }
@@ -212,6 +208,10 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
+.readerBar[hidden] {
+  display: none;
+}
+
 .dateline {
   display: inline-flex;
   flex-wrap: wrap;
@@ -239,6 +239,7 @@
 }
 
 .sizes {
+  position: relative;
   display: inline-flex;
   gap: 2px;
   margin-left: auto;
@@ -247,7 +248,23 @@
   background: var(--color-bg-muted);
 }
 
+/* Tanlangan tugma ostidagi tabletka: --index × (tugma + oraliq), spring bilan suriladi */
+.sizeThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(calc(var(--index, 0) * (34px + 2px)));
+  transition: transform var(--duration-slow) var(--ease-spring);
+  pointer-events: none;
+}
+
 .sizeButton {
+  position: relative;
   display: grid;
   place-items: center;
   width: 34px;
@@ -269,9 +286,15 @@
 }
 
 .sizeButton[aria-pressed="true"] {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
   color: var(--color-accent-primary);
+}
+
+.sizeButton span {
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.sizeButton[aria-pressed="true"] span {
+  transform: scale(1.08);
 }
 
 .sizeButton:focus {
@@ -307,11 +330,15 @@
 }
 
 .content {
-  max-width: 68ch;
   /* Qop-qora emas — ko'z kamroq charchaydi (kontrast baribir 12:1 dan yuqori) */
   color: color-mix(in srgb, var(--color-text-primary) 86%, var(--color-text-secondary));
   font-size: calc(var(--text-lg) * 1.06 * var(--reader-scale));
   line-height: 1.8;
+}
+
+/* Satr ~68 belgi faqat matn bloklarida; jadval, hujjatlar va rasmlar ustunning to'liq kengligida */
+.content :global(:is(p, ul, ol, blockquote, h2, h3, h4, h5, h6)) {
+  max-width: 68ch;
 }
 
 .content :global(p) {
@@ -389,14 +416,15 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent-vivid) 25%, transparent);
   opacity: 0;
   transform: translateY(var(--dot-y, 0));
-  transition: transform var(--duration-slow) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+  /* Uzunroq va yumshoq: ro'yxat bandlari bo'ylab sekin tushib boradi */
+  transition: transform calc(var(--duration-slow) * 1.6) var(--ease-out), opacity var(--duration-base) var(--ease-out);
 }
 
 .reader[data-reading] .trackDot {
   opacity: 1;
 }
 
-/* Maqola tugadi: kompaniya logosi bilan ajratgich */
+/* Maqola tugadi: kompaniya belgisi va nomi bilan ajratgich */
 .endMark {
   display: flex;
   align-items: center;
@@ -417,15 +445,36 @@
   background: linear-gradient(to left, transparent, var(--color-border-strong));
 }
 
-/* Kompaniyaning to'liq logosi (header'dagi bilan bir xil), o'z ranglarida */
-.endMark img {
-  display: block;
-  width: auto;
-  height: 48px;
+/* Belgi (tomchi + UNG, yumshoq gradient) va ostida nom matn bilan — header menyu kartochkasidagi kabi */
+.endBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-:global(:root[data-contrast="bw"]) .endMark img {
-  filter: grayscale(1);
+.endBrandIcon {
+  width: 46px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--color-text-heading), var(--color-accent-primary));
+  opacity: 0.55;
+  -webkit-mask: var(--mark-url) center / contain no-repeat;
+  mask: var(--mark-url) center / contain no-repeat;
+}
+
+.endBrandName {
+  color: var(--color-text-secondary);
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+:global(:root[data-contrast="bw"]) .endBrandIcon {
+  background: var(--color-text-secondary);
+  opacity: 1;
 }
 
 /* Birinchi abzatsning bosh harfi (JS data-dropcap qo'yadi) */
@@ -443,6 +492,292 @@
   font-size: 3.4em;
   font-weight: var(--weight-bold);
   line-height: 1;
+}
+
+/* ---------- Sarlavhalar: chapda gradient chiziq (h2–h4 va qalin abzats-sarlavhalar, JS data-heading) ---------- */
+.content :global(:is(h2, h3, h4, p[data-heading])) {
+  position: relative;
+  margin: 1.8em 0 0.7em;
+  padding-left: 0.9em;
+  color: var(--color-text-heading);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.content :global(h2) {
+  font-size: 1.45em;
+}
+
+.content :global(:is(h3, p[data-heading])) {
+  font-size: 1.2em;
+}
+
+.content :global(h4) {
+  font-size: 1.08em;
+}
+
+.content :global(:is(h2, h3, h4, p[data-heading]))::before {
+  content: "";
+  position: absolute;
+  top: 0.18em;
+  bottom: 0.18em;
+  left: 0;
+  width: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(to bottom, var(--color-accent-vivid), var(--color-wordmark-end));
+}
+
+.content :global(:is(h2, h3, h4, p[data-heading])):first-child {
+  margin-top: 0;
+}
+
+/* Sarlavha ichida kompaniya nomi chizig'siz */
+.content :global(:is(h2, h3, h4, p[data-heading]) [data-brand]) {
+  background: none;
+}
+
+.content :global(p[data-heading] :is(strong, b)) {
+  font-weight: inherit;
+}
+
+/* ---------- Ro'yxatlar (jadvaldan tashqari): belgili doiralar va raqamli doiralar ---------- */
+.content :global(:is(ul, ol):not(table *)) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.content :global(ol:not(table *)) {
+  counter-reset: item;
+}
+
+.content :global(:is(ul, ol):not(table *) > li) {
+  position: relative;
+  margin-bottom: 0.6em;
+  padding-left: 2.1em;
+}
+
+.content :global(ul:not(table *) > li)::before {
+  content: "";
+  position: absolute;
+  top: 0.38em;
+  left: 0.15em;
+  width: 1.1em;
+  height: 1.1em;
+  /* Belgili doira: rang tokenlardan, shakli maska (belgi doiradan kesib olingan) */
+  background: var(--color-accent-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.6 5.3a1 1 0 0 0-1.4 0L7 8.6 5.8 7.4a1 1 0 0 0-1.4 1.4l1.9 1.9a1 1 0 0 0 1.4 0l3.9-4a1 1 0 0 0 0-1.4z' fill-rule='evenodd'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm3.6 5.3a1 1 0 0 0-1.4 0L7 8.6 5.8 7.4a1 1 0 0 0-1.4 1.4l1.9 1.9a1 1 0 0 0 1.4 0l3.9-4a1 1 0 0 0 0-1.4z' fill-rule='evenodd'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.85;
+}
+
+/* Ichki ro'yxat: kichik nuqta */
+.content :global(:is(ul, ol) ul:not(table *) > li)::before {
+  top: 0.72em;
+  left: 0.55em;
+  width: 0.4em;
+  height: 0.4em;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 0.7;
+}
+
+.content :global(ol:not(table *) > li) {
+  counter-increment: item;
+}
+
+.content :global(ol:not(table *) > li)::before {
+  content: counter(item);
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-on-soft);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: 0.78em;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.content :global(:is(ul, ol):not(table *) > li)::marker {
+  content: none;
+}
+
+/* ---------- Hujjatlar: bitta fayl havolasidan iborat abzats — kartochka (JS: p[data-doc] > a[data-file]) ---------- */
+.content :global(p[data-doc]) {
+  max-width: none;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+}
+
+.content :global(p[data-doc] a[data-file]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-heading);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-out), border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Fayl turi belgisi: «PDF», «DOC»… (attr) — varaq shaklidagi plitka */
+.content :global(p[data-doc] a[data-file])::before {
+  content: attr(data-file);
+  display: grid;
+  flex: none;
+  place-items: end center;
+  width: 40px;
+  height: 46px;
+  padding-bottom: 7px;
+  border-radius: 6px 14px 6px 6px;
+  background:
+    linear-gradient(225deg, color-mix(in srgb, var(--color-text-on-accent) 45%, transparent) 0 12px, transparent 12px),
+    linear-gradient(150deg, var(--color-accent-vivid), var(--color-accent-primary));
+  color: var(--color-text-on-accent);
+  font-family: var(--font-numeric);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.content :global(p[data-doc] a:is([data-file="DOC"], [data-file="FILE"]))::before {
+  background:
+    linear-gradient(225deg, color-mix(in srgb, var(--color-text-on-accent) 45%, transparent) 0 12px, transparent 12px),
+    linear-gradient(150deg, color-mix(in srgb, var(--color-accent-secondary) 70%, var(--color-text-on-accent)), var(--color-accent-secondary));
+}
+
+/* O'ngda «ochish» strelkasi ↗ */
+.content :global(p[data-doc] a[data-file])::after {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  /* Yengil doira + strelka — bitta maska, rang tokendan */
+  background: var(--color-accent-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' opacity='.14'/%3E%3Cpath d='M14 22l8-8M15 14h7v7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' opacity='.14'/%3E%3Cpath d='M14 22l8-8M15 14h7v7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .content :global(p[data-doc] a[data-file]):hover {
+    border-color: color-mix(in srgb, var(--color-accent-primary) 45%, var(--color-border));
+    background: color-mix(in srgb, var(--color-accent-soft) 35%, var(--color-surface));
+    box-shadow: var(--shadow-md);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .content :global(p[data-doc] a[data-file]):hover::after {
+    transform: translate(2px, -2px);
+  }
+}
+
+.content :global(p[data-doc] a[data-file]):active {
+  transform: scale(var(--press-scale));
+}
+
+.content :global(p[data-doc] a[data-file]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* «Yozuv: havola» kartochkasi: yozuv sarlavha ustida kichik harflarda (JS: span[data-doc-text] > span[data-doc-label]) */
+.content :global(p[data-doc] [data-doc-text]) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.content :global(p[data-doc] [data-doc-label]) {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Jadval ichidagi fayl havolalari: oldida kichik varaq belgisi */
+.content :global(a[data-file]:not(p[data-doc] a))::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.95em;
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1.5 0h6L12 4.5v8A1.5 1.5 0 0 1 10.5 14h-9A1.5 1.5 0 0 1 0 12.5v-11A1.5 1.5 0 0 1 1.5 0zM7 1v4h4' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1.5 0h6L12 4.5v8A1.5 1.5 0 0 1 10.5 14h-9A1.5 1.5 0 0 1 0 12.5v-11A1.5 1.5 0 0 1 1.5 0zM7 1v4h4' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Bo'sh sahifa: «bo'lim yangilanmoqda» ---------- */
+.updating {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: calc(var(--radius-lg) * 1.5);
+  background:
+    radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--color-accent-soft) 80%, transparent), transparent 70%),
+    var(--color-surface);
+  text-align: center;
+}
+
+.updatingIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-primary);
+}
+
+.updatingIcon svg {
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.updatingTitle {
+  margin: 0;
+  color: var(--color-text-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.updatingText {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
 }
 
 /* Iqtibos: katta qo'shtirnoq belgisi, gradient chiziq */
@@ -582,13 +917,9 @@
   }
 
   .cover,
-  .article[data-post] .cover {
+  .article .cover {
     margin-inline: calc(-1 * var(--gutter));
     border-radius: 0;
-  }
-
-  .cover {
-    margin-top: calc(-1 * var(--space-12));
   }
 
   .lead {
@@ -599,13 +930,15 @@
 
 /* ---------- Harakat o'chiq / oq-qora ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .article[data-post] .cover,
+  .article .cover,
+  .updatingIcon svg,
   .content :global([data-appear="in"]) {
     animation: none;
   }
 }
 
-:global(:root[data-contrast="bw"]) .article[data-post] .cover,
+:global(:root[data-contrast="bw"]) .article .cover,
+:global(:root[data-contrast="bw"]) .updatingIcon svg,
 :global(:root[data-contrast="bw"]) .content :global([data-appear="in"]) {
   animation: none;
 }

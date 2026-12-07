@@ -1,7 +1,12 @@
 import {useEffect, useState} from "react";
 
-/** Matnning «o'qish bloklari»: abzats, ro'yxat bandi, iqtibos, sarlavha, jadval (ichma-ich bo'lsa — eng tashqisi). */
-const BLOCK = "p, li, blockquote, h2, h3, h4, table";
+/**
+ * Matnning «o'qish bloklari»: abzats, butun ro'yxat (bandlari alohida emas), iqtibos, sarlavha, jadval
+ * (ichma-ich bo'lsa — eng tashqisi).
+ */
+const BLOCK = "p, ul, ol, blockquote, h2, h3, h4, table";
+// Shundan qisqa abzats (bir qatorgacha: kirish jumlasi, «Talablar:») keyingi blok bilan bitta guruh bo'ladi
+const SHORT_TEXT = 90;
 
 export function readingBlocks(root) {
     if (!root) return [];
@@ -43,21 +48,203 @@ export function markBrand(root) {
     });
 }
 
+// Fayl turi havola manzilidan: kengaytma yoki Google Drive / Docs
+const FILE_KINDS = [
+    [/\.pdf$/i, "PDF"], [/\.docx?$/i, "DOC"], [/\.xlsx?$/i, "XLS"], [/\.pptx?$/i, "PPT"], [/\.(zip|rar|7z)$/i, "ZIP"],
+];
+
+function fileKind(href) {
+    let url;
+    try {
+        url = new URL(href, window.location.href);
+    } catch {
+        return null;
+    }
+    // Admin havolalarida buzilgan %-kodlar uchraydi — decodeURIComponent xato bersa, xom yo'l olinadi
+    let path = url.pathname;
+    try {
+        path = decodeURIComponent(path);
+    } catch { /* xom yo'l */ }
+    const found = FILE_KINDS.find(([re]) => re.test(path));
+    if (found) return found[1];
+    if (/(^|\.)docs\.google\.com$/.test(url.hostname)) {
+        if (path.startsWith("/spreadsheets")) return "XLS";
+        if (path.startsWith("/presentation")) return "PPT";
+        return "DOC";
+    }
+    if (/(^|\.)drive\.google\.com$/.test(url.hostname)) return "FILE";
+    return null;
+}
+
+const squash = (s) => (s || "").replace(/\s+/g, " ").trim();
+
+// «Yozuv: havola» abzatsidagi yozuvning eng uzun bo'yi («Havolaga ötiş:», «Batafsil:»)
+const MAX_LABEL = 40;
+
+/** Blok matni havoladan oldin va keyin (Range orqali — havola ichma-ich teglarda bo'lsa ham). */
+function textAround(block, link) {
+    const before = document.createRange();
+    before.setStart(block, 0);
+    before.setEndBefore(link);
+    const after = document.createRange();
+    after.setStartAfter(link);
+    after.setEnd(block, block.childNodes.length);
+    return [before.toString(), after.toString()];
+}
+
+// Hujjat bloki bo'la oladigan <div> ichida bunday elementlar bo'lmasligi kerak (faqat havola va qator tashlash)
+const NESTED_BLOCK = "p, div, table, ul, ol, li, h1, h2, h3, h4, h5, h6, blockquote, figure, img, iframe, video";
+
+/**
+ * Hujjatlar: faqat fayl havolalaridan (va <br>/bo'shliqdan) iborat abzats yoki oddiy <div> (jadval va ro'yxat
+ * ichida emas) — hujjat kartochkalari (p[data-doc] > a[data-file="PDF"]). Admin bir abzatsga bir nechta
+ * havolani <br> bilan yozgan bo'lsa yoki havola <div> ichida bo'lsa, blok har havola uchun alohida
+ * p[data-doc] ga bo'linadi — ro'yxat qanday yozilganidan qat'i nazar bir xil ko'rinadi. «Qisqa yozuv: havola»
+ * abzatsi («Havolaga ötiş: …», ≤ MAX_LABEL belgi, «:» bilan tugaydi) ham kartochka — yozuv sarlavha ustida
+ * kichik harflarda (a > span[data-doc-text] > span[data-doc-label] + havola matni). Uzun gap ichidagi va
+ * jadvaldagi fayl havolalari faqat data-file oladi (kichik belgi).
+ * Admin matnida «Moliyaviy hisobotlar», «Muhim faktlar» kabi sahifalar shunday ro'yxatlar. → kartochkalar soni.
+ * Qayta chaqirilsa (o'sha DOM) natija o'zgarmaydi.
+ */
+/** Kartochka sarlavhasi ustiga yozuv: havola ichi span[data-doc-text] ga o'raladi. */
+function addDocLabel(link, label) {
+    const text = document.createElement("span");
+    text.dataset.docText = "";
+    const caption = document.createElement("span");
+    caption.dataset.docLabel = "";
+    caption.textContent = label;
+    text.append(caption, ...link.childNodes);
+    link.append(text);
+}
+
+export function markDocuments(root) {
+    if (!root) return 0;
+    const blocks = new Set();
+    root.querySelectorAll("a[href]").forEach((a) => {
+        const kind = fileKind(a.getAttribute("href"));
+        if (!kind || !a.textContent.trim()) return;
+        a.dataset.file = kind;
+        const block = a.closest("p, div");
+        // RichText'ning o'zi (root ichidagi .prose) blok hisoblanmaydi
+        if (!block || block === root || block.parentElement === root || !root.contains(block)) return;
+        if (block.closest("table, li")) return;
+        blocks.add(block);
+    });
+    let count = 0;
+    blocks.forEach((block) => {
+        if (block.querySelector(block.tagName === "DIV" ? NESTED_BLOCK : "img, iframe, video")) return;
+        const links = [...block.querySelectorAll("a[href]")];
+        if (!links.length || links.some((link) => link.dataset.file == null)) return;
+        // Faqat harf va raqamlar solishtiriladi: <br> bo'shliq qoldirmaydi, admin havola yoniga qo'ygan bezak
+        // belgilari (🔗, 📎, •, tire, vergul) matn hisoblanmaydi — blokda havolalardan boshqa so'z bo'lmasin
+        const bare = (text) => text.replace(/[^\p{L}\p{N}]+/gu, "");
+        if (bare(block.textContent) !== bare(links.map((link) => link.textContent).join(""))) {
+            if (links.length !== 1 || block.tagName !== "P") return;
+            const [before, after] = textAround(block, links[0]);
+            const label = squash(before);
+            if (bare(after) || !label.endsWith(":") || label.length > MAX_LABEL || !bare(label)) return;
+            addDocLabel(links[0], label.slice(0, -1).trim());
+        }
+        // Blok qayta quriladi: har havola o'z p[data-doc] ida, bezak belgilari tashlab yuboriladi
+        const fragment = document.createDocumentFragment();
+        links.forEach((link) => {
+            const p = document.createElement("p");
+            p.dataset.doc = "";
+            p.append(link);
+            fragment.append(p);
+        });
+        block.replaceWith(fragment);
+        count += links.length;
+    });
+    return count;
+}
+
+/**
+ * «Soxta sarlavhalar»: admin ko'pincha sarlavhani qalin abzats qilib yozadi — butun matni <strong>/<b> ichida,
+ * qisqa (< 120 belgi), havolasiz abzats data-heading oladi va h3 kabi bezaladi.
+ */
+export function markHeadings(root) {
+    if (!root) return;
+    root.querySelectorAll("p").forEach((p) => {
+        const text = squash(p.textContent);
+        if (!text || text.length >= 120 || p.dataset.doc != null || p.closest("table, li, blockquote")) return;
+        if (p.querySelector("a, img")) return;
+        const bold = squash([...p.querySelectorAll("strong, b")]
+            .filter((el) => !el.parentElement.closest("strong, b"))
+            .map((el) => el.textContent).join(" "));
+        if (bold && bold.length >= text.length - 1) p.dataset.heading = "";
+    });
+}
+
+/**
+ * Bloklarni o'qish guruhlariga yig'adi: sarlavha va qisqa abzats o'zidan keyingi blok bilan birga
+ * («kirish jumla + ro'yxat» bitta guruh) — bitta g'ildirak aylanishida bir nechta mayda blok sakrab o'tilmasin.
+ * Har guruh: {els, items} — items — nuqta kuzatadigan qatorlar (ro'yxatda — bandlar, aks holda blokning o'zi).
+ */
+export function readingGroups(blocks) {
+    const groups = [];
+    let pending = [];
+    blocks.forEach((el, i) => {
+        pending.push(el);
+        const text = el.textContent.trim();
+        const short = /^H[2-4]$/.test(el.tagName)
+            || (el.tagName === "P" && text.length < SHORT_TEXT && !el.querySelector("img"));
+        if (short && i < blocks.length - 1) return;
+        groups.push({
+            els: pending,
+            items: pending.flatMap((block) => (/^(UL|OL)$/.test(block.tagName)
+                ? [...block.children].filter((child) => child.tagName === "LI")
+                : [block])),
+        });
+        pending = [];
+    });
+    return groups;
+}
+
+/** [top, bottom] oralig'i chiziqni o'z ichiga olgan element, bo'lmasa chiziqqa eng yaqini. */
+function pickByLine(list, rectOf, line) {
+    let best = null;
+    let bestDistance = Infinity;
+    for (const entry of list) {
+        const {top, bottom} = rectOf(entry);
+        if (top <= line && bottom >= line) return entry;
+        const distance = Math.min(Math.abs(top - line), Math.abs(bottom - line));
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            best = entry;
+        }
+    }
+    return best;
+}
+
 /**
  * O'qish chizig'i va fokus: ekranning ~42% balandligidagi «o'qish chizig'i» bo'yicha
- *   wrap'ga --rp (0…1, chap chiziq to'lishi), --dot-y (px, o'qilayotgan blok markazi) va data-reading
- *   (chiziq matn ichida bo'lsa), o'qilayotgan blokka data-active yoziladi; boshqa bloklarda data-block.
- * React state'siz, scroll'da bir kadrda bir marta. html o'zgarsa bloklar qayta yig'iladi.
+ *   wrap'ga --rp (0…1, chap chiziq to'lishi), --dot-y (px, nuqta joyi) va data-reading (chiziq matn ichida bo'lsa),
+ *   faol guruhning barcha bloklariga data-active (fokus rejimi), boshqa bloklarda data-block yoziladi.
+ * Faol guruh — chiziq ustidagi guruh, bo'shliqqa tushsa eng yaqini; nuqta guruh ichida chiziq ro'parasidagi
+ * qatorni (ro'yxat bandini) kuzatadi. React state'siz, scroll'da bir kadrda bir marta; html o'zgarsa qayta yig'iladi.
  */
 export function useReaderLine(wrapRef, contentRef, enabled, html) {
     useEffect(() => {
         const wrap = wrapRef.current;
         const root = contentRef.current;
         if (!enabled || !wrap || !root) return undefined;
-        const blocks = readingBlocks(root);
-        blocks.forEach((el) => { el.dataset.block = ""; });
+        const groups = readingGroups(readingBlocks(root));
+        groups.forEach((group) => group.els.forEach((el) => { el.dataset.block = ""; }));
+        const groupRect = (group) => ({
+            top: group.els[0].getBoundingClientRect().top,
+            bottom: group.els[group.els.length - 1].getBoundingClientRect().bottom,
+        });
+        const itemRect = (el) => el.getBoundingClientRect();
         let active = null;
         let frame = 0;
+
+        const setActive = (next) => {
+            if (next === active) return;
+            active?.els.forEach((el) => { delete el.dataset.active; });
+            next?.els.forEach((el) => { el.dataset.active = ""; });
+            active = next;
+        };
 
         const update = () => {
             frame = 0;
@@ -68,18 +255,10 @@ export function useReaderLine(wrapRef, contentRef, enabled, html) {
             if (rect.top < line && rect.bottom > line) wrap.dataset.reading = "";
             else delete wrap.dataset.reading;
 
-            let next = null;
-            for (const el of blocks) {
-                if (el.getBoundingClientRect().top <= line) next = el;
-                else break;
-            }
-            if (next !== active) {
-                if (active) delete active.dataset.active;
-                if (next) next.dataset.active = "";
-                active = next;
-            }
-            if (active) {
-                const box = active.getBoundingClientRect();
+            setActive(groups.length ? pickByLine(groups, groupRect, line) : null);
+            const item = active && pickByLine(active.items, itemRect, line);
+            if (item) {
+                const box = item.getBoundingClientRect();
                 wrap.style.setProperty("--dot-y", `${Math.round(box.top + Math.min(box.height / 2, 14) - rect.top)}px`);
             }
         };
@@ -94,7 +273,7 @@ export function useReaderLine(wrapRef, contentRef, enabled, html) {
             window.removeEventListener("resize", onScroll);
             observer?.disconnect();
             cancelAnimationFrame(frame);
-            if (active) delete active.dataset.active;
+            setActive(null);
             delete wrap.dataset.reading;
         };
     }, [wrapRef, contentRef, enabled, html]);

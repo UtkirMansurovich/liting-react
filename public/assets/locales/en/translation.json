@@ -973,7 +973,13 @@
     "endText": "Share it with your colleagues and friends.",
     "related": "More news",
     "allNews": "All news",
-    "textSize": "Text size"
+    "textSize": "Text size",
+    "sectionPages": "Section pages",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "documents": "Documents: {{count}}",
+    "updatingTitle": "This section is being updated",
+    "updatingText": "Materials will appear here soon. Meanwhile, you can browse the other pages of this section."
   },
   "Common": {
     "latest": "Latest",

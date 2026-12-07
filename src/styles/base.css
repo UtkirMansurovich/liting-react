@@ -227,3 +227,88 @@ main .app-boot {
     filter: none;
   }
 }
+
+/*
+ * Scrollbar: ingichka, strelkasiz, yumaloq; sudralgich navy (--color-accent-secondary), ustiga kelganda yoki
+ * sudralayotganda apelsin. Chromium/Safari — ::-webkit-scrollbar (Chrome 121+ standart scrollbar-color berilgan
+ * elementda webkit uslubini e'tiborsiz qoldiradi, shuning uchun standart xossalar faqat webkit'ni bilmaydigan
+ * brauzerga — Firefox'ga). Sahifa scrollbari 12px, ichkilar (modal, panel, jadval) 8px; sudralgichning
+ * shaffof chegarasi ingichka ko'rsatadi, hover'da chegara kichrayib qalinlashadi. Komponentlardagi
+ * scrollbar-width: none (karusellar, tabletkalar qatori) yashirinligicha qoladi. bw rejimida tokenlar qora.
+ */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-accent-secondary) 55%, transparent) transparent;
+  }
+
+  html {
+    scrollbar-color: color-mix(in srgb, var(--color-accent-secondary) 60%, var(--color-bg)) var(--color-bg-muted);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-accent-secondary) 45%, transparent) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 1px;
+  background: color-mix(in srgb, var(--color-accent-secondary) 75%, transparent) padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-accent-primary) padding-box;
+}
+
+/* Sahifaning o'zi: kengroq, yo'lak fonga yaqin, sudralgich navy gradient → hover'da apelsin gradient */
+html::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--color-bg-muted);
+  border-left: 1px solid var(--color-border-subtle);
+}
+
+html::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 3px solid transparent;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-accent-secondary) 70%, var(--color-bg)),
+    var(--color-accent-secondary)) padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background: linear-gradient(to bottom, var(--color-accent-vivid), var(--color-accent-primary)) padding-box;
+}
+
+html::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background: var(--color-accent-primary) padding-box;
+}
+
+/* Oq-qora rejim: aniq qora sudralgich, kulrang yo'lak (gradient va shaffoflik yo'q) */
+:root[data-contrast="bw"] ::-webkit-scrollbar-thumb,
+:root[data-contrast="bw"]::-webkit-scrollbar-thumb {
+  background: var(--color-text-primary) padding-box;
+}

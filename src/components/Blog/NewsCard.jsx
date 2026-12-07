@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {IconArrowRight, IconEye} from "../../ui/icons";
 import {useCardTilt} from "../../ui/motion";
-import {dateParts} from "../../utills/dateParts";
+import {dateParts, fullDate} from "../../utills/dateParts";
 import {formatDate, isoDate, pick} from "../../utills/lang";
 import {LOGO_SRC} from "../Header/siteInfo";
 import {blogHref, photoUrl} from "./BlogCard";
@@ -15,7 +15,7 @@ function DateTile({value, lang}) {
     if (!parts) return null;
     return (
         <time className={styles.dateTile} dateTime={isoDate(value)}>
-            <span className={styles.srOnly}>{formatDate(value)}</span>
+            <span className={styles.srOnly}>{fullDate(value, lang)}</span>
             <span className={styles.day} aria-hidden="true">{parts.day}</span>
             <span className={styles.monthYear} aria-hidden="true">{parts.month} {parts.year}</span>
         </time>
@@ -52,7 +52,7 @@ export function NewsCard({item, lang, variant = "grid", headingAs: Heading = "h2
 
             <span className={styles.body}>
                 {variant === "row" && item?.publishDate && (
-                    <time className={styles.rowDate} dateTime={isoDate(item.publishDate)}>{formatDate(item.publishDate)}</time>
+                    <time className={styles.rowDate} dateTime={isoDate(item.publishDate)}>{formatDate(item.publishDate, lang)}</time>
                 )}
                 <Heading id={titleId} className={styles.title}>{title}</Heading>
                 {showExcerpt && anons && <span className={styles.excerpt}>{anons}</span>}

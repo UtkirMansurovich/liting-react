@@ -2,6 +2,8 @@ import React, {useCallback, useContext, useId, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
 import {AppContext} from "../../context";
+import {formatDate, isoDate} from "../../utills/dateParts";
+import {useLang} from "../../utills/lang";
 import {Container, Modal} from "../../ui";
 import {IconArrowRight} from "../../ui/icons";
 import {motionDisabled, useInViewOnce} from "../../ui/motion";
@@ -40,9 +42,9 @@ const FACTS = [
 ];
 
 const TIMELINE = [
-    {key: "step1", date: "29.10.2020"},
-    {key: "step2", date: "25.08.2021"},
-    {key: "step3", date: "2021"},
+    {key: "step1", date: "2020-10-29"},
+    {key: "step2", date: "2021-08-25"},
+    {key: "step3", year: "2021"},
 ];
 
 /** Rasm kartochkasining 3D egilishi (--rx/--ry), bir kadrda bir marta. */
@@ -116,6 +118,7 @@ function Seal() {
  */
 export default function ScienceCouncil() {
     const {t} = useTranslation();
+    const lang = useLang();
     const {navParent} = useContext(AppContext);
     const [open, setOpen] = useState(false);
     const closeModal = useCallback(() => setOpen(false), []);
@@ -175,7 +178,9 @@ export default function ScienceCouncil() {
                             {TIMELINE.map((s, i) => (
                                 <li key={s.key} className={`${styles.step} ${styles.enter}`} style={{"--i": 5 + i}}>
                                     <span className={styles.stepDot} aria-hidden="true"/>
-                                    <time className={styles.stepDate}>{s.date}</time>
+                                    {s.year
+                                        ? <time className={styles.stepDate} dateTime={s.year}>{s.year}</time>
+                                        : <time className={styles.stepDate} dateTime={isoDate(s.date)}>{formatDate(s.date, lang)}</time>}
                                     <span className={styles.stepText}>{t(`StartFullWidth.${s.key}`)}</span>
                                 </li>
                             ))}

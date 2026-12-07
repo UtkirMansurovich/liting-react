@@ -353,19 +353,62 @@
   color: var(--color-text-on-dark);
 }
 
-/* Logo belgisining katta, juda xira silueti (rasm emas — maska, rang tokendan) */
-.panelCard::after {
-  content: "";
+/* Fonda: logo belgisining katta, juda xira silueti (maska, rang tokendan) va ostida kompaniya nomi —
+   nomsiz tomchi + UNG «Oʻzbekneftgaz» belgisidek ko'rinmasin. Butunlay kartochka ichida (kesilmaydi). */
+.cardMark {
   position: absolute;
-  right: -28px;
-  bottom: -18px;
+  right: var(--space-3);
+  bottom: var(--space-3);
   z-index: -1;
-  width: 170px;
-  height: 147px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.cardMarkIcon {
+  width: 132px;
+  height: 92px;
   background: var(--color-text-on-dark);
-  opacity: 0.07;
+  opacity: 0.08;
   -webkit-mask: var(--mark-url) center / contain no-repeat;
   mask: var(--mark-url) center / contain no-repeat;
+}
+
+/* Nom: xira, keng oraliqli; panel ochilganda bir marta, kartochka ustida esa yorug'lik tasmasi o'tadi */
+.cardMarkName {
+  --name-dim: color-mix(in srgb, var(--color-text-on-dark) 22%, transparent);
+  --name-lit: color-mix(in srgb, var(--color-text-on-dark) 75%, transparent);
+  color: var(--name-dim);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .cardMarkName {
+    background: linear-gradient(100deg, var(--name-dim) 0%, var(--name-dim) 40%, var(--name-lit) 50%,
+      var(--name-dim) 60%, var(--name-dim) 100%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nameSweep calc(var(--duration-reveal) * 2) var(--ease-out) calc(var(--stagger-step) * 3) backwards;
+  }
+
+  .panelCard:hover .cardMarkName {
+    background-position: 0 0;
+    transition: background-position calc(var(--duration-reveal) * 1.5) var(--ease-out);
+  }
+}
+
+@keyframes nameSweep {
+  from {
+    background-position: 0 0;
+  }
 }
 
 .cardTitle {
@@ -431,8 +474,24 @@
   background: var(--color-bg-inverse);
 }
 
-:global(:root[data-contrast="bw"]) .panelCard::after {
+:global(:root[data-contrast="bw"]) .cardMarkIcon {
   display: none;
+}
+
+:global(:root[data-contrast="bw"]) .cardMarkName {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardMarkName {
+    animation: none !important;
+  }
+
+  .panelCard:hover .cardMarkName {
+    transition: none !important;
+  }
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

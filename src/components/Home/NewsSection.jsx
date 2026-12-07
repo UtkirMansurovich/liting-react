@@ -11,7 +11,7 @@ import {useNearViewport} from "../../utills/useNearViewport";
 import {blogHref, photoUrl} from "../Blog/BlogCard";
 import {AllNewsLink} from "../Blog/AllNewsLink";
 import {blogsPath} from "../../utills/slug";
-import {dateParts} from "../../utills/dateParts";
+import {dateParts, fullDate} from "../../utills/dateParts";
 import styles from "./NewsSection.module.css";
 
 // Keng ekranda: 1 asosiy + shuncha ixcham yozuv (qolganlari «Barchasi» sahifasida)
@@ -23,7 +23,7 @@ function DateTile({value, lang, className = ""}) {
     if (!parts) return null;
     return (
         <time className={`${styles.dateTile} ${className}`} dateTime={isoDate(value)}>
-            <span className={styles.srOnly}>{formatDate(value)}</span>
+            <span className={styles.srOnly}>{fullDate(value, lang)}</span>
             <span className={styles.day} aria-hidden="true">{parts.day}</span>
             <span className={styles.monthYear} aria-hidden="true">{parts.month} {parts.year}</span>
         </time>
@@ -82,7 +82,7 @@ function FeatureCard({item, lang, feature = false}) {
 /** Ixcham qator: kichik rasm, sana, sarlavha (3 qatorgacha), ko'rishlar. */
 function CompactItem({item, lang}) {
     const image = photoUrl(item?.mainImage);
-    const date = formatDate(item?.publishDate);
+    const date = formatDate(item?.publishDate, lang);
     const titleId = useId();
     return (
         <Link to={blogHref(item, lang)} className={styles.compact} aria-labelledby={titleId}>
@@ -124,7 +124,7 @@ export default function NewsSection({id, anchor, title, lead, categoryId, tone =
     const leads = (Array.isArray(lead) ? lead : [lead]).filter(Boolean);
     const [first, ...rest] = list;
     const compact = rest.slice(0, COMPACT_COUNT);
-    const latest = first && formatDate(first.publishDate);
+    const latest = first && formatDate(first.publishDate, lang);
 
     return (
         <Section id={anchor} tone={tone} className={styles.section} aria-labelledby={id}>

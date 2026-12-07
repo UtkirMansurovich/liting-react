@@ -25,7 +25,7 @@ function CountUp({value, run}) {
  * ≥992px o'ngda oxirgi 3 yozuv rasmlaridan 3D «to'plam» (kursorga egiladi, hover'da yoyiladi).
  *   images — [{src, alt}] (0–3 ta); total, pageCount — API'dan; latest — eng so'nggi sana.
  */
-export function BlogHero({crumbs, title, total, pageCount, latest, images = [], breadcrumbLabel}) {
+export function BlogHero({crumbs, title, total, pageCount, latest, images = [], breadcrumbLabel, lang}) {
     const {t} = useTranslation();
     const ref = useRef(null);
     const inView = useInViewOnce(ref);
@@ -80,7 +80,7 @@ export function BlogHero({crumbs, title, total, pageCount, latest, images = [], 
                         {latest && (
                             <div className={styles.stat}>
                                 <dt>{t("BlogList.latest")}</dt>
-                                <dd><time dateTime={isoDate(latest)} className={styles.date}>{formatDate(latest)}</time></dd>
+                                <dd><time dateTime={isoDate(latest)} className={styles.date}>{formatDate(latest, lang)}</time></dd>
                             </div>
                         )}
                     </dl>

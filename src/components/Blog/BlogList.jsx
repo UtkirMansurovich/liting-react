@@ -167,7 +167,7 @@ export default function BlogList({catId}) {
         <>
             <BlogHero crumbs={crumbs} title={title || (error ? t("Common.notFound") : "")}
                       breadcrumbLabel={t("Common.breadcrumb")} total={total} pageCount={pageCount}
-                      latest={latestItems[0]?.publishDate} images={heroImages}/>
+                      latest={latestItems[0]?.publishDate} images={heroImages} lang={lang}/>
 
             <Container className={styles.body}>
                 <div ref={topRef} className={styles.anchor}/>

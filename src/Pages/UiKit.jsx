@@ -2,6 +2,7 @@ import React, {useContext, useEffect, useState} from "react";
 import {AppContext} from "../context";
 import {BASE_URL, BASE_URL_PHOTO} from "../utills/constant";
 import {useFetch} from "../utills/useFetch";
+import {formatDate} from "../utills/dateParts";
 import {toNewLatin, fixUzbekWords} from "../utills/newLatin";
 import {Badge, Button, Card, Container, Grid, Section, SectionHeading} from "../ui";
 import styles from "./UiKit.module.css";
@@ -197,7 +198,7 @@ const UiKit = () => {
                             to={`/blogs/${item.category?.id}/${item.id}`}
                             image={item.mainImage?.hashId ? BASE_URL_PHOTO + item.mainImage.hashId : undefined}
                             meta={<>
-                                <Badge>{new Date(item.publishDate).toLocaleDateString("ru-RU")}</Badge>
+                                <Badge>{formatDate(item.publishDate, lang)}</Badge>
                                 <span>{pick(item.category, "name", lang)}</span>
                             </>}
                             title={pick(item, "title", lang)}
