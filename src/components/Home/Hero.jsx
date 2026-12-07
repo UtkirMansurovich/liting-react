@@ -8,6 +8,7 @@ import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {motionDisabled, smoothScrollTo} from "../../ui/motion";
 import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {blogsPath} from "../../utills/slug";
 import styles from "./Hero.module.css";
 
 const INTERVAL = 8000;
@@ -227,13 +228,13 @@ export default function Hero() {
                                 <h2 className={styles.title}><TitleWords text={pick(slide, "title", lang)}/></h2>
                                 {pick(slide, "anons", lang) && <p className={styles.text}>{pick(slide, "anons", lang)}</p>}
                                 <div className={styles.actions}>
-                                    <Link to={blogHref(slide)} className={`${styles.cta} ${styles.ctaPrimary}`} {...magnet}>
+                                    <Link to={blogHref(slide, lang)} className={`${styles.cta} ${styles.ctaPrimary}`} {...magnet}>
                                         <span className={styles.ctaShine} aria-hidden="true"/>
                                         <span className={styles.ctaLabel}>{t("BlogPageCom.readMore")}</span>
                                         <span className={styles.ctaIcon} aria-hidden="true"><IconArrowRight size={18}/></span>
                                     </Link>
                                     {slide.category?.id && (
-                                        <Link to={`/blogs/${slide.category.id}`} className={`${styles.cta} ${styles.ctaGlass}`} {...magnet}>
+                                        <Link to={blogsPath(slide.category, lang)} className={`${styles.cta} ${styles.ctaGlass}`} {...magnet}>
                                             <IconNews/>
                                             <span className={styles.ctaLabel}>{pick(slide.category, "name", lang)}</span>
                                         </Link>

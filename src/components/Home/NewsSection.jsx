@@ -9,6 +9,7 @@ import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
 import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {blogsPath} from "../../utills/slug";
 import styles from "./NewsSection.module.css";
 
 // Keng ekranda: 1 asosiy + shuncha ixcham yozuv (qolganlari «Barchasi» sahifasida)
@@ -66,7 +67,7 @@ function FeatureCard({item, lang, feature = false}) {
 
     // Butun kartochka — bitta havola (nomi faqat sarlavha); ichki qatlamlar translateZ bilan «suzadi»
     return (
-        <Link to={blogHref(item)} className={styles.feature} data-variant={feature ? "feature" : "tile"}
+        <Link to={blogHref(item, lang)} className={styles.feature} data-variant={feature ? "feature" : "tile"}
               aria-labelledby={titleId} {...tilt}>
             <div className={styles.media}>
                 {image && <img src={image} alt="" width="1200" height="800" loading="lazy" decoding="async"/>}
@@ -96,7 +97,7 @@ function CompactItem({item, lang}) {
     const date = formatDate(item?.publishDate);
     const titleId = useId();
     return (
-        <Link to={blogHref(item)} className={styles.compact} aria-labelledby={titleId}>
+        <Link to={blogHref(item, lang)} className={styles.compact} aria-labelledby={titleId}>
             <div className={styles.thumb}>
                 {image && <img src={image} alt="" width="224" height="168" loading="lazy" decoding="async"/>}
             </div>
@@ -169,7 +170,7 @@ export default function NewsSection({id, anchor, title, lead, categoryId, tone =
                 )}
                 title={<span id={id}>{title}</span>}
                 lead={leads[0]}
-                action={categoryId && <AllLink to={`/blogs/${categoryId}`} label={t("Common.all")} items={list}/>}
+                action={categoryId && <AllLink to={blogsPath(list[0]?.category ?? categoryId, lang)} label={t("Common.all")} items={list}/>}
             />
             {leads.slice(1).map((text) => <p key={text} className={styles.extra}>{text}</p>)}
             <div ref={rowRef}>

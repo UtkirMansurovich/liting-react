@@ -1,12 +1,15 @@
-import React, {useEffect, useRef, useState} from "react";
+import React, {useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Modal, RichText, Section, SkeletonArticle} from "../../ui";
-import {IconArrowRight, IconPlay} from "../../ui/icons";
-import {richMotion, useCardTilt, useInViewOnce} from "../../ui/motion";
+import {Modal, Section, SkeletonArticle} from "../../ui";
+import {IconArrowRight, IconChevronLeft, IconChevronRight, IconPlay} from "../../ui/icons";
+import {motionDisabled, richMotion, useCardTilt, useInViewOnce} from "../../ui/motion";
+import {prepareHtmlCached} from "../../ui/prepareHtml";
 import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import bgImage from "../../images/training.jpg";
+import TrainingProgram from "./TrainingProgram";
+import {parseProgram, programCount} from "./trainingParse";
 import styles from "./Training.module.css";
 
 const CENTER = "NEFTGAZ MALAKA";
@@ -92,15 +95,47 @@ function ProgramCard({program, index, onOpen}) {
     );
 }
 
-/** Modal ichidagi dasturlar tablari: ←/→ Home/End, gorizontal aylantiriladi. */
-function ProgramTabs({current, onChange, panelId}) {
+/**
+ * Modal ichidagi dasturlar tablari: ←/→ Home/End; qator gorizontal aylanadi (scroll paneli yashirin),
+ * chetlarda xiralashish va ‹ › tugmalari faqat o'sha tomonda yana tab bo'lsa ko'rinadi. counts — tabdagi son.
+ */
+function ProgramTabs({current, onChange, panelId, counts}) {
     const {t} = useTranslation();
     const refs = useRef([]);
+    const rowRef = useRef(null);
+    const [edges, setEdges] = useState({start: false, end: false});
     const index = Math.max(0, PROGRAMS.findIndex((p) => p.id === current));
 
     useEffect(() => {
-        refs.current[index]?.scrollIntoView?.({block: "nearest", inline: "nearest"});
+        const row = rowRef.current;
+        if (!row) return undefined;
+        const update = () => {
+            const max = row.scrollWidth - row.clientWidth;
+            const next = {start: row.scrollLeft > 2, end: row.scrollLeft < max - 2};
+            setEdges((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
+        };
+        update();
+        row.addEventListener("scroll", update, {passive: true});
+        const ro = typeof ResizeObserver === "function" ? new ResizeObserver(update) : null;
+        ro?.observe(row);
+        return () => {
+            row.removeEventListener("scroll", update);
+            ro?.disconnect();
+        };
+    }, []);
+
+    useEffect(() => {
+        const row = rowRef.current;
+        const tab = refs.current[index];
+        if (!row || !tab) return;
+        const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+        row.scrollTo({left, behavior: motionDisabled() ? "auto" : "smooth"});
     }, [index]);
+
+    const scrollBy = (dir) => {
+        const row = rowRef.current;
+        if (row) row.scrollBy({left: dir * row.clientWidth * 0.7, behavior: motionDisabled() ? "auto" : "smooth"});
+    };
 
     const onKeyDown = (e) => {
         const last = PROGRAMS.length - 1;
@@ -113,15 +148,23 @@ function ProgramTabs({current, onChange, panelId}) {
     };
 
     return (
-        <div className={styles.tabs} role="tablist" aria-label={t("Training.Training")} onKeyDown={onKeyDown}>
-            {PROGRAMS.map((p, i) => (
-                <button key={p.id} ref={(el) => { refs.current[i] = el; }} type="button" role="tab"
-                        className={styles.tab} aria-selected={i === index} aria-controls={panelId}
-                        tabIndex={i === index ? 0 : -1} onClick={() => onChange(p.id)}>
-                    <span className={styles.tabNum} aria-hidden="true">{pad2(i + 1)}</span>
-                    {t(p.title)}
-                </button>
-            ))}
+        <div className={styles.tabsWrap} data-start={edges.start || undefined} data-end={edges.end || undefined}>
+            <button type="button" className={styles.tabsArrow} data-side="start" tabIndex={-1} aria-hidden="true"
+                    onClick={() => scrollBy(-1)}><IconChevronLeft size={16}/></button>
+            <div ref={rowRef} className={styles.tabs} role="tablist" aria-label={t("Training.Training")}
+                 onKeyDown={onKeyDown}>
+                {PROGRAMS.map((p, i) => (
+                    <button key={p.id} ref={(el) => { refs.current[i] = el; }} type="button" role="tab"
+                            className={styles.tab} aria-selected={i === index} aria-controls={panelId}
+                            tabIndex={i === index ? 0 : -1} onClick={() => onChange(p.id)}>
+                        <span className={styles.tabNum} aria-hidden="true">{pad2(i + 1)}</span>
+                        {t(p.title)}
+                        {counts?.[p.id] != null && <span className={styles.tabCount}>{counts[p.id]}</span>}
+                    </button>
+                ))}
+            </div>
+            <button type="button" className={styles.tabsArrow} data-side="end" tabIndex={-1} aria-hidden="true"
+                    onClick={() => scrollBy(1)}><IconChevronRight size={16}/></button>
         </div>
     );
 }
@@ -156,6 +199,13 @@ export default function Training() {
     const program = PROGRAMS[programIndex];
     const entry = Array.isArray(training) ? training.find((item) => item?.id === openId) : null;
     const ProgramIcon = program?.Icon;
+    // Tablardagi son (o'qituvchilar, yo'nalishlar, fayllar) — matnlar yuklangach
+    const counts = useMemo(() => {
+        if (!Array.isArray(training)) return null;
+        return Object.fromEntries(training.map((item) => [
+            item?.id, programCount(parseProgram(prepareHtmlCached(pick(item, "text", lang)))),
+        ]));
+    }, [training, lang]);
 
     return (
         <Section id="training" tone="inverse" className={styles.section}
@@ -212,10 +262,10 @@ export default function Training() {
                    icon={ProgramIcon && <ProgramIcon size={22}/>}
                    eyebrow={CENTER}
                    meta={program && `${t("Training.program")} ${pad2(programIndex + 1)} / ${pad2(PROGRAMS.length)}`}
-                   headerExtra={program && <ProgramTabs current={openId} onChange={setOpenId} panelId={panelId}/>}>
+                   headerExtra={program && <ProgramTabs current={openId} onChange={setOpenId} panelId={panelId} counts={counts}/>}>
                 <div id={panelId} role="tabpanel">
                     {entry
-                        ? <RichText html={pick(entry, "text", lang)}/>
+                        ? <TrainingProgram key={openId} html={pick(entry, "text", lang)} lang={lang}/>
                         : error
                             ? <p className={styles.empty} role="status">{t("Common.error")}</p>
                             : <SkeletonArticle cover={false}/>}

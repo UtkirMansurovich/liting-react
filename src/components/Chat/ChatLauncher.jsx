@@ -14,16 +14,24 @@ const TEASER_KEY = "chatTeaserSeen";
 const FALLBACK_KEY = "chatFallback";
 const TEASER_DELAY = 8000;
 const TEASER_HIDE = 15000;
-const OPEN_TIMEOUT = 5000;
+const LOAD_TIMEOUT = 15000; // skript yuklana boshlagandan (yoki bosilgandan) beri chat chiqishini kutish
+const CLICK_GRACE = 6000; // skript ancha oldin yuklangan bo'lsa ham bosilgandan keyin shuncha kutiladi
+const RESEND_EVERY = 2000; // ochish buyrug'ini takrorlash oralig'i (birinchisi auth tugamasdan kelgan bo'lishi mumkin)
 
 /*
- * Chat — MomentCRM/Pavior vidjeti (index.html'da load + idle'dan keyin ulanadi). Uning oynasi boshqa domendagi
+ * Chat — MomentCRM/Pavior vidjeti (index.html'da load + idle'dan keyin ulanadi; tugmaga sichqoncha/fokus kelsa yoki
+ * panel ochilsa — darhol, window.__loadThirdParty). Uning oynasi boshqa domendagi
  * iframe: ichini sayt bezay olmaydi. Shuning uchun ularning dumaloq tugmasi yashiriladi (<html data-chat="custom">;
  * bosishlarni #moment-bubble-frame emas, uning ota div'i ushlaydi — u bizning tugma ustida turib chatni o'zi ochardi), o'rniga bizning tugma va «bog'lanish markazi» paneli; «Operator bilan chat» kartochkasi
  * Pavior('open') chaqiradi, «Ortga»/✕ — Pavior('close') (ikkalasi brauzerda tekshirilgan; oyna display: none/block
- * bilan almashadi, 400×550, bottom 100px). Buyruqlar hujjatlashtirilmagan: chat oynasi (#moment-chat-frame) OPEN_TIMEOUT ichida
- * ko'rinmasa — zaxira rejim: bizning tugma yo'qoladi, Pavior'ning o'z tugmasi qaytadi (sessiya davomida eslab qolinadi).
+ * bilan almashadi, 400×550, bottom 100px). Chat tayyor bo'lguncha (#moment-chat-frame hali yo'q yoki ko'rinmagan)
+ * panel ochiq qoladi, kartochka «yuklanmoqda» holatida. LOAD_TIMEOUT ichida chiqmasa: Pavior umuman yuklanmagan
+ * bo'lsa (oyna elementi yo'q — tarmoq, reklama bloklovchi) — kartochkada xato va «qayta urinish», tugma qoladi;
+ * yuklangan, lekin 'open' ishlamagan bo'lsa — zaxira rejim: bizning tugma yo'qoladi, Pavior'ning o'z tugmasi qaytadi
+ * (sessiya davomida eslab qolinadi).
  */
+const loadPavior = () => window.__loadThirdParty?.();
+const chatFrameExists = () => Boolean(document.getElementById("moment-chat-frame"));
 const pavior = (...args) => {
     const fn = window.Pavior || window.MomentCRM;
     if (typeof fn !== "function") return false;
@@ -40,7 +48,9 @@ function chatVisible() {
     if (rect.bottom <= 0 || rect.right <= 0 || rect.top >= window.innerHeight || rect.left >= window.innerWidth) return false;
     for (let el = frame; el && el !== document.body; el = el.parentElement) {
         const cs = getComputedStyle(el);
-        if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) < 0.05) return false;
+        if (cs.display === "none" || cs.visibility === "hidden") return false;
+        // Oynaning o'z shaffofligi hisobga olinmaydi: bizning ochilish animatsiyasi (chatFrameIn) uni 0 dan boshlaydi
+        if (el !== frame && Number(cs.opacity) < 0.05) return false;
     }
     return true;
 }
@@ -60,8 +70,16 @@ const writeFlag = (storage, key) => {
     }
 };
 
-/** «ÖZ» belgisi (rasmiy alohida logo fayli yo'q; tomchi — «Özbekneftgaz» guruhi belgisi). */
-const Monogram = () => <span className={styles.monogram} aria-hidden="true">ÖZ</span>;
+/** Chat belgisi: xabar pufakchasi, ichida «yozmoqda» kabi vaqti-vaqti bilan to'lqinlanuvchi uchta nuqta (tilga bog'liq emas). */
+const ChatGlyph = () => (
+    <svg className={styles.glyph} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path className={styles.glyphBubble}
+              d="M16 4C9.1 4 3.5 8.8 3.5 14.7c0 3.3 1.7 6.2 4.4 8.2L6.8 28l5.7-3c1.1.3 2.3.4 3.5.4 6.9 0 12.5-4.8 12.5-10.7S22.9 4 16 4Z"/>
+        {[10.6, 16, 21.4].map((cx, i) => (
+            <circle key={cx} className={styles.glyphDot} cx={cx} cy="14.8" r="1.9" style={{"--d": i}}/>
+        ))}
+    </svg>
+);
 
 /**
  * Chat oynasi ustidagi «Ortga / ✕» paneli joyi: oyna tepasidan yuqorida. Telefonda Pavior oynani to'liq ekran qiladi
@@ -75,7 +93,10 @@ function barPosition() {
     if (frame.style.height === "100%") return {full: true};
     const r = frame.getBoundingClientRect();
     if (r.width < 80 || r.top < 60) return null;
-    return {right: Math.round(window.innerWidth - r.right), bottom: Math.round(window.innerHeight - r.top + 8), width: Math.round(r.width)};
+    // position: fixed right/bottom scroll panelisiz viewportdan hisoblanadi — innerWidth unga scroll panelni ham qo'shadi
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    return {right: Math.round(vw - r.right), bottom: Math.round(vh - r.top + 8), width: Math.round(r.width)};
 }
 
 const sameBar = (a, b) => (!a && !b) || (a && b && a.full === b.full && a.right === b.right && a.bottom === b.bottom
@@ -109,6 +130,8 @@ export default function ChatLauncher() {
     const [teaser, setTeaser] = useState(false);
     const [typing, setTyping] = useState(true);
     const [bar, setBar] = useState(null); // chat oynasi ustidagi panel joyi
+    const [status, setStatus] = useState("idle"); // «Operator bilan chat»: idle | loading | error
+    const [ready, setReady] = useState(chatFrameExists); // Pavior oynasi yaratilgan (chat ochishga tayyor)
     const open = useOpenNow(panel || teaser);
     const {mounted, closing} = usePresence(panel);
     const launcherRef = useRef(null);
@@ -179,6 +202,12 @@ export default function ChatLauncher() {
 
     const closePanel = useCallback((restoreFocus = true) => {
         setPanel(false);
+        // yuklanish kutilayotgan bo'lsa — bekor (chat keyin kutilmaganda ochilib qolmasin)
+        if (pollRef.current) {
+            window.clearInterval(pollRef.current);
+            pollRef.current = 0;
+        }
+        setStatus((v) => (v === "loading" ? "idle" : v));
         if (restoreFocus) launcherRef.current?.focus();
     }, []);
 
@@ -200,6 +229,16 @@ export default function ChatLauncher() {
         };
     }, [panel, closePanel]);
 
+    // Panel ochiq turganda Pavior tayyorligini kuzatish («Ulanmoqda…» → oddiy izoh)
+    useEffect(() => {
+        if (!panel || ready) return undefined;
+        loadPavior();
+        const id = window.setInterval(() => {
+            if (chatFrameExists()) setReady(true);
+        }, 400);
+        return () => window.clearInterval(id);
+    }, [panel, ready]);
+
     const enterFallback = useCallback(() => {
         stopPoll();
         writeFlag("sessionStorage", FALLBACK_KEY);
@@ -209,34 +248,54 @@ export default function ChatLauncher() {
         setFallback(true);
     }, []);
 
-    const openChat = useCallback(() => {
-        setPanel(false);
-        setChat(true);
+    /** Ochiq chat oynasini kuzatish: «Ortga/✕» paneli joyi; oyna boshqa yo'l bilan yopilsa — holatni qaytarish. */
+    const watchChat = useCallback(() => {
         stopPoll();
-        const started = Date.now();
-        let sent = pavior("open");
-        let confirmed = false;
         pollRef.current = window.setInterval(() => {
-            // Pavior skripti hali yuklanmagan bo'lishi mumkin (idle'da ulanadi) — kelguncha qayta urinamiz
-            if (!sent) sent = pavior("open");
-            const visible = chatVisible();
-            if (visible) setBar((prev) => {
-                const next = barPosition();
-                return sameBar(prev, next) ? prev : next;
-            });
-            if (!confirmed) {
-                if (visible) confirmed = true;
-                else if (Date.now() - started > OPEN_TIMEOUT) enterFallback();
-                return;
-            }
-            // Oyna boshqa yo'l bilan yopilsa — tugma holatini qaytaramiz
-            if (!visible) {
+            if (!chatVisible()) {
                 stopPoll();
                 setChat(false);
                 setBar(null);
+                return;
             }
+            setBar((prev) => {
+                const next = barPosition();
+                return sameBar(prev, next) ? prev : next;
+            });
         }, 250);
-    }, [enterFallback]);
+    }, []);
+
+    /**
+     * «Operator bilan chat»: Pavior tayyor bo'lmasa — yuklaydi va panel ochiq holda kutadi («yuklanmoqda»);
+     * oyna ko'ringach panel yopilib, chat rejimiga o'tadi.
+     */
+    const openChat = useCallback(() => {
+        stopPoll();
+        loadPavior();
+        setStatus("loading");
+        const clicked = Date.now();
+        let lastSent = 0;
+        pollRef.current = window.setInterval(() => {
+            const now = Date.now();
+            const exists = chatFrameExists();
+            if (exists) setReady(true);
+            if (chatVisible()) {
+                setStatus("idle");
+                setPanel(false);
+                setChat(true);
+                watchChat();
+                return;
+            }
+            // Buyruq oyna yaratilgach yuboriladi va javob bo'lmasa takrorlanadi
+            if (exists && now - lastSent > RESEND_EVERY && pavior("open")) lastSent = now;
+            // Kutish skript yuklana boshlagandan hisoblanadi, lekin bosilgandan kamida CLICK_GRACE beriladi
+            const deadline = Math.max((window.__chatLoadStarted ?? clicked) + LOAD_TIMEOUT, clicked + CLICK_GRACE);
+            if (now <= deadline) return;
+            stopPoll();
+            if (exists) enterFallback();
+            else setStatus("error");
+        }, 250);
+    }, [enterFallback, watchChat]);
 
     const closeChat = useCallback(() => {
         stopPoll();
@@ -254,7 +313,8 @@ export default function ChatLauncher() {
     const onLauncher = () => {
         dismissTeaser();
         if (chat) closeChat();
-        else setPanel((v) => !v);
+        else if (panel) closePanel(false);
+        else setPanel(true);
     };
 
     if (fallback) return null;
@@ -270,7 +330,7 @@ export default function ChatLauncher() {
                         dismissTeaser();
                         setPanel(true);
                     }}>
-                        <span className={styles.teaserMark} aria-hidden="true"><Monogram/></span>
+                        <span className={styles.teaserMark} aria-hidden="true"><ChatGlyph/></span>
                         {typing
                             ? <span className={styles.typing} aria-hidden="true"><span/><span/><span/></span>
                             : <span className={styles.teaserText}>{t("Chat.teaser")}</span>}
@@ -288,7 +348,7 @@ export default function ChatLauncher() {
                     <span className={styles.panelGlow} aria-hidden="true"/>
                     <header className={styles.head}>
                         <span className={styles.avatar}>
-                            <Monogram/>
+                            <ChatGlyph/>
                             <span className={styles.avatarDot} data-open={open || undefined} aria-hidden="true"/>
                         </span>
                         <div className={styles.headText}>
@@ -309,14 +369,25 @@ export default function ChatLauncher() {
                     <ul className={styles.actions}>
                         <li style={{"--i": 0}}>
                             <button type="button" className={styles.action} data-primary="" data-action=""
-                                    onClick={openChat}>
-                                <span className={styles.actionIcon}><IconChat/></span>
+                                    data-status={status} onClick={status === "loading" ? undefined : openChat}
+                                    aria-busy={status === "loading" || undefined}>
+                                <span className={styles.actionIcon}>
+                                    {status === "loading" ? <span className={styles.spinner} aria-hidden="true"/> : <IconChat/>}
+                                </span>
                                 <span className={styles.actionText}>
                                     <strong>{t("Chat.operator")}</strong>
-                                    <span>{t("Chat.operatorHint")}</span>
+                                    <span>
+                                        {status === "loading" ? t("Chat.loading")
+                                            : status === "error" ? t("Chat.retry")
+                                                : ready ? t("Chat.operatorHint") : t("Chat.connecting")}
+                                    </span>
                                 </span>
                                 <span className={styles.actionGo} aria-hidden="true"><IconArrowRight size={14}/></span>
                             </button>
+                            {status === "error" && <p className={styles.actionError} role="alert">{t("Chat.error")}</p>}
+                            <span className={styles.srOnly} aria-live="polite">
+                                {status === "loading" ? t("Chat.loading") : ""}
+                            </span>
                         </li>
                         {TELEGRAM && (
                             <li style={{"--i": 1}}>
@@ -361,7 +432,7 @@ export default function ChatLauncher() {
                     <button type="button" className={styles.chatBarBtn} onClick={backToHub}>
                         <IconArrowLeft size={16}/> {t("Chat.back")}
                     </button>
-                    <span className={styles.chatBarTitle}><Monogram/> {t("Chat.operator")}</span>
+                    <span className={styles.chatBarTitle}><ChatGlyph/> {t("Chat.operator")}</span>
                     <button type="button" className={styles.chatBarClose} onClick={() => {
                         closeChat();
                         launcherRef.current?.focus();
@@ -372,12 +443,13 @@ export default function ChatLauncher() {
             )}
 
             <button ref={launcherRef} type="button" className={styles.launcher} onClick={onLauncher}
-                    data-active={active || undefined} aria-label={label} title={label}
+                    onPointerEnter={loadPavior} onFocus={loadPavior} onTouchStart={loadPavior}
+                    data-active={active || undefined} data-loading={status === "loading" || undefined} aria-label={label} title={label}
                     aria-expanded={panel} aria-controls={panel ? "chat-hub" : undefined}>
                 <span className={styles.ring} aria-hidden="true"/>
                 <span className={styles.glow} aria-hidden="true"/>
                 <span className={styles.coin} aria-hidden="true">
-                    <span className={styles.face}><Monogram/></span>
+                    <span className={styles.face}><ChatGlyph/></span>
                     <span className={styles.faceBack}><IconClose size={22}/></span>
                 </span>
             </button>

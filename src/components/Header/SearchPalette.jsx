@@ -4,6 +4,7 @@ import {Link, useNavigate} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {BASE_URL, BASE_URL_PHOTO} from "../../utills/constant";
 import {formatDate, isoDate, pick} from "../../utills/lang";
+import {postPath} from "../../utills/slug";
 import {useFetch} from "../../utills/useFetch";
 import {usePresence} from "../../ui/motion";
 import {menuHref, menuLabel} from "./menu";
@@ -47,7 +48,7 @@ function writeRecent(list) {
 function flattenMenu(nodes, lang, trail = []) {
     return nodes.flatMap((node) => {
         const label = menuLabel(node, lang);
-        const href = menuHref(node);
+        const href = menuHref(node, lang);
         const own = href ? [{
             node, href, label, trail,
             // Har to'rt tildagi nom bo'yicha topiladi, ko'rsatiladi — joriy tilda
@@ -276,7 +277,7 @@ export function SearchPalette({open, onClose, items, lang}) {
             groups.push({
                 key: "materials", label: t("Search.materials"),
                 options: materials.map((item) => ({
-                    key: `m-${item.id}`, kind: "material", item, href: `/blogs/${item?.category?.id}/${item?.id}`,
+                    key: `m-${item.id}`, kind: "material", item, href: postPath(item, lang),
                 })),
             });
         }

@@ -31,7 +31,7 @@ function MenuNode({item, lang, onNavigate, variant, level, index}) {
     const {t} = useTranslation();
     const {pathname} = useLocation();
     const listId = useId();
-    const href = menuHref(item);
+    const href = menuHref(item, lang);
     const label = menuLabel(item, lang);
     const hasChildren = item.children.length > 0;
     // Joriy sahifa ichida bo'lsa, accordion ochiq boshlanadi

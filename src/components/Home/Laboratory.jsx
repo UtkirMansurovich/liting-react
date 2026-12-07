@@ -9,6 +9,7 @@ import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
 import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {blogsPath} from "../../utills/slug";
 import {EMAIL} from "../Header/siteInfo";
 import styles from "./Laboratory.module.css";
 
@@ -69,7 +70,7 @@ function LabCard({item, lang, index, front, ring, onSelect}) {
         }
     };
     return (
-        <Link to={blogHref(item)} className={styles.card} data-front={front || undefined} onClick={onClick}
+        <Link to={blogHref(item, lang)} className={styles.card} data-front={front || undefined} onClick={onClick}
               tabIndex={ring && !front ? -1 : undefined}>
             <span className={styles.media}>
                 {image && <img src={image} alt="" width="520" height="400" loading="lazy" decoding="async"/>}
@@ -166,7 +167,7 @@ export default function Laboratory() {
                                 {t("Laboratory.contact")}
                                 <span className={styles.contactIcon} aria-hidden="true"><IconArrowRight size={16}/></span>
                             </a>
-                            <Link to={`/blogs/${CATEGORY}`} className={styles.allLink}>
+                            <Link to={blogsPath(labs[0]?.category ?? CATEGORY, lang)} className={styles.allLink}>
                                 {t("Common.all")} <IconArrowRight size={16}/>
                             </Link>
                         </div>

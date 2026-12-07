@@ -10,6 +10,7 @@ import {Topbar} from "./Topbar";
 import {LOGO_SRC} from "./siteInfo";
 import BrandLockup from "../Brand/BrandLockup";
 import {prepareMenu} from "./menu";
+import {pageKey} from "../../utills/slug";
 import {IconMenu} from "./icons";
 import styles from "./Header.module.css";
 
@@ -38,6 +39,8 @@ export default function Header() {
     const lang = getCookie?.i18next || i18n.resolvedLanguage || "ru";
     const items = useMemo(() => prepareMenu(navParent), [navParent]);
     const {pathname} = useLocation();
+    // Manzildagi nom to'g'rilansa (useCanonicalPath) — bu yangi sahifa emas
+    const page = pageKey(pathname);
 
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
@@ -56,7 +59,7 @@ export default function Header() {
     useEffect(() => {
         closeAll();
         window.scrollTo(0, 0);
-    }, [pathname, closeAll]);
+    }, [page, closeAll]);
 
     // Menyudagi havola bosilganda (shu sahifaning o'ziga bo'lsa ham)
     const onNavigate = useCallback(() => {

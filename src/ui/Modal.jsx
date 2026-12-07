@@ -88,6 +88,10 @@ export function Modal({open, onClose, title, size = "lg", icon, eyebrow, meta, h
         panel.style.setProperty("--progress", max > 0 ? (body.scrollTop / max).toFixed(3) : "0");
         if (body.scrollTop > 4) panel.dataset.scrolled = "";
         else delete panel.dataset.scrolled;
+        // Uzun matnda feature bosh qism ixchamlashadi; gisterezis (48 / 8px) va «matn yetarlicha uzun» sharti
+        // bosh qism kichrayib-kattalashib tebranmasligi uchun
+        if (body.scrollTop > 48 && max > 160) panel.dataset.compact = "";
+        else if (body.scrollTop < 8) delete panel.dataset.compact;
     }, []);
 
     const onScroll = useCallback(() => {

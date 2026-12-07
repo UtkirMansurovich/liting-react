@@ -1,4 +1,5 @@
 import {findMenuPath, menuHref, menuLabel} from "../Header/menu";
+import {blogsPath} from "../../utills/slug";
 
 /**
  * Kategoriya uchun breadcrumbs: «Bosh sahifa» / ota-guruhlar / kategoriya.
@@ -13,10 +14,10 @@ export function categoryCrumbs({navParent, categoryId, lang, homeLabel, fallback
             const isLast = index === path.length - 1;
             const label = menuLabel(node, lang);
             if (!label) return;
-            crumbs.push({label, to: !isLast || linkLast ? menuHref(node) : undefined});
+            crumbs.push({label, to: !isLast || linkLast ? menuHref(node, lang) : undefined});
         });
     } else if (fallbackName) {
-        crumbs.push({label: fallbackName, to: linkLast ? `/blogs/${categoryId}` : undefined});
+        crumbs.push({label: fallbackName, to: linkLast ? blogsPath(categoryId, lang) : undefined});
     }
     return crumbs;
 }

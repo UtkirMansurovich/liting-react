@@ -76,6 +76,31 @@
   opacity: 1;
 }
 
+/* Ixcham bosh qism (uzun matn o'qilayotganda): meta yashiriladi, ikonka va sarlavha kichrayadi. O'lcham
+   animatsiya qilinmaydi — faqat holat almashadi */
+.panel[data-feature][data-compact] .head {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.panel[data-feature][data-compact] .meta {
+  display: none;
+}
+
+.panel[data-feature][data-compact] .icon {
+  width: 44px;
+  height: 44px;
+}
+
+.panel[data-feature][data-compact] .icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.panel[data-feature][data-compact] .title {
+  font-size: var(--text-xl);
+}
+
 .head {
   display: flex;
   align-items: flex-start;

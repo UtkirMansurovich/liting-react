@@ -7,6 +7,9 @@ import {BASE_URL} from "../../utills/constant";
 import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useDocumentMeta} from "../../utills/useDocumentMeta";
+import {useCanonicalPath} from "../../utills/useCanonicalPath";
+import {postPath, slugId, textOf} from "../../utills/slug";
+import {findMenuPath} from "../Header/menu";
 import {photoUrl} from "../Blog/BlogCard";
 import CertificateSearch from "../CertificateSearch/CertificateSearch";
 import {categoryCrumbs, categoryName} from "./breadcrumbs";
@@ -46,6 +49,14 @@ export default function Article({catId, blogId}) {
         navParent, categoryId: catId, lang, homeLabel: t("BlogPageCom.home"), fallbackName: category, linkLast: isPost,
     });
     if (isPost && blogTitle) crumbs.push({label: blogTitle});
+
+    // Manzil: /page/28-<kategoriya nomi> yoki /blogs/9-<kategoriya>/1234-<sarlavha> (eski yoki faqat id'li
+    // havola shu ko'rinishga to'g'rilanadi). Nom menyudagi yoki API'dagi kategoriya obyektidan — havolalar bilan bir xil.
+    const menuNode = findMenuPath(navParent, catId).at(-1);
+    const canonical = isPost
+        ? (blog && postPath({...blog, category: blog.category ?? menuNode ?? {id: catId}}, lang))
+        : (menuNode ?? blog?.category) ? `/page/${slugId(catId, textOf(menuNode ?? blog.category, "name", lang), lang)}` : null;
+    useCanonicalPath(canonical);
 
     const notFound = !loading && !error && !full;
     const image = photoUrl(blog?.mainImage);

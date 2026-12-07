@@ -1,10 +1,12 @@
-import React, {lazy, Suspense, useContext} from 'react';
+import React, {lazy, Suspense, useContext, useEffect} from 'react';
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import {useA11yAttributes} from "./ui/useA11yAttributes";
+import {useTranslation} from "react-i18next";
 import {AppContext} from "./context";
 import PageLayout from "./components/Layout/PageLayout";
 import {BASE_URL} from "./utills/constant";
 import {fetchJson} from "./utills/useFetch";
+import {stripLang, useUrlLang} from "./utills/locale";
 
 /*
  * Har bir sahifa alohida chunk (React.lazy): ichki sahifaga kirgan foydalanuvchi bosh sahifa kodini
@@ -23,7 +25,7 @@ const ChatLauncher = lazy(() => import("./components/Chat/ChatLauncher"));
 
 // Bosh sahifadan kirilganda: sahifa chunk'i va banner ma'lumoti tarjimalar bilan parallel yuklana boshlaydi
 // (useFetch keshi so'rovni Hero bilan ulashadi — ikkinchi marta yuborilmaydi).
-if (typeof window !== "undefined" && window.location.pathname === "/") {
+if (typeof window !== "undefined" && stripLang(window.location.pathname) === "/") {
     loadHome();
     fetchJson(`${BASE_URL}/api/blog/all/main_slider`).catch(() => {});
 }
@@ -41,9 +43,18 @@ const PageFallback = () => (
 function App() {
     const {selectContrast, selectFontSmall, selectFontBig} = useContext(AppContext);
     useA11yAttributes({selectContrast, selectFontSmall, selectFontBig});
+
+    // Til manzilda (/en/…): router basename shu prefiks, shuning uchun ichkaridagi havolalar prefikssiz yoziladi.
+    // Til almashganda (yoki «Orqaga» boshqa tilli sahifaga qaytganda) router yangi basename bilan qayta o'rnatiladi.
+    const urlLang = useUrlLang();
+    const {i18n} = useTranslation();
+    useEffect(() => {
+        if (i18n.resolvedLanguage !== urlLang) i18n.changeLanguage(urlLang);
+    }, [urlLang, i18n]);
+
     return (
         <div className={!selectContrast ? "all-contrast" : undefined}>
-            <Router>
+            <Router basename={`/${urlLang}`} key={urlLang}>
                 <Suspense fallback={<PageFallback/>}>
                     <Routes>
                         <Route path='/' element={<Home/>}/>

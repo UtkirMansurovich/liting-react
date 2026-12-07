@@ -4,6 +4,7 @@ import Cookie from "js-cookie";
 import {useTranslation} from "react-i18next";
 import {BASE_URL} from "./utills/constant";
 import {fetchJson, isAbortError} from "./utills/useFetch";
+import {switchUrlLang} from "./utills/locale";
 
 /*
  * Butun sayt uchun umumiy holat: menyu (har sahifada header va breadcrumbs uchun kerak), til va maxsus
@@ -42,7 +43,9 @@ const AppProvider = ({children}) => {
     return () => controller.abort();
   }, []);
 
+  // Til manzil prefiksi bilan birga almashadi (/ru/page/1 → /en/page/1) — havola ulashilsa shu tilda ochiladi
   const handlerSelect = (e) => {
+    switchUrlLang(e.target.value);
     i18next.changeLanguage(e.target.value);
   };
 

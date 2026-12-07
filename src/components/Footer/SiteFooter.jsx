@@ -30,11 +30,11 @@ const CERTIFICATE_PAGE = "/page/74";
 const WORDMARK = "ÖZLITINEFTGAZ";
 
 /** Menyu elementining havolasi; o'zi havolasiz (PARENT) bo'lsa — birinchi havolali avlodi. */
-function firstHref(node) {
-    const own = menuHref(node);
+function firstHref(node, lang) {
+    const own = menuHref(node, lang);
     if (own) return own;
     for (const child of node?.children ?? []) {
-        const href = firstHref(child);
+        const href = firstHref(child, lang);
         if (href) return href;
     }
     return null;
@@ -194,7 +194,7 @@ export default function SiteFooter() {
     const year = new Date().getFullYear();
 
     const sections = useMemo(() => prepareMenu(navParent)
-        .map((node) => ({id: node.id, href: firstHref(node), label: menuLabel(node, lang)}))
+        .map((node) => ({id: node.id, href: firstHref(node, lang), label: menuLabel(node, lang)}))
         .filter((s) => s.href && s.label)
         .slice(0, 7), [navParent, lang]);
 

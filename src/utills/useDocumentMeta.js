@@ -1,6 +1,8 @@
 import {useEffect, useMemo} from "react";
+import {useLocation} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {useLang} from "./lang";
+import {DEFAULT_LANG, LANGS, stripLang, withLang} from "./locale";
 
 /*
  * Sahifa sarlavhasi va meta teglari (SEO, ijtimoiy tarmoqlar): <title>, description, canonical, og:*, robots.
@@ -15,6 +17,8 @@ import {useLang} from "./lang";
 const SITE = "https://liting.uz";
 const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
 const OG_LOCALE = {ru: "ru_RU", en: "en_US", uz: "uz_UZ", oz: "uz_UZ"};
+// hreflang (BCP 47): uz — kirill, oz — lotin yozuvi
+const HREFLANG = {ru: "ru", en: "en", uz: "uz-Cyrl", oz: "uz-Latn"};
 
 function setMeta(attr, key, content) {
     let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -40,6 +44,21 @@ function setCanonical(href) {
     el.setAttribute("href", href);
 }
 
+/** Har bir til uchun <link rel="alternate" hreflang> (+ x-default): Google tillarni bitta sahifaning variantlari deb biladi. */
+function setAlternates(pathname) {
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    const path = stripLang(pathname);
+    const add = (hreflang, lang) => {
+        const el = document.createElement("link");
+        el.setAttribute("rel", "alternate");
+        el.setAttribute("hreflang", hreflang);
+        el.setAttribute("href", `${SITE}${withLang(path, lang)}`);
+        document.head.appendChild(el);
+    };
+    LANGS.forEach((lang) => add(HREFLANG[lang], lang));
+    add("x-default", DEFAULT_LANG);
+}
+
 /** HTML → bitta qatorli matn, so'z chegarasida qisqartiriladi. */
 export function toDescription(value, max = 160) {
     if (!value) return "";
@@ -58,17 +77,19 @@ export function toDescription(value, max = 160) {
 export function useDocumentMeta({title, description, image, noindex = false} = {}) {
     const {t} = useTranslation();
     const lang = useLang();
+    const {pathname} = useLocation(); // basename'siz: "/page/1"
     const site = t("Title");
     const fullTitle = title && title !== site ? `${title} — ${site}` : site;
     const plain = useMemo(() => toDescription(description), [description]);
     const desc = plain || `${site} — ${t("LoadingText.text")}`;
 
     useEffect(() => {
-        const url = `${SITE}${window.location.pathname}`;
+        const url = `${SITE}${window.location.pathname}`; // til prefiksi bilan: /en/page/1
         document.title = fullTitle;
         setMeta("name", "description", desc);
         setMeta("name", "robots", noindex ? "noindex" : "");
         setCanonical(url);
+        setAlternates(window.location.pathname);
         setMeta("property", "og:title", fullTitle);
         setMeta("property", "og:description", desc);
         setMeta("property", "og:url", url);
@@ -78,5 +99,5 @@ export function useDocumentMeta({title, description, image, noindex = false} = {
         setMeta("property", "og:image:width", image ? "" : "1200");
         setMeta("property", "og:image:height", image ? "" : "630");
         setMeta("property", "og:locale", OG_LOCALE[lang] || "ru_RU");
-    }, [fullTitle, desc, image, noindex, lang, title]);
+    }, [fullTitle, desc, image, noindex, lang, title, pathname]);
 }

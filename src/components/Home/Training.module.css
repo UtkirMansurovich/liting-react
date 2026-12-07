@@ -572,14 +572,94 @@
 }
 
 /* ---------- Modal: dasturlar tablari ---------- */
+.tabsWrap {
+  position: relative;
+  margin: 0 calc(var(--space-1) * -1);
+}
+
 .tabs {
   display: flex;
   gap: var(--space-2);
-  margin: 0 calc(var(--space-1) * -1);
   padding: var(--space-1);
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   scroll-snap-type: x proximity;
+  /* Chetlarda xiralashish: faqat o'sha tomonda yana tab bo'lsa (--fade-*) */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabsWrap[data-start] .tabs {
+  --fade-start: 56px;
+}
+
+.tabsWrap[data-end] .tabs {
+  --fade-end: 56px;
+}
+
+.tabsArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-heading);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.8);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.tabsArrow[data-side="start"] {
+  left: 0;
+}
+
+.tabsArrow[data-side="end"] {
+  right: 0;
+}
+
+.tabsWrap[data-start] .tabsArrow[data-side="start"],
+.tabsWrap[data-end] .tabsArrow[data-side="end"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+.tabsArrow:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.tabCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  font-family: var(--font-numeric);
+  font-variant-numeric: var(--numeric);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+.tab[aria-selected="true"] .tabCount {
+  background: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
 }
 
 .tab {

@@ -273,7 +273,7 @@ export function DesktopNav({items, lang, onNavigate}) {
                     restIndicator();
                 }}>
                 {items.map((item, index) => {
-                    const href = menuHref(item);
+                    const href = menuHref(item, lang);
                     const label = menuLabel(item, lang);
                     const hasChildren = item.children.length > 0;
                     const open = openId === item.id;

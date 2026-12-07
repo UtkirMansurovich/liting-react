@@ -1,13 +1,16 @@
+import i18next from "i18next";
 import {toNewLatin, fixUzbekWords} from "../../utills/newLatin";
+import {categoryIdFromPath, categoryPath} from "../../utills/slug";
 
 // Bosh sahifadagi bloklarda ko'rsatiladigan kategoriyalar (57 NEFTGAZ MALAKA, 58 Hamkor) — menyuda emas.
 const HIDDEN_IDS = new Set([57, 58]);
 
-/** Menyu elementining manzili: PAGE → /page/<id>, BLOGS → /blogs/<id>, PARENT → null (faqat guruh). */
-export function menuHref(node) {
-    if (node?.type === "PAGE") return `/page/${node.id}`;
-    if (node?.type === "BLOGS") return `/blogs/${node.id}`;
-    return null;
+/**
+ * Menyu elementining manzili (id + joriy tildagi nom, utills/slug.js): PAGE → /page/28-o-kompanii,
+ * BLOGS → /blogs/9-novosti, PARENT → null (faqat guruh). lang berilmasa — i18next'ning joriy tili.
+ */
+export function menuHref(node, lang = i18next.resolvedLanguage) {
+    return categoryPath(node, lang);
 }
 
 /** Menyu nomi joriy tilda; backend matni har doim newLatin.js orqali o'tadi. */
@@ -49,9 +52,16 @@ export function findMenuPath(nodes, id) {
     return [];
 }
 
-/** Joriy sahifa shu element yoki uning ichidagi biror element bo'lsa true (accordion'ni ochiq boshlash uchun). */
+function containsId(node, id) {
+    if (node.type !== "PARENT" && String(node.id) === id) return true;
+    return (node.children || []).some((child) => containsId(child, id));
+}
+
+/**
+ * Joriy sahifa shu element yoki uning ichidagi biror element bo'lsa true (accordion'ni ochiq boshlash uchun).
+ * Manzildagi nom tilga qarab o'zgaradi, shuning uchun id bo'yicha solishtiriladi (/blogs/9-…/12 → 9).
+ */
 export function containsPath(node, pathname) {
-    const href = menuHref(node);
-    if (href && (pathname === href || pathname.startsWith(href + "/"))) return true;
-    return node.children.some((child) => containsPath(child, pathname));
+    const id = categoryIdFromPath(pathname);
+    return id != null && containsId(node, id);
 }

@@ -170,26 +170,50 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* «ÖZ» belgisi: footer'dagi katta yozuv uslubida gradient harflar */
-.monogram {
-  display: inline-block;
-  background: linear-gradient(160deg, var(--color-text-on-dark) 20%, var(--color-link-on-dark) 55%, var(--color-accent-vivid) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-family: var(--font-heading);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  /* «Ö» nuqtalari bosh harf balandligidan yuqorida: background-clip: text faqat element qutisini bo'yaydi */
-  padding-block: 0.14em 0.04em;
+/* Chat belgisi: oq pufakcha, ichida to'q sariq nuqtalar — har ~4 s da «yozmoqda» kabi to'lqinlanadi */
+.glyph {
+  display: block;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
 }
 
-.face .monogram {
-  font-size: calc(var(--chat-size) * 0.4);
+.glyphBubble {
+  fill: var(--color-text-on-dark);
+}
+
+.glyphDot {
+  fill: var(--color-accent-vivid);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotWave 4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.14s);
+}
+
+@keyframes dotWave {
+  0%,
+  12%,
+  100% {
+    transform: translateY(0);
+  }
+  6% {
+    transform: translateY(-1.6px) scale(1.15);
+  }
+}
+
+.face .glyph {
+  font-size: calc(var(--chat-size) * 0.5);
   filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--color-bg-inverse) 60%, transparent));
   animation: bob 4s ease-in-out infinite;
+}
+
+/* Chat yuklanayotganda: nuqtalar tez-tez to'lqinlanadi, nur halqasi tezlashadi */
+.launcher[data-loading] .glyphDot {
+  animation-duration: 1s;
+}
+
+.launcher[data-loading] .ring {
+  animation-duration: 0.9s;
 }
 
 @keyframes bob {
@@ -344,8 +368,8 @@
   white-space: nowrap;
 }
 
-.chatBarTitle .monogram {
-  font-size: 14px;
+.chatBarTitle .glyph {
+  font-size: 18px;
 }
 
 /* ---------- Salomlashuv pufakchasi ---------- */
@@ -405,8 +429,8 @@
   background: linear-gradient(145deg, var(--color-accent-secondary), var(--color-bg-inverse));
 }
 
-.teaserMark .monogram {
-  font-size: 15px;
+.teaserMark .glyph {
+  font-size: 20px;
 }
 
 .teaserText {
@@ -543,8 +567,8 @@
   transform: perspective(200px) rotateX(8deg) rotateY(-10deg);
 }
 
-.avatar .monogram {
-  font-size: 22px;
+.avatar .glyph {
+  font-size: 28px;
 }
 
 .avatarDot {
@@ -818,11 +842,62 @@
   }
 }
 
+/* «Operator bilan chat» kartochkasining yuklanish va xato holatlari */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid color-mix(in srgb, var(--color-text-on-accent) 35%, transparent);
+  border-top-color: var(--color-text-on-accent);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.action[data-status="loading"] {
+  cursor: progress;
+}
+
+.action[data-status="loading"] .actionGo {
+  opacity: 0.4;
+}
+
+.action[data-status="error"] .actionText span {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actionError {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-on-soft);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---------- Harakatsiz rejimlar ---------- */
 @media (prefers-reduced-motion: reduce) {
   .ring,
   .glow,
-  .face .monogram,
+  .face .glyph,
+  .glyphDot,
+  .spinner,
   .typing span,
   .status[data-open] .statusDot::after,
   :global(html[data-chat="custom"][data-chat-open] #moment-chat-frame) {
@@ -832,7 +907,8 @@
 
 :global(:root[data-contrast="bw"]) .ring,
 :global(:root[data-contrast="bw"]) .glow,
-:global(:root[data-contrast="bw"]) .face .monogram,
+:global(:root[data-contrast="bw"]) .face .glyph,
+:global(:root[data-contrast="bw"]) .glyphDot,
 :global(:root[data-contrast="bw"]) .typing span,
 :global(:root[data-contrast="bw"]) .status[data-open] .statusDot::after {
   animation: none;

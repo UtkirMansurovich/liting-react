@@ -1,5 +1,9 @@
 {
   "Chat": {
+    "loading": "Çat yuklanmoqda…",
+    "connecting": "Ulanmoqda…",
+    "retry": "Qayta uriniş",
+    "error": "Çat hozir işlamayapti — Telegram yoki telefon orqali boğlaning.",
     "back": "Ortga",
     "open": "Çat va kontaktlarni oçiş",
     "close": "Yopiş",
@@ -761,6 +765,14 @@
     "Text-2": "Samaradorlikni tekşiriş va tasdiqlaş. Köpgina işlab çiqaruvçilar öz mahsulotlarini tejamkor sinovdan ötkaziş uçun bizning imkoniyatlarimizdan foydalanadilar. Bu ularga öz laboratoriyalarini yaratiş va uni işçi holatda saqlab turiş uçun sarf-xarajatlarni tejaş imkonini beradi. Şu bilan birga, ular yuqori sifatli sinov uskunalari va malakali kadrlar xizmatlaridan doimiy foydalaniş imkoniyatiga ham ega böladilar."
   },
   "Training": {
+    "searchStaff": "Ism yoki lavozim böyiça qidiriş",
+    "staffLabel": "öqituvçi",
+    "ext": "Içki",
+    "noResults": "Heç kim topilmadi — boşqa sörov bilan urinib köring.",
+    "opensNewTab": "yangi oynada oçiladi",
+    "contents": "Mundarija",
+    "soonTitle": "Dastur tayyorlanmoqda",
+    "soonText": "Uşbu dastur tafsilotlari tez orada saytda paydo böladi. Muddat va şartlarni biliş uçun öquv markazi bilan boğlaning.",
     "center": "Öquv markazi",
     "program": "Dastur",
     "programsLabel": "öquv dasturi",

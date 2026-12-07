@@ -1,5 +1,9 @@
 {
   "Chat": {
+    "loading": "Loading chat…",
+    "connecting": "Connecting…",
+    "retry": "Try again",
+    "error": "The chat is unavailable right now — contact us via Telegram or by phone.",
     "back": "Back",
     "open": "Open chat and contacts",
     "close": "Close",
@@ -761,6 +765,14 @@
     "Text-2": "Verification and confirmation of effectiveness. Many manufacturers use our facilities to cost-effectively test their products. This allows them to save on the cost of setting up and maintaining their own laboratories. At the same time, they receive constant access to professional testing equipment and the services of qualified personnel."
   },
   "Training": {
+    "searchStaff": "Search by name or position",
+    "staffLabel": "instructors",
+    "ext": "Ext.",
+    "noResults": "No one found — try another search.",
+    "opensNewTab": "opens in a new tab",
+    "contents": "Contents",
+    "soonTitle": "Programme in preparation",
+    "soonText": "Details of this programme will appear on the site soon. Contact the training center to learn the dates and terms.",
     "center": "Training center",
     "program": "Program",
     "programsLabel": "training programs",

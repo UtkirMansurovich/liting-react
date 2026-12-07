@@ -40,9 +40,12 @@
           l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href;
           document.head.appendChild(l);
         }
+        // Til manzilning birinchi segmentida (/en/…, src/utills/locale.js); yo'q bo'lsa — cookie, keyin ru
+        var LANGS = ['ru', 'en', 'oz', 'uz'];
+        var seg = location.pathname.split('/')[1];
         var m = document.cookie.match(/(?:^|;\s*)i18next=([^;]+)/);
-        var lng = m ? decodeURIComponent(m[1]) : 'ru';
-        if (['ru', 'en', 'oz', 'uz'].indexOf(lng) < 0) lng = 'ru';
+        var lng = LANGS.indexOf(seg) >= 0 ? seg : (m ? decodeURIComponent(m[1]) : 'ru');
+        if (LANGS.indexOf(lng) < 0) lng = 'ru';
         preload('/assets/locales/' + lng + '/translation.json');
         if (lng !== 'en') preload('/assets/locales/en/translation.json');
         // Sahifaning asosiy API so'rovi shu yerda boshlanadi (useFetch.js fetchJson uni window.__earlyFetch dan
@@ -67,16 +70,24 @@
             document.head.appendChild(l);
           }).catch(function () {});
         }
-        var path = location.pathname.replace(/\/+$/, '') || '/';
+        var path = location.pathname.replace(/\/+$/, '');
+        if (LANGS.indexOf(seg) >= 0) path = path.slice(seg.length + 1);
+        path = path || '/';
         var id;
+        // Manzil qismi «id-nom» (/blogs/9-novosti): API'ga faqat id (src/utills/slug.js idFromParam bilan bir xil)
+        function idOf(seg) {
+          var raw = decodeURIComponent(seg);
+          var n = /^(\d+)(?:-|$)/.exec(raw);
+          return encodeURIComponent(n ? n[1] : raw);
+        }
         try {
           if (path === '/') {
             early(API + '/api/blog/all/main_slider', true);
           } else if ((id = path.match(/^\/blogs\/([^/]+)$/))) {
             var page = Math.max(0, parseInt(new URLSearchParams(location.search).get('page'), 10) || 0);
-            early(API + '/api/blog/all/' + encodeURIComponent(decodeURIComponent(id[1])) + '?page=' + page + '&pageSize=9', true);
+            early(API + '/api/blog/all/' + idOf(id[1]) + '?page=' + page + '&pageSize=9', true);
           } else if ((id = path.match(/^\/page\/([^/]+)$/))) {
-            var cat = encodeURIComponent(decodeURIComponent(id[1]));
+            var cat = idOf(id[1]);
             early(API + '/api/blog/all/' + cat + '?isText=true', false); // matn katta bo'lishi mumkin — klonlanmaydi
             early(API + '/api/blog/all/' + cat + '?isText=false', true);
           }
@@ -117,7 +128,13 @@
           var frames = document.querySelectorAll('iframe[id^="moment-"]:not([title])');
           for (var i = 0; i < frames.length; i++) frames[i].title = titles[frames[i].id] || 'Chat';
         }
+        // Bir marta ishlaydi: idle'da o'zi, yoki undan oldin chat tugmasiga qiziqish bildirilganda (ChatLauncher
+        // window.__loadThirdParty() chaqiradi). __chatLoadStarted — chat kutish vaqti shundan hisoblanadi.
+        var started = false;
         function loadThirdParty() {
+          if (started) return;
+          started = true;
+          window.__chatLoadStarted = Date.now();
           addScript('https://www.googletagmanager.com/gtag/js?id=G-VMJE0WDBQ5');
           addScript('https://www.momentcrm.com/embed', function () {
             if (typeof window.MomentCRM === 'function') {
@@ -134,6 +151,7 @@
             setTimeout(function () { observer.disconnect(); nameFrames(); }, 30000); // chat shu vaqtgacha chiqadi
           }
         }
+        window.__loadThirdParty = loadThirdParty;
         function schedule() {
           if (window.requestIdleCallback) requestIdleCallback(loadThirdParty, {timeout: 4000});
           else setTimeout(loadThirdParty, 1500);

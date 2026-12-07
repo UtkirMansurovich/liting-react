@@ -7,6 +7,9 @@ import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useDocumentMeta} from "../../utills/useDocumentMeta";
+import {useCanonicalPath} from "../../utills/useCanonicalPath";
+import {blogsPath} from "../../utills/slug";
+import {findMenuPath} from "../Header/menu";
 import {categoryCrumbs, categoryName} from "../Article/breadcrumbs";
 import {BlogCard} from "./BlogCard";
 import styles from "./BlogList.module.css";
@@ -34,6 +37,10 @@ export default function BlogList({catId}) {
     const pageCount = Math.ceil((data?.totalElements || 0) / PAGE_SIZE);
 
     const title = categoryName({navParent, categoryId: catId, lang, fromApi: pick(items[0]?.category, "name", lang)});
+    // /blogs/9-novosti (eski yoki faqat id'li havola shu ko'rinishga to'g'rilanadi); ?page= saqlanadi
+    const category = findMenuPath(navParent, catId).at(-1) ?? items[0]?.category;
+    const basePath = category ? blogsPath(category, lang) : `/blogs/${catId}`;
+    useCanonicalPath(category ? basePath : null);
     const crumbs = categoryCrumbs({navParent, categoryId: catId, lang, homeLabel: t("BlogPageCom.home"), fallbackName: title});
     useDocumentMeta({
         title: title && page > 0 ? `${title} — ${t("Pagination.page", {n: page + 1})}` : title,
@@ -67,7 +74,7 @@ export default function BlogList({catId}) {
                 {!loading && !error && items.length === 0 && (
                     <EmptyState title={t("Common.empty")}
                                 action={page > 0
-                                    ? <Button to={`/blogs/${catId}`} variant="secondary">{t("Pagination.page", {n: 1})}</Button>
+                                    ? <Button to={basePath} variant="secondary">{t("Pagination.page", {n: 1})}</Button>
                                     : <Button to="/" variant="secondary">{t("Common.toHome")}</Button>}/>
                 )}
 
@@ -84,7 +91,7 @@ export default function BlogList({catId}) {
                     </div>
                 )}
 
-                <Pagination page={page} pageCount={pageCount} hrefFor={(n) => `/blogs/${catId}?page=${n}`}/>
+                <Pagination page={page} pageCount={pageCount} hrefFor={(n) => `${basePath}?page=${n}`}/>
             </Container>
         </>
     );
