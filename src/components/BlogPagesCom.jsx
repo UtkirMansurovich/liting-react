@@ -56,9 +56,11 @@ const BlogPagesCom = (props) => {
             setIsLoading(false);
         }
     }
-    useEffect(async () => {
-        await getBlogs();
-        setPaged(page);
+    useEffect(() => {
+        (async () => {
+            await getBlogs();
+            setPaged(page);
+        })();
     }, [props.catId]);
 
     const handlerPageClick = async (data) => {

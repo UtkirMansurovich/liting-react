@@ -41,7 +41,7 @@ const PageCom = (props) => {
         }
     };
 
-    useEffect(async () => {
+    useEffect(() => {
         getBlog();
     }, [props.catId, props.blogId]);
 
