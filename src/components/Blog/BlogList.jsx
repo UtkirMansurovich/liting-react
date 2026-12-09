@@ -13,7 +13,7 @@ import {useCanonicalPath} from "../../utills/useCanonicalPath";
 import {blogsPath} from "../../utills/slug";
 import {findMenuPath} from "../Header/menu";
 import {categoryCrumbs, categoryName} from "../Article/breadcrumbs";
-import {photoUrl} from "./BlogCard";
+import {photoAt} from "../../utills/photo";
 import {BlogHero} from "./BlogHero";
 import {NewsCard} from "./NewsCard";
 import {DealCell as Cell} from "./DealCell";
@@ -147,7 +147,10 @@ export default function BlogList({catId}) {
     // Yangi ma'lumot kelganda (sahifa almashdi) kartochkalar qayta o'rnatiladi va animatsiya qayta o'ynaydi
     const dataKey = `${items[0]?.id ?? "none"}-${view}`;
     const currentMonth = useCurrentMonth(resultsRef, [dataKey]);
-    const heroImages = latestItems.slice(0, 3).map((item) => ({src: photoUrl(item?.mainImage)})).filter((x) => x.src);
+    // To'plam varag'i ~360px (2x — 720), xira fon uchun 480 yetadi
+    const heroImages = latestItems.slice(0, 3)
+        .map((item) => ({src: photoAt(item?.mainImage, 720), backdrop: photoAt(item?.mainImage, 480)}))
+        .filter((x) => x.src);
 
     // Faqat sahifa raqami o'zgarganda (birinchi ochilishda emas) ro'yxat boshiga qaytish
     const firstRender = useRef(true);

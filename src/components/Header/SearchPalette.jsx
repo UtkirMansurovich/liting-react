@@ -2,7 +2,8 @@ import React, {useEffect, useId, useLayoutEffect, useMemo, useRef, useState} fro
 import {createPortal} from "react-dom";
 import {Link, useNavigate} from "react-router-dom";
 import {useTranslation} from "react-i18next";
-import {BASE_URL, BASE_URL_PHOTO} from "../../utills/constant";
+import {BASE_URL} from "../../utills/constant";
+import {photoAt} from "../../utills/photo";
 import {formatDate, isoDate, pick} from "../../utills/lang";
 import {postPath} from "../../utills/slug";
 import {useFetch} from "../../utills/useFetch";
@@ -394,7 +395,7 @@ export function SearchPalette({open, onClose, items, lang}) {
         }
         if (option.kind === "material") {
             const {item} = option;
-            const image = item?.mainImage?.hashId ? BASE_URL_PHOTO + item.mainImage.hashId : null;
+            const image = photoAt(item?.mainImage, 160);
             const date = formatDate(item?.publishDate, lang);
             const category = pick(item?.category, "name", lang);
             return (

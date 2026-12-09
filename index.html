@@ -55,7 +55,16 @@
         // bilan harfma-harf bir xil bo'lishi shart: Hero.jsx, BlogList.jsx (PAGE_SIZE = 9), Article.jsx.
         if (!window.fetch) return;
         var API = 'https://api.liting.uz';
-        function early(url, withImage) {
+        // Rasm nusxalari (src/utills/photo.js PHOTO_PRESETS bilan harfma-harf bir xil bo'lishi shart): liting.uz da
+        // /img.php kichraytirilgan WebP beradi, boshqa joyda (dev, preview) — asl rasm
+        var PHOTO_PRESETS = {
+          hero: {widths: [720, 1280, 1920], sizes: '100vw'},
+          cover: {widths: [480, 720, 960, 1280, 1920], sizes: '(min-width: 900px) 820px, 100vw'},
+          wide: {widths: [480, 720, 960, 1280], sizes: '(min-width: 992px) 60vw, 100vw'}
+        };
+        var ON_SITE = /(^|\.)liting\.uz$/.test(location.hostname);
+        function early(url, preset) {
+          var withImage = Boolean(preset);
           var c = window.AbortController ? new AbortController() : null;
           var p = fetch(url, {headers: {Accept: 'application/json'}, signal: c ? c.signal : undefined});
           p.catch(function () {}); // xato sahifa komponentiga (useFetch) yetadi; bu yerda konsolga chiqmasin
@@ -67,7 +76,16 @@
             var hash = first && first.mainImage && first.mainImage.hashId;
             if (!hash) return;
             var l = document.createElement('link');
-            l.rel = 'preload'; l.as = 'image'; l.href = API + '/api/file/photo/' + hash;
+            l.rel = 'preload'; l.as = 'image';
+            var preset_ = PHOTO_PRESETS[preset];
+            if (ON_SITE && preset_) {
+              var at = function (w) { return '/img.php?id=' + encodeURIComponent(hash) + '&w=' + w; };
+              l.href = at(preset_.widths[Math.min(1, preset_.widths.length - 1)]);
+              l.setAttribute('imagesrcset', preset_.widths.map(function (w) { return at(w) + ' ' + w + 'w'; }).join(', '));
+              l.setAttribute('imagesizes', preset_.sizes);
+            } else {
+              l.href = API + '/api/file/photo/' + hash;
+            }
             l.setAttribute('fetchpriority', 'high');
             document.head.appendChild(l);
           }).catch(function () {});
@@ -84,14 +102,14 @@
         }
         try {
           if (path === '/') {
-            early(API + '/api/blog/all/main_slider', true);
+            early(API + '/api/blog/all/main_slider', 'hero');
           } else if ((id = path.match(/^\/blogs\/([^/]+)$/))) {
             var page = Math.max(0, parseInt(new URLSearchParams(location.search).get('page'), 10) || 0);
-            early(API + '/api/blog/all/' + idOf(id[1]) + '?page=' + page + '&pageSize=9', true);
+            early(API + '/api/blog/all/' + idOf(id[1]) + '?page=' + page + '&pageSize=9', 'wide');
           } else if ((id = path.match(/^\/page\/([^/]+)$/))) {
             var cat = idOf(id[1]);
             early(API + '/api/blog/all/' + cat + '?isText=true', false); // matn katta bo'lishi mumkin — klonlanmaydi
-            early(API + '/api/blog/all/' + cat + '?isText=false', true);
+            early(API + '/api/blog/all/' + cat + '?isText=false', 'cover');
           }
         } catch (e) { /* noto'g'ri %-kodlangan manzil — sahifa so'rovni o'zi yuboradi */ }
       })();

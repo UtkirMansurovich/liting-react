@@ -17,6 +17,13 @@
   will-change: transform;
 }
 
+/* WebP fon (image-set type() ni biladigan brauzerlarda), qolganlarga yuqoridagi JPG */
+@supports (background-image: image-set(url("a.webp") type("image/webp"))) {
+  .bg {
+    background-image: var(--training-bg-webp);
+  }
+}
+
 .bg::after {
   content: "";
   position: absolute;

@@ -86,6 +86,19 @@ export function Lightbox({images, index, onIndex, onClose}) {
     }, [open]);
 
     // Joriy kichik rasm ko'rinib tursin
+    // Qo'shni (oldingi va keyingi) rasmlar oldindan yuklanadi — ‹ › bosilganda darhol chiqadi
+    useEffect(() => {
+        if (!open || images.length < 2) return;
+        [index + 1, index - 1].forEach((n) => {
+            const src = images[(n + images.length) % images.length]?.src;
+            if (src) {
+                const img = new Image();
+                img.decoding = "async";
+                img.src = src;
+            }
+        });
+    }, [open, index, images]);
+
     useEffect(() => {
         if (!open) return;
         const thumb = thumbsRef.current?.children[index];

@@ -23,14 +23,14 @@ function CountUp({value, run}) {
  * Yangiliklar ro'yxati sarlavhasi (to'q «muqova»): breadcrumbs, h1, sanoqlar (jami material, sahifalar,
  * oxirgi nashr), fonda eng so'nggi yozuv rasmi (xira, duoton, sekin Ken Burns) va chizma to'ri;
  * ≥992px o'ngda oxirgi 3 yozuv rasmlaridan 3D «to'plam» (kursorga egiladi, hover'da yoyiladi).
- *   images — [{src, alt}] (0–3 ta); total, pageCount — API'dan; latest — eng so'nggi sana.
+ *   images — [{src, backdrop}] (0–3 ta; backdrop — xira fon uchun kichik nusxa); total, pageCount — API'dan; latest — eng so'nggi sana.
  */
 export function BlogHero({crumbs, title, total, pageCount, latest, images = [], breadcrumbLabel, lang}) {
     const {t} = useTranslation();
     const ref = useRef(null);
     const inView = useInViewOnce(ref);
     const tilt = useCardTilt();
-    const backdrop = images[0]?.src;
+    const backdrop = images[0]?.backdrop || images[0]?.src;
 
     return (
         <header ref={ref} className={styles.hero} data-inview={inView || undefined}>

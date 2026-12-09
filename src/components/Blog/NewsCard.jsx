@@ -6,7 +6,8 @@ import {useCardTilt} from "../../ui/motion";
 import {dateParts, fullDate} from "../../utills/dateParts";
 import {formatDate, isoDate, pick} from "../../utills/lang";
 import {LOGO_SRC} from "../Header/siteInfo";
-import {blogHref, photoUrl} from "./BlogCard";
+import {Photo} from "../../ui/Photo";
+import {blogHref} from "./BlogCard";
 import styles from "./NewsCard.module.css";
 
 /** Kalendar varag'i (shisha): katta kun, ostida oy va yil; ekran o'quvchiga to'liq sana. */
@@ -32,7 +33,7 @@ export function NewsCard({item, lang, variant = "grid", headingAs: Heading = "h2
     const {t} = useTranslation();
     const titleId = useId();
     const tilt = useCardTilt();
-    const image = photoUrl(item?.mainImage);
+    const image = item?.mainImage?.hashId ? item.mainImage : null;
     const title = pick(item, "title", lang);
     const anons = pick(item, "anons", lang);
     const showExcerpt = variant !== "grid" || anons !== title;
@@ -43,8 +44,9 @@ export function NewsCard({item, lang, variant = "grid", headingAs: Heading = "h2
               {...tilt}>
             <span className={styles.media}>
                 {image
-                    ? <img src={image} alt="" width="720" height="450" loading={lazy ? "lazy" : undefined}
-                           decoding="async" fetchpriority={priority === "high" ? "high" : undefined}/>
+                    ? <Photo image={image} preset={variant === "lead" ? "wide" : "card"} fade={lazy}
+                             width="720" height="450" loading={lazy ? "lazy" : undefined}
+                             decoding="async" fetchpriority={priority === "high" ? "high" : undefined}/>
                     : <span className={styles.placeholder} style={{"--mark-url": `url(${LOGO_SRC})`}}/>}
                 <span className={styles.mediaShade} aria-hidden="true"/>
                 {variant !== "row" && <DateTile value={item?.publishDate} lang={lang}/>}

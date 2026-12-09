@@ -7,6 +7,7 @@ import {pickStatic, useLang} from "../../utills/lang";
 import {cheifEngineers, ourMentors} from "../SliderData";
 import {assetUrl} from "./Stats";
 import styles from "./People.module.css";
+import {Picture} from "../../ui/Picture";
 
 const pad2 = (n) => String(n).padStart(2, "0");
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -106,7 +107,7 @@ function ChiefCard({person, lang, onOpen}) {
     return (
         <button type="button" className={styles.chiefCard} aria-haspopup="dialog" onClick={onOpen}>
             <span className={styles.chiefCardMedia}>
-                <img src={assetUrl(person.image)} alt="" width="800" height="900" loading="lazy" decoding="async"/>
+                <Picture src={assetUrl(person.image)} alt="" width="800" height="900" loading="lazy" decoding="async"/>
             </span>
             <span className={styles.chiefCardBody}>
                 <span className={styles.role}>{pickStatic(person, "position", lang)}</span>
@@ -208,7 +209,7 @@ export function ChiefEngineers() {
                     <div className={styles.portrait} {...tilt}>
                         <div key={active} className={styles.flip}>
                             <div className={styles.portraitMedia}>
-                                <img src={assetUrl(person.image)} alt="" width="800" height="900" decoding="async"/>
+                                <Picture src={assetUrl(person.image)} alt="" width="800" height="900" decoding="async"/>
                             </div>
                             <span className={styles.portraitGlare} aria-hidden="true"/>
                             <div className={styles.portraitInfo} aria-live="polite">
@@ -236,7 +237,7 @@ export function ChiefEngineers() {
                                 <button ref={(el) => { rowRefs.current[i] = el; }} type="button" className={styles.row}
                                         aria-pressed={i === active} tabIndex={i === active ? 0 : -1}
                                         onClick={() => setActive(i)} onFocus={() => setActive(i)}>
-                                    <img className={styles.avatar} src={assetUrl(p.image)} alt="" width="48" height="48"
+                                    <Picture className={styles.avatar} src={assetUrl(p.image)} alt="" width="48" height="48"
                                          loading="lazy" decoding="async"/>
                                     <span className={styles.rowText}>
                                         <span className={styles.rowName} title={pickStatic(p, "fullName", lang)}>
@@ -268,7 +269,7 @@ export function ChiefEngineers() {
 
             <Modal open={Boolean(shown)} onClose={() => setModal(null)} contentKey={modal}
                    title={shown && pickStatic(shown, "fullName", lang)}
-                   icon={shown && <img className={styles.modalAvatar} src={assetUrl(shown.image)} alt="" width="60" height="60"/>}
+                   icon={shown && <Picture className={styles.modalAvatar} src={assetUrl(shown.image)} alt="" width="60" height="60"/>}
                    eyebrow={shown && pickStatic(shown, "position", lang)}
                    meta={shown && `${t("People.projects")}: ${shown.projects}${shown.more ? "+" : ""}${shown.since ? ` · ${t("People.since")} ${shown.since}` : ""}`}
                    footer={shown && (
@@ -471,7 +472,7 @@ export function Mentors() {
                                 data-front={i === active || undefined} style={{"--i": i}} onClick={() => onItemClick(i)}>
                                 <figure className={styles.mentorCard}>
                                     <span className={styles.mentorMedia}>
-                                        <img src={assetUrl(p.image)} alt="" width="698" height="1000" loading="lazy"
+                                        <Picture src={assetUrl(p.image)} alt="" width="698" height="1000" loading="lazy"
                                              decoding="async" draggable="false"/>
                                     </span>
                                     <figcaption className={styles.mentorInfo}>

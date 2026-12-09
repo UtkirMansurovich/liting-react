@@ -7,6 +7,7 @@ import {EMAIL, MAP_URL} from "../Header/siteInfo";
 import {motionDisabled, useInViewOnce, useProgress} from "../../ui/motion";
 import {ACTIVITIES} from "./aboutData";
 import styles from "./About.module.css";
+import {Picture} from "../../ui/Picture";
 
 const PROJECTS = 2000;
 
@@ -200,11 +201,11 @@ export default function About() {
 
                     <div className={styles.tiltScene}>
                         <div className={`${styles.layer} ${styles.photoMain}`}>
-                            <img src="/assets/images/homepage-1/about.jpeg" alt="" width="741" height="630"
+                            <Picture src="/assets/images/homepage-1/about.jpeg" alt="" width="741" height="630"
                                  loading="lazy" decoding="async"/>
                         </div>
                         <div className={`${styles.layer} ${styles.photoSecond}`}>
-                            <img src="/assets/images/about-us/history3.jpg" alt="" width="500" height="460"
+                            <Picture src="/assets/images/about-us/history3.jpg" alt="" width="500" height="460"
                                  loading="lazy" decoding="async"/>
                         </div>
                     </div>

@@ -8,7 +8,8 @@ import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
-import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {Photo} from "../../ui/Photo";
+import {blogHref} from "../Blog/BlogCard";
 import {blogsPath} from "../../utills/slug";
 import {EMAIL} from "../Header/siteInfo";
 import styles from "./Laboratory.module.css";
@@ -62,7 +63,6 @@ function uniqueLabs(list) {
 function LabCard({item, lang, index, front, ring, onSelect}) {
     const {t} = useTranslation();
     const Icon = labIcon(item);
-    const image = photoUrl(item?.mainImage);
     const onClick = (e) => {
         if (ring && !front) {
             e.preventDefault();
@@ -73,7 +73,8 @@ function LabCard({item, lang, index, front, ring, onSelect}) {
         <Link to={blogHref(item, lang)} className={styles.card} data-front={front || undefined} onClick={onClick}
               tabIndex={ring && !front ? -1 : undefined}>
             <span className={styles.media}>
-                {image && <img src={image} alt="" width="520" height="400" loading="lazy" decoding="async"/>}
+                <Photo image={item?.mainImage} preset="card" fade width="520" height="400" loading="lazy"
+                       decoding="async"/>
                 {ring && <span className={styles.scan} aria-hidden="true"/>}
                 {ring && <span className={styles.viewfinder} aria-hidden="true"><span/></span>}
             </span>

@@ -2,7 +2,7 @@ import React from "react";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {IconArrowRight} from "../../ui/icons";
-import {photoUrl} from "./BlogCard";
+import {photoAt} from "../../utills/photo";
 import styles from "./AllNewsLink.module.css";
 
 /**
@@ -13,7 +13,7 @@ import styles from "./AllNewsLink.module.css";
  */
 export function AllNewsLink({to, label, items = [], count, block = false, className = ""}) {
     const {t} = useTranslation();
-    const thumbs = items.map((item) => photoUrl(item?.mainImage)).filter(Boolean).slice(0, 3);
+    const thumbs = items.map((item) => photoAt(item?.mainImage, 160)).filter(Boolean).slice(0, 3);
     return (
         <Link to={to} className={`${styles.allLink} ${className}`} data-block={block || undefined}>
             <span className={styles.allFill} aria-hidden="true"/>

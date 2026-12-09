@@ -12,7 +12,8 @@ import {useCanonicalPath} from "../../utills/useCanonicalPath";
 import {blogsPath, postPath, slugId, textOf} from "../../utills/slug";
 import {findMenuPath} from "../Header/menu";
 import {LOGO_MARK_SRC} from "../Header/siteInfo";
-import {photoUrl} from "../Blog/BlogCard";
+import {Photo} from "../../ui/Photo";
+import {photoAt, photoUrl} from "../../utills/photo";
 import CertificateSearch from "../CertificateSearch/CertificateSearch";
 import {categoryCrumbs, categoryName} from "./breadcrumbs";
 import {Lightbox} from "./Lightbox";
@@ -56,7 +57,7 @@ function plainText(html) {
  * Muqova rasm: 3D kartochka — kursorga egiladi, ustidan nur aksi o'tadi, aylantirilganda rasm sekinroq siljiydi
  * (parallaks, --scroll −1…1, faqat richMotion()). Bosilganda galereya ochiladi.
  */
-function PostCover({src, label, onOpen}) {
+function PostCover({photo, label, onOpen}) {
     const ref = useRef(null);
     const tilt = useCardTilt();
 
@@ -83,7 +84,7 @@ function PostCover({src, label, onOpen}) {
     return (
         <figure ref={ref} className={styles.cover} {...tilt}>
             <button type="button" className={styles.coverButton} onClick={onOpen} aria-label={label}>
-                <img src={src} alt="" width="1200" height="675" decoding="async" fetchpriority="high"/>
+                <Photo image={photo} preset="cover" width="1200" height="675" decoding="async" fetchpriority="high"/>
                 <span className={styles.zoomHint} aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"
                          strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
@@ -168,7 +169,9 @@ export default function Article({catId, blogId}) {
     const listTo = isPost ? blogsPath(menuNode ?? blog?.category ?? catId, lang) : null;
 
     const notFound = !loading && !error && !full;
+    // Asl rasm — galereya va og:image; muqova o'lchamiga mos nusxa (Photo), xira fon — kichik nusxa
     const image = photoUrl(blog?.mainImage);
+    const backdrop = photoAt(blog?.mainImage, 480);
     const showSubtitle = !isPost && blogTitle && normalize(blogTitle) !== normalize(category)
         && !((lang === "oz" || lang === "en") && CYRILLIC.test(blogTitle));
     // newLatin.js katta matnda (base64 rasmli sahifalar) sekin — bir marta hisoblanadi
@@ -300,7 +303,7 @@ export default function Article({catId, blogId}) {
                 views={isPost ? blog?.view_count : null}
                 minutes={minutes}
                 documents={isPost ? 0 : pageStats.docs}
-                image={image}
+                image={backdrop}
                 lang={lang}
                 hasCover={isCertificate || (blog ? Boolean(image) : !notFound && !error)}
             >
@@ -338,7 +341,7 @@ export default function Article({catId, blogId}) {
                         {blog && !isCertificate && (
                             <>
                                 {image && (
-                                    <PostCover src={image} label={t("Article.openImage")}
+                                    <PostCover photo={blog.mainImage} label={t("Article.openImage")}
                                                onOpen={() => openGallery(null)}/>
                                 )}
                                 {showSubtitle && <h2 className={styles.subtitle}>{blogTitle}</h2>}

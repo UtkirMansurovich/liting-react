@@ -8,7 +8,9 @@ import {BASE_URL} from "../../utills/constant";
 import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
-import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {Photo} from "../../ui/Photo";
+import {photoAt} from "../../utills/photo";
+import {blogHref} from "../Blog/BlogCard";
 import {AllNewsLink} from "../Blog/AllNewsLink";
 import {blogsPath} from "../../utills/slug";
 import {dateParts, fullDate} from "../../utills/dateParts";
@@ -50,7 +52,6 @@ function FeatureCard({item, lang, feature = false}) {
     const {t} = useTranslation();
     const tilt = useCardTilt();
     const titleId = useId();
-    const image = photoUrl(item?.mainImage);
     const anons = feature ? pick(item, "anons", lang) : "";
 
     // Butun kartochka — bitta havola (nomi faqat sarlavha); ichki qatlamlar translateZ bilan «suzadi»
@@ -58,7 +59,8 @@ function FeatureCard({item, lang, feature = false}) {
         <Link to={blogHref(item, lang)} className={styles.feature} data-variant={feature ? "feature" : "tile"}
               aria-labelledby={titleId} {...tilt}>
             <div className={styles.media}>
-                {image && <img src={image} alt="" width="1200" height="800" loading="lazy" decoding="async"/>}
+                <Photo image={item?.mainImage} preset={feature ? "wide" : "card"} fade width="1200" height="800"
+                       loading="lazy" decoding="async"/>
                 <span className={styles.glare} aria-hidden="true"/>
             </div>
             <div className={styles.featureTop}>
@@ -81,7 +83,7 @@ function FeatureCard({item, lang, feature = false}) {
 
 /** Ixcham qator: kichik rasm, sana, sarlavha (3 qatorgacha), ko'rishlar. */
 function CompactItem({item, lang}) {
-    const image = photoUrl(item?.mainImage);
+    const image = photoAt(item?.mainImage, 320);
     const date = formatDate(item?.publishDate, lang);
     const titleId = useId();
     return (

@@ -7,7 +7,7 @@ import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
-import {photoUrl} from "../Blog/BlogCard";
+import {photoAt} from "../../utills/photo";
 import {LOGO_SRC} from "../Header/siteInfo";
 import styles from "./Partners.module.css";
 
@@ -161,7 +161,7 @@ export default function Partners() {
             role,
             company: companyOf(role),
             quote: plainText(pick(item, "text", lang)),
-            image: IMAGE_EXT.test(item.mainImage?.extension ?? "") ? photoUrl(item.mainImage) : undefined,
+            image: IMAGE_EXT.test(item.mainImage?.extension ?? "") ? photoAt(item.mainImage, 320) : undefined,
         };
     }), [data, lang]);
     const count = partners.length;

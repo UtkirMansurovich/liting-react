@@ -4,6 +4,7 @@ import {Modal, Section, SectionHeading} from "../../ui";
 import {IconPlay} from "../../ui/icons";
 import {motionDisabled, useCardTilt, useInViewOnce} from "../../ui/motion";
 import styles from "./History.module.css";
+import {Picture} from "../../ui/Picture";
 
 // Asl saytdagi tartib: uch davr, chapda davr rasmi, o'ngda davrning barcha yillari ro'yxati.
 // Loyihalar tarjima faylida: StartHistory.<yil> (sarlavha, «2008 год») va StartHistory.<yil>-1, -2, … (bandlar);
@@ -216,7 +217,7 @@ export default function History() {
 
                     <button type="button" className={styles.videoCard} onClick={() => setVideo(true)}>
                         <span className={styles.videoThumb} aria-hidden="true">
-                            <img src={VIDEO_THUMB} alt="" width="240" height="150" loading="lazy" decoding="async"/>
+                            <Picture src={VIDEO_THUMB} alt="" width="240" height="150" loading="lazy" decoding="async"/>
                             <span className={styles.videoIcon}><IconPlay size={14}/></span>
                         </span>
                         <span className={styles.videoText}>
@@ -232,7 +233,7 @@ export default function History() {
                     <figure className={styles.media} {...tilt}>
                         <div key={period.image} className={styles.flip}>
                             <div className={styles.mediaInner}>
-                                <img src={period.image} alt="" width="500" height="460" loading="lazy" decoding="async"/>
+                                <Picture src={period.image} alt="" width="500" height="460" loading="lazy" decoding="async"/>
                                 <span className={styles.glare} aria-hidden="true"/>
                             </div>
                             <figcaption className={styles.mediaCaption}>

@@ -8,9 +8,11 @@ import {BASE_URL} from "../../utills/constant";
 import {pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import bgImage from "../../images/training.jpg";
+import bgWebp from "../../images/training.webp";
 import TrainingProgram from "./TrainingProgram";
 import {parseProgram, programCount} from "./trainingParse";
 import styles from "./Training.module.css";
+import {Picture} from "../../ui/Picture";
 
 const CENTER = "NEFTGAZ MALAKA";
 const VIDEO_URL = "https://www.youtube-nocookie.com/embed/OHCbiPtMgGg?autoplay=1";
@@ -209,7 +211,10 @@ export default function Training() {
 
     return (
         <Section id="training" tone="inverse" className={styles.section}
-                 aria-labelledby="home-training-title" style={{"--training-bg": `url(${bgImage})`}}>
+                 aria-labelledby="home-training-title" style={{
+                     "--training-bg": `url(${bgImage})`,
+                     "--training-bg-webp": `image-set(url(${bgWebp}) type("image/webp"), url(${bgImage}) type("image/jpeg"))`,
+                 }}>
             <span className={styles.bg} aria-hidden="true"/>
             <span className={styles.aurora} aria-hidden="true"/>
             <span className={styles.particles} aria-hidden="true">
@@ -238,7 +243,7 @@ export default function Training() {
 
                     <button type="button" className={styles.video} aria-haspopup="dialog" onClick={() => setVideo(true)}>
                         <span className={styles.videoThumb} aria-hidden="true">
-                            <img src={bgImage} alt="" width="160" height="100" loading="lazy" decoding="async"/>
+                            <Picture src={bgImage} webp={bgWebp} alt="" width="160" height="100" loading="lazy" decoding="async"/>
                             <span className={styles.videoPlay}><IconPlay size={14}/></span>
                         </span>
                         <span className={styles.videoText}>

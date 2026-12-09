@@ -3,14 +3,14 @@ import i18next from "i18next";
 import {useTranslation} from "react-i18next";
 import {Badge, Card} from "../../ui";
 import {IconEye} from "../../ui/icons";
-import {BASE_URL_PHOTO} from "../../utills/constant";
 import {formatDate, isoDate, pick} from "../../utills/lang";
 import {postPath} from "../../utills/slug";
 import styles from "./BlogCard.module.css";
 
 /** Yozuv manzili: /blogs/9-novosti/1234-sarlavha (utills/slug.js); lang berilmasa — i18next'ning joriy tili. */
 export const blogHref = (item, lang = i18next.resolvedLanguage) => postPath(item, lang);
-export const photoUrl = (image) => (image?.hashId ? BASE_URL_PHOTO + image.hashId : undefined);
+// Asl rasm manzili endi utills/photo.js da (kichraytirilgan nusxalar ham o'sha yerda); eski importlar uchun
+export {photoUrl} from "../../utills/photo";
 
 /**
  * API'dagi blog yozuvi (yangilik, laboratoriya, qidiruv natijasi) kartochkasi.
@@ -25,7 +25,7 @@ export function BlogCard({item, lang, showCategory = false, headingAs = "h3", pr
     return (
         <Card
             to={blogHref(item, lang)}
-            image={photoUrl(item?.mainImage)}
+            photo={item?.mainImage}
             headingAs={headingAs}
             priority={priority}
             title={pick(item, "title", lang)}

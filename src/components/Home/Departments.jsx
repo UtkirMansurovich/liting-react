@@ -6,6 +6,7 @@ import {pickStatic, useLang} from "../../utills/lang";
 import {SliderOurCategory} from "./departmentsData";
 import {assetUrl, Stats} from "./Stats";
 import styles from "./Departments.module.css";
+import {Picture} from "../../ui/Picture";
 
 // Bento to'rdagi o'lcham (departmentsData.js tartibida, 7 ta). 2 ustunli planshet uchun; ≥1200px da faqat
 // birinchisi katta (2×2), qolgan oltitasi 1×1 — 5 ustun × 2 qator (CSS)
@@ -76,7 +77,7 @@ export default function Departments() {
                     <li key={item.image} className={styles.cell} data-size={SIZES[i] ?? "small"} style={{"--i": i}}>
                         <article className={styles.card} title={pickStatic(item, "title", lang)} {...tilt}>
                             <div className={styles.media}>
-                                <img src={assetUrl(item.image)} alt="" width="600" height="750" loading="lazy" decoding="async"/>
+                                <Picture src={assetUrl(item.image)} alt="" width="600" height="750" loading="lazy" decoding="async"/>
                                 <span className={styles.glare} aria-hidden="true"/>
                             </div>
                             <span className={styles.num} aria-hidden="true">{pad2(i + 1)}</span>

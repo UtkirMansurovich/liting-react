@@ -8,7 +8,9 @@ import {BASE_URL} from "../../utills/constant";
 import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {motionDisabled, smoothScrollTo} from "../../ui/motion";
-import {blogHref, photoUrl} from "../Blog/BlogCard";
+import {Photo} from "../../ui/Photo";
+import {photoAt} from "../../utills/photo";
+import {blogHref} from "../Blog/BlogCard";
 import {blogsPath} from "../../utills/slug";
 import styles from "./Hero.module.css";
 
@@ -180,7 +182,7 @@ export default function Hero() {
         smoothScrollTo(() => el.getBoundingClientRect().bottom + window.scrollY - COMPACT_HEADER);
     };
     const next = count > 1 ? slides[(index + 1) % count] : null;
-    const nextImage = next ? photoUrl(next.mainImage) : undefined;
+    const nextImage = next ? photoAt(next.mainImage, 160) : undefined;
 
     const onBlur = (e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
@@ -200,18 +202,16 @@ export default function Hero() {
             <div className={styles.slides} aria-live={playing && !hovered ? "off" : "polite"}>
                 {slides.map((slide, i) => {
                     const active = i === index;
-                    const image = photoUrl(slide.mainImage);
                     return (
                         <div key={slide.id ?? i} className={`${styles.slide} ${active ? styles.active : ""}`}
                              data-leaving={(!active && i === leaving) || undefined}
                              role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}
                              aria-hidden={!active}>
                             <div className={styles.media}>
-                                {image && (
-                                    <img className={styles.image} src={image} alt="" width="1920" height="1080"
-                                         loading={i === 0 ? "eager" : "lazy"} decoding="async"
-                                         fetchpriority={i === 0 ? "high" : undefined}/>
-                                )}
+                                {/* Ken Burns o'z animatsiyasi bor — fade yo'q */}
+                                <Photo className={styles.image} image={slide.mainImage} preset="hero" width="1920"
+                                       height="1080" loading={i === 0 ? "eager" : "lazy"} decoding="async"
+                                       fetchpriority={i === 0 ? "high" : undefined}/>
                             </div>
                             <div className={styles.shade}/>
                             {/* Kursor nuri: shade ustida, matn ostida */}

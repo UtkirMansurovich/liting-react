@@ -1,0 +1,4 @@
+/* <picture> joylashuvga ta'sir qilmasin: <img> ota elementning to'g'ridan-to'g'ri bolasidek (foizli o'lchamlar ishlaydi) */
+.picture {
+  display: contents;
+}

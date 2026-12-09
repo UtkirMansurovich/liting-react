@@ -9,6 +9,7 @@ import {IconArrowRight} from "../../ui/icons";
 import {motionDisabled, useInViewOnce} from "../../ui/motion";
 import {findMenuPath, menuHref} from "../Header/menu";
 import styles from "./ScienceCouncil.module.css";
+import {Picture} from "../../ui/Picture";
 
 const COUNCIL_CODE = "DSc.23/25.08.2021.T.136.01";
 const COUNCIL_MENU_ID = 7; // menyudagi «Научный Совет» (PAGE)
@@ -149,7 +150,7 @@ export default function ScienceCouncil() {
                 <div ref={stageRef} className={styles.layout} data-inview={inView || undefined}>
                     <figure className={styles.visual} {...tilt}>
                         <div className={styles.photo}>
-                            <img src="/assets/images/scientific.jpg" alt="" width="1200" height="800"
+                            <Picture src="/assets/images/scientific.jpg" alt="" width="1200" height="800"
                                  loading="lazy" decoding="async"/>
                         </div>
                         <Seal/>

@@ -1,0 +1,15 @@
+/* Lazy rasm: yuklanguncha skelet rangi, yuklangach yumshoq paydo bo'ladi (faqat opacity; harakat tokeni 0 bo'lsa — darhol) */
+.fade {
+  background-color: var(--color-skeleton);
+}
+
+.fade[data-loaded] {
+  background-color: transparent; /* shaffof PNG ortida kulrang qolmasin */
+  animation: photoIn var(--duration-slow) var(--ease-out);
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+  }
+}
