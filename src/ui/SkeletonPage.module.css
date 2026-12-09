@@ -1,0 +1,131 @@
+/* Sahifa kodi yuklanguncha (SkeletonPage.jsx). PostHero / BlogHero / Hero o'lchamiga yaqin: almashganda sakramaydi. */
+.page {
+  --cover-overlap: clamp(72px, 9vw, 140px); /* Article.module.css bilan bir xil */
+  min-height: 100vh; /* footer ekrandan pastda turadi (CLS) */
+  font-family: var(--font-sans);
+  /* 150ms kechikish: sahifa kodi tez kelsa skelet umuman ko'rinmaydi. Harakat tokenlari 0 bo'lsa ham kechikish qoladi */
+  animation: pageIn var(--duration-base) var(--ease-out) 150ms backwards;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- To'q sarlavha qismi ---------- */
+.band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-bg-inverse-raised), var(--color-bg-inverse) 70%);
+}
+
+/* PostHero'dagi perspektiv to'r (harakatsiz) */
+.grid {
+  position: absolute;
+  inset: auto -20% -45% -20%;
+  z-index: -1;
+  height: 95%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-text-on-dark) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-text-on-dark) 9%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  transform: perspective(600px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: var(--space-10) var(--space-12);
+}
+
+@media (min-width: 992px) {
+  .inner {
+    padding-top: var(--space-12);
+  }
+}
+
+.band[data-cover] .inner {
+  padding-bottom: calc(var(--cover-overlap) + var(--space-10));
+}
+
+/* To'q fondagi suyak: yarim shaffof oq, yorug'lik chizig'i xiraroq */
+.band .dark {
+  background: var(--color-fill-on-dark-hover);
+}
+
+.band .dark::after {
+  opacity: 0.18;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(100%, 52rem);
+}
+
+.chips,
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.stats {
+  gap: var(--space-8);
+  margin-top: var(--space-2);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Bosh sahifa: Hero balandligi (header 72px, ≥1200px 112px), matn pastroqda */
+.page[data-variant="home"] .band {
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, calc(100svh - 72px), 960px);
+}
+
+.page[data-variant="home"] .inner {
+  width: 100%;
+}
+
+@media (min-width: 1200px) {
+  .page[data-variant="home"] .band {
+    min-height: clamp(560px, calc(100svh - 112px), 960px);
+  }
+}
+
+/* ---------- Kontent ---------- */
+.body {
+  padding-block: var(--space-10) var(--space-section);
+}
+
+.main {
+  min-width: 0;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+}
+
+.cover {
+  margin-top: calc(-1 * var(--cover-overlap) - var(--space-10));
+}

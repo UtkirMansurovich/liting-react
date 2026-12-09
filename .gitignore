@@ -22,3 +22,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 /build.zip
+
+# Google service account kaliti (visitors.php) — hech qachon git'ga emas
+service-account*.json
+/liting-ga

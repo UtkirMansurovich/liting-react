@@ -17,6 +17,7 @@ export {
     Skeleton, SkeletonArticle, SkeletonCard, SkeletonGrid, SkeletonNewsCard, SkeletonNewsGrid, SkeletonRow, SkeletonEditorial,
     SkeletonRing, SkeletonOrbit,
 } from "./Skeleton";
+export {SkeletonPage} from "./SkeletonPage";
 export {BrandLoader, BrandMark} from "./Loader";
 export {EmptyState} from "./EmptyState";
 export {Reveal} from "./Reveal";

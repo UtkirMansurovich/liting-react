@@ -1,11 +1,26 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {useCardTilt} from "../../ui/motion";
+import {useFetch} from "../../utills/useFetch";
+import {useLang} from "../../utills/lang";
+import {formatDate} from "../../utills/dateParts";
 import styles from "./Visitors.module.css";
 
-// Raqamlar hozircha statik (eski saytdagidek). Keyin GA4 + PHP proksi ulanadi: o'shanda props orqali
-// {total, year, month, day} va updatedAt beriladi — dizayn o'zgarmaydi.
+/*
+ * Haqiqiy raqamlar: public/visitors.php (build bilan public_html'ga tushadi) Google Analytics 4 dan
+ * {total, year, month, day, updated} ni oladi va soatiga bir yangilaydi. Javob kelmasa (fayl sozlanmagan,
+ * Google xatosi, dev server — u PHP'ni bajarmaydi) eski saytdagi statik raqamlar ko'rsatiladi, «yangilangan» qatori yo'q.
+ */
+const VISITORS_URL = "/visitors.php";
 const STATIC = {total: 15930, year: 11764, month: 2655, day: 89};
+const KEYS = ["total", "year", "month", "day"];
+const isStats = (d) => Boolean(d) && KEYS.every((k) => Number.isFinite(d[k]) && d[k] >= 0);
+const pad = (n) => String(n).padStart(2, "0");
+function updatedLabel(value, lang) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return `${formatDate(date, lang)}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 const ROWS = ["year", "month", "day"];
 
 const Svg = ({children}) => (
@@ -46,9 +61,17 @@ function Odometer({value, run}) {
  * jami — orbitalar markazidagi katta odometr (orbitalar faqat bezak, grafik emas), ostida yil / oy / kun plitkalari
  * (har biri o'z rangida). updatedAt berilsa — pastda «yangilangan» qatori. UsefulLinks ichida.
  */
-export default function VisitorsPanel({run, stats = STATIC, updatedAt}) {
+export default function VisitorsPanel({run, stats: statsProp, updatedAt: updatedProp}) {
     const {t} = useTranslation();
+    const lang = useLang();
     const tilt = useCardTilt();
+    const {data, loading} = useFetch(statsProp ? null : VISITORS_URL);
+    const live = isStats(data) ? data : null;
+    const stats = statsProp || live || STATIC;
+    const updatedAt = updatedProp || (live?.updated ? updatedLabel(live.updated, lang) : "");
+    // Javob kelguncha odometrlar 0 da turadi, keyin birdaniga haqiqiy songa aylanadi (avval eski son ko'rinib, so'ng
+    // boshqasiga «sakramasin»)
+    const spin = run && !loading;
     return (
         <section className={styles.panel} aria-labelledby="home-visitors-title" {...tilt}>
             <span className={styles.border} aria-hidden="true"/>
@@ -66,7 +89,7 @@ export default function VisitorsPanel({run, stats = STATIC, updatedAt}) {
                     <dt>{t("Visitors.total")}</dt>
                     <dd>
                         <span className={styles.orbits} aria-hidden="true"><span/><span/><span/></span>
-                        <Odometer value={stats.total} run={run}/>
+                        <Odometer value={stats.total} run={spin}/>
                     </dd>
                 </div>
                 {ROWS.map((key, i) => (
@@ -75,7 +98,7 @@ export default function VisitorsPanel({run, stats = STATIC, updatedAt}) {
                             <span className={styles.icon}>{ICONS[key]}</span>
                             {t(`Visitors.${key}`)}
                         </dt>
-                        <dd><Odometer value={stats[key]} run={run}/></dd>
+                        <dd><Odometer value={stats[key]} run={spin}/></dd>
                     </div>
                 ))}
             </dl>

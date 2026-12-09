@@ -49,8 +49,10 @@
   box-shadow: 0 0 0 3px var(--color-accent-vivid);
 }
 
+/* Hover — harakatsiz <li> da, tangada emas: aylanayotgan tanga qirrasiga kelganda (kengligi ~0) kursor undan
+   «chiqib ketadi», tanga qaytadi, yana hover — to'xtovsiz aylanardi */
 @media (hover: hover) {
-  .coin:hover {
+  .item:hover .coin {
     transform: rotateY(180deg);
   }
 }
@@ -61,13 +63,13 @@
 
 /* Harakatsiz rejimlarda --duration-slow 0 — tanga burilmasin, aks holda oldi birdan yo'qoladi */
 @media (prefers-reduced-motion: reduce) {
-  .coin:hover,
+  .item:hover .coin,
   .coin:focus-visible {
     transform: none;
   }
 }
 
-:global(:root[data-contrast="bw"]) .coin:hover,
+:global(:root[data-contrast="bw"]) .item:hover .coin,
 :global(:root[data-contrast="bw"]) .coin:focus-visible {
   transform: none;
 }
@@ -112,7 +114,7 @@
   pointer-events: none;
 }
 
-.coin:hover .shine {
+.item:hover .shine {
   animation: shine 1s var(--ease-out);
 }
 
@@ -162,12 +164,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coin:hover .shine {
+  .item:hover .shine {
     animation: none;
   }
 }
 
-:global(:root[data-contrast="bw"]) .coin:hover .shine {
+:global(:root[data-contrast="bw"]) .item:hover .shine {
   animation: none;
 }
 
