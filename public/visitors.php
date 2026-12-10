@@ -9,7 +9,7 @@
  *     public_html/          ← sayt (shu fayl ham shu yerda)
  *     liting-ga/            ← brauzerdan ochib bo'lmaydi
  *       config.php          ← property ID va boshqa sozlamalar (namuna: pastda)
- *       service-account.json← Google Cloud service account kaliti
+ *       service-account.json← Google Cloud service account kaliti (yoki config.php dagi 'oauth', pastda)
  *       visitors-cache.json ← shu fayl o'zi yozadi (papka yozish uchun ochiq bo'lishi kerak)
  *
  * config.php namunasi:
@@ -20,6 +20,15 @@
  *       'base_total' => 0,                    // «jami»ga qo'shiladigan eski hisob (GA4 ulanishidan oldingi tashriflar)
  *       'ttl'        => 3600,                 // Google'dan necha soniyada bir yangilansin
  *   ];
+ *
+ * Service account o'rniga GA4'ga kirish huquqi bor Google akkaunt nomidan (OAuth refresh token) — GA4 service
+ * account'ni qo'shmasa («не соответствует аккаунту Google»). 'oauth' berilsa 'key' ishlatilmaydi:
+ *       'oauth' => [
+ *           'client_id'     => '….apps.googleusercontent.com',
+ *           'client_secret' => '…',
+ *           'refresh_token' => '1//…',          // OAuth Playground'dan, analytics.readonly ruxsati bilan
+ *       ],
+ *   OAuth ilovasi Google Cloud'da «In production» holatida bo'lishi shart: «Testing» da token 7 kunda o'chadi.
  *
  * Javob: {"total":…, "year":…, "month":…, "day":…, "updated":"2026-12-09T14:00:00+05:00"}
  * Ko'rsatkich — sessions (tashriflar, botlar GA4'da chiqarib tashlangan). Kun/oy/yil — Toshkent vaqti bilan.
@@ -68,6 +77,7 @@ if (!is_array($config)) {
 }
 $property = preg_replace('/\D/', '', (string)($config['property'] ?? ''));
 $keyFile = (string)($config['key'] ?? $privateDir . '/service-account.json');
+$oauth = is_array($config['oauth'] ?? null) ? $config['oauth'] : null;
 $since = (string)($config['since'] ?? '2015-08-14');
 $baseTotal = (int)($config['base_total'] ?? 0);
 $ttl = max(300, (int)($config['ttl'] ?? 3600));
@@ -178,6 +188,26 @@ function accessToken(string $keyFile): string
     return (string)$data['access_token'];
 }
 
+// ---------- Google akkaunt (OAuth refresh token) → access token ----------
+function oauthAccessToken(array $oauth): string
+{
+    foreach (['client_id', 'client_secret', 'refresh_token'] as $field) {
+        if (empty($oauth[$field])) throw new RuntimeException("oauth.$field is empty");
+    }
+    [$status, $body, $error] = httpPost(TOKEN_URL, http_build_query([
+        'grant_type' => 'refresh_token',
+        'client_id' => $oauth['client_id'],
+        'client_secret' => $oauth['client_secret'],
+        'refresh_token' => $oauth['refresh_token'],
+    ]), ['Content-Type: application/x-www-form-urlencoded']);
+    $data = json_decode($body, true);
+    if ($status !== 200 || empty($data['access_token'])) {
+        // invalid_grant — token bekor qilingan yoki muddati o'tgan (ilova «Testing» da qolgan): yangisini oling
+        throw new RuntimeException("oauth token $status $error " . substr($body, 0, 300));
+    }
+    return (string)$data['access_token'];
+}
+
 // ---------- GA4 Data API: bitta so'rovda 4 davr ----------
 function fetchCounts(string $property, string $token, string $since): array
 {
@@ -208,7 +238,8 @@ function fetchCounts(string $property, string $token, string $since): array
 
 try {
     if ($property === '') throw new RuntimeException('property id is empty');
-    $counts = fetchCounts($property, accessToken($keyFile), $since);
+    $token = $oauth ? oauthAccessToken($oauth) : accessToken($keyFile);
+    $counts = fetchCounts($property, $token, $since);
     $counts['fetchedAt'] = time();
     if (@file_put_contents($cacheFile, json_encode($counts), LOCK_EX) === false) {
         fail("cannot write cache: $cacheFile");

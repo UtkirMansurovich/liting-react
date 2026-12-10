@@ -94,6 +94,48 @@ GA4 tashriflarni faqat u saytga ulangan kundan sanaydi. Avval `visitors.php` dag
 - agar GA4 yaqinda ulangan va son kichik bo'lsa, ungacha bo'lgan eski hisobni `base_total` ga yozing
   (masalan `15930`). Shunda «jami» = eski hisob + GA4.
 
+## 8. Muqobil: service account o'rniga Google akkaunt (OAuth)
+
+GA4 service account'ni qo'shmasa («Этот адрес электронной почты не соответствует аккаунту Google»), `visitors.php`
+GA4'ga resurs Administratori bo'lgan Google akkaunt nomidan, faqat o'qish huquqi bilan murojaat qiladi.
+
+1. Google Cloud (`liting-analytics`) → **APIs & Services → OAuth consent screen** (Google Auth Platform):
+   - **Get started**: App name `liting visitors`, User support email — o'sha akkaunt, Audience **External**,
+     Contact email — o'sha akkaunt → **Create**.
+   - **Audience** → **Publish app** → **Confirm**. Holati **In production** bo'lishi shart: «Testing» da token
+     7 kundan keyin o'chadi va hisoblagich to'xtaydi.
+2. **Clients** → **Create client** → Application type **Web application**, Name `visitors`,
+   **Authorized redirect URIs** → `https://developers.google.com/oauthplayground` → **Create**.
+   Client ID va Client secret'ni nusxalang (secret faqat shu oynada to'liq ko'rinadi).
+3. https://developers.google.com/oauthplayground ni oching:
+   - o'ng yuqoridagi ⚙ → **Use your own OAuth credentials** belgisi → Client ID va secret'ni qo'ying → **Close**;
+   - chapdagi maydonga `https://www.googleapis.com/auth/analytics.readonly` yozing → **Authorize APIs**;
+   - GA4 Administratori bo'lgan akkauntni tanlang; «Google hasn't verified this app» chiqsa — **Advanced** →
+     **Go to liting visitors (unsafe)** → **Continue** (bu sizning o'z ilovangiz);
+   - **Exchange authorization code for tokens** → **Refresh token** qiymatini nusxalang.
+4. `liting-ga/config.php` ga `'oauth'` qo'shing (`'key'` qatori qolishi mumkin, ishlatilmaydi):
+
+   ```php
+   <?php return [
+       'property'   => '350928973',
+       'oauth'      => [
+           'client_id'     => '…apps.googleusercontent.com',
+           'client_secret' => '…',
+           'refresh_token' => '1//…',
+       ],
+       'since'      => '2015-08-14',
+       'base_total' => 0,
+       'ttl'        => 3600,
+   ];
+   ```
+
+5. Yangi `visitors.php` ni `public_html` ga yuklang (yoki build bilan) va 6-qadamdagidek tekshiring.
+
+Client secret va refresh token — parol kabi: faqat `config.php` da (640), git'ga, chatga yoki `public_html` ga
+qo'ymang. Bekor qilish: https://myaccount.google.com/permissions → `liting visitors` → **Remove access**.
+Error log'da `oauth token 400 ... invalid_grant` — token bekor qilingan yoki ilova «Testing» da qolgan:
+3-qadamni takrorlab yangi token oling.
+
 ## Muammo bo'lsa
 
 - `{"error":"not configured"}`: `liting-ga/config.php` topilmadi. Papka `public_html` bilan **yonma-yon**
