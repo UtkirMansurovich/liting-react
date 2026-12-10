@@ -149,4 +149,6 @@ Error log'da `oauth token 400 ... invalid_grant` — token bekor qilingan yoki i
   - `cannot write cache` — `liting-ga` papkasiga yozish ruxsati yo'q (755).
 - Kalit begona qo'lga tushsa: Google Cloud → Service account → **Keys** dan uni o'chiring va yangisini yarating.
 
-Lokal dev serverda (`npm start`) PHP ishlamaydi, u yerda panel doim eski statik raqamlarni ko'rsatadi.
+Lokal serverlarda (`npm start`, `npm run preview`) PHP ishlamaydi: `vite.config.js` `/visitors.php` so'rovini jonli
+`https://liting.uz/visitors.php` ga uzatadi (proxy), shuning uchun panel localhost'da ham haqiqiy sonlarni ko'rsatadi.
+Internet bo'lmasa yoki liting.uz javob bermasa — eski statik raqamlar.

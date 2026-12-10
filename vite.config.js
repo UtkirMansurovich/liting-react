@@ -43,6 +43,12 @@ async function findFreePort(start) {
     return start;
 }
 
+// Lokal serverlarda PHP ishlamaydi: «Tashriflar» paneli (/visitors.php) jonli saytdan olinadi, so'rov liting.uz'ga
+// faqat shu dev/preview server orqali boradi. Build'ga va saytning o'ziga ta'siri yo'q.
+const VISITORS_PROXY = {
+    "/visitors.php": {target: "https://liting.uz", changeOrigin: true, secure: true},
+};
+
 export default defineConfig(async ({command}) => ({
     // colorMixFallback: eski brauzerlar (Windows 7/8 dagi Chrome 109, eski Safari) uchun har color-mix() oldiga
     // tokenlardan hisoblangan tayyor rang (vite-plugins/colorMixFallback.mjs)
@@ -53,10 +59,12 @@ export default defineConfig(async ({command}) => ({
         // PORT muhit o'zgaruvchisi (CRA'dagidek) boshlang'ich port; band bo'lsa 3001, 3002, …
         port: command === "serve" ? await findFreePort(Number(process.env.PORT) || 3000) : undefined,
         strictPort: true,
+        proxy: VISITORS_PROXY,
     },
     preview: {
         port: command === "serve" ? await findFreePort(3000) : undefined,
         strictPort: true,
+        proxy: VISITORS_PROXY,
     },
     build: {
         // Deploy jarayoni o'zgarmasin: build/ papkasi hostdagi public_html ga yuklanadi.
