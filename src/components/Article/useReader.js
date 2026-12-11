@@ -4,7 +4,8 @@ import {useEffect, useState} from "react";
  * Matnning «o'qish bloklari»: abzats, butun ro'yxat (bandlari alohida emas), iqtibos, sarlavha, jadval
  * (ichma-ich bo'lsa — eng tashqisi).
  */
-const BLOCK = "p, ul, ol, blockquote, h2, h3, h4, table";
+// .leaders («Rahbariyat» kartochkalari) — butunicha bitta blok, ichidagi abzatslar alohida emas
+const BLOCK = "p, ul, ol, blockquote, h2, h3, h4, table, .leaders";
 // Shundan qisqa abzats (bir qatorgacha: kirish jumlasi, «Talablar:») keyingi blok bilan bitta guruh bo'ladi
 const SHORT_TEXT = 90;
 
@@ -222,6 +223,45 @@ export function markLinks(root, {missingLabel = ""} = {}) {
 }
 
 /**
+ * Rahbariyat kartochkalari: admin `<div class="leaders">` ichida har odamga `<div class="leader">` yozadi —
+ * rasm (ixtiyoriy), `<h3>` ism, `<p>` lavozim, `<p><a href="tel:…">` telefonlar. Bu yerda kartochka qismlarga
+ * ajratiladi: [data-leader-photo] (rasm yoki rasm bo'lmasa bosh harflar), [data-leader-body], telefonlar bitta
+ * [data-leader-phones] qatorida. Qayta chaqirilsa takrorlamaydi.
+ */
+export function markLeaders(root) {
+    if (!root) return;
+    root.querySelectorAll(".leader").forEach((card) => {
+        if (card.dataset.leader != null) return;
+        card.dataset.leader = "";
+        const img = card.querySelector("img");
+        const photo = document.createElement("div");
+        photo.dataset.leaderPhoto = "";
+        if (img) {
+            const holder = img.parentElement !== card && !squash(img.parentElement.textContent) ? img.parentElement : null;
+            photo.append(img);
+            holder?.remove();
+        } else {
+            const name = squash(card.querySelector("h1, h2, h3, h4, h5, h6, b, strong")?.textContent || "");
+            photo.dataset.initials = name.split(" ").slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
+            photo.setAttribute("aria-hidden", "true");
+        }
+        const body = document.createElement("div");
+        body.dataset.leaderBody = "";
+        const phones = document.createElement("div");
+        phones.dataset.leaderPhones = "";
+        [...card.children].forEach((el) => {
+            if (!squash(el.textContent) && !el.querySelector("img")) el.remove();
+            else if (el.querySelector('a[href^="tel:"]') && !squash(el.textContent.replace(/[\d\s()+\-.;,:]|tel/gi, ""))) {
+                phones.append(...el.querySelectorAll('a[href^="tel:"]'));
+                el.remove();
+            } else body.append(el);
+        });
+        if (phones.childElementCount) body.append(phones);
+        card.replaceChildren(photo, body);
+    });
+}
+
+/**
  * «Soxta sarlavhalar»: admin ko'pincha sarlavhani qalin abzats qilib yozadi — butun matni <strong>/<b> ichida,
  * qisqa (< 120 belgi), havolasiz abzats data-heading oladi va h3 kabi bezaladi.
  */
@@ -231,14 +271,14 @@ export function markHeadings(root) {
     // bo'sh sarlavhalar (<h3>&nbsp;</h3>) data-empty bilan yashiriladi, rasm o'ralgan sarlavha bezaksiz qoladi
     // (masalan /page/12 «Rahbariyat»: aks holda chap chiziq bo'sh joyda va rasm yonida chiqardi).
     root.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => {
-        if (h.closest("table, li, blockquote")) return;
+        if (h.closest("table, li, blockquote, .leaders")) return;
         const media = h.querySelector("img, iframe, video, svg");
         if (!squash(h.textContent) && !media) h.dataset.empty = "";
         else if (!media && /^H[2-4]$/.test(h.tagName)) h.dataset.heading = "";
     });
     root.querySelectorAll("p").forEach((p) => {
         const text = squash(p.textContent);
-        if (!text || text.length >= 120 || p.dataset.doc != null || p.closest("table, li, blockquote")) return;
+        if (!text || text.length >= 120 || p.dataset.doc != null || p.closest("table, li, blockquote, .leaders")) return;
         if (p.querySelector("a, img")) return;
         const bold = squash([...p.querySelectorAll("strong, b")]
             .filter((el) => !el.parentElement.closest("strong, b"))

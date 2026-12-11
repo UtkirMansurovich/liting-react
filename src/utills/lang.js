@@ -39,6 +39,17 @@ export function pick(item, field, lang) {
     return isFilled(fallback) ? convert(fallback, "ru") : "";
 }
 
+const sameText = (a, b) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
+
+/**
+ * Yozuvning qisqacha matni (anons) — sarlavhani takrorlasa bo'sh qaytaradi: admin panelda ko'p yozuvlarning
+ * anons_ru maydoniga sarlavhaning o'zi kiritilgan, kartochkada bir gap ikki marta chiqmasin.
+ */
+export function pickAnons(item, lang) {
+    const anons = pick(item, "anons", lang);
+    return anons && !sameText(anons, pick(item, "title", lang)) ? anons : "";
+}
+
 /** Repodagi statik ma'lumot uchun (u allaqachon yangi alifboda yozilgan) — o'zgartirmasdan tanlaydi. */
 export function pickStatic(item, field, lang) {
     if (!item) return "";

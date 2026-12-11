@@ -5,7 +5,7 @@ import {Button, Container} from "../../ui";
 import {BrandMark} from "../../ui/Loader";
 import {IconArrowRight, IconChevronLeft, IconChevronRight, IconPause, IconPlay} from "../../ui/icons";
 import {BASE_URL} from "../../utills/constant";
-import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
+import {formatDate, isoDate, pick, pickAnons, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {motionDisabled, smoothScrollTo} from "../../ui/motion";
 import {Photo} from "../../ui/Photo";
@@ -227,7 +227,7 @@ export default function Hero() {
                                     </p>
                                 )}
                                 <h2 className={styles.title}><TitleWords text={pick(slide, "title", lang)}/></h2>
-                                {pick(slide, "anons", lang) && <p className={styles.text}>{pick(slide, "anons", lang)}</p>}
+                                {pickAnons(slide, lang) && <p className={styles.text}>{pickAnons(slide, lang)}</p>}
                                 <div className={styles.actions}>
                                     <Link to={blogHref(slide, lang)} className={`${styles.cta} ${styles.ctaPrimary}`} {...magnet}>
                                         <span className={styles.ctaShine} aria-hidden="true"/>

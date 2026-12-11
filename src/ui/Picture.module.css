@@ -2,3 +2,11 @@
 .picture {
   display: contents;
 }
+
+/*
+ * display: contents bilan <source> ham ota grid/flex'ning bolasiga aylanadi va brauzer uni yashirmasa, ustun egallaydi
+ * (bosh muhandislar ro'yxatida avatar, ism va son bitta ustunga siljigan edi). <source> hech qachon chizilmaydi.
+ */
+.picture > source {
+  display: none;
+}

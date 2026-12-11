@@ -23,7 +23,7 @@ import {RelatedNews} from "./RelatedNews";
 import {PageNeighbors, SectionPills, useSectionPages} from "./SectionPages";
 import {IconShare, ShareButtons} from "./Share";
 import {
-    TEXT_SIZES, markBrand, markDocuments, markHeadings, markLinks, readingBlocks, useReaderLine, useTextSize,
+    TEXT_SIZES, markBrand, markDocuments, markHeadings, markLeaders, markLinks, readingBlocks, useReaderLine, useTextSize,
 } from "./useReader";
 import styles from "./Article.module.css";
 
@@ -211,6 +211,7 @@ export default function Article({catId, blogId}) {
             img.setAttribute("role", "button");
             img.setAttribute("aria-label", img.alt ? `${t("Article.openImage")}: ${img.alt}` : t("Article.openImage"));
         });
+        markLeaders(root);
         markBrand(root);
         const docs = markDocuments(root);
         markLinks(root, {missingLabel: t("Article.fileMissing")});
@@ -232,7 +233,10 @@ export default function Article({catId, blogId}) {
         const stops = [];
         if (!motionDisabled()) {
             // Ekrandan pastdagi abzatslar, rasmlar va iqtiboslar birinchi kirganda yumshoq paydo bo'ladi
-            const targets = new Set([...readingBlocks(root), ...root.querySelectorAll("img, blockquote")]);
+            // Rahbariyat kartochkalari to'plami emas, har kartochka alohida paydo bo'ladi
+            const targets = new Set([...readingBlocks(root), ...root.querySelectorAll("img, blockquote")]
+                .filter((el) => !el.closest(".leaders")));
+            root.querySelectorAll(".leader").forEach((el) => targets.add(el));
             targets.forEach((el) => {
                 if (el.getBoundingClientRect().top < window.innerHeight) return;
                 el.dataset.appear = "";

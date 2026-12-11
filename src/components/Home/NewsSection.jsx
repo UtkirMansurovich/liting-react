@@ -5,7 +5,7 @@ import {Button, EmptyState, ScrollRow, Section, SectionHeading, SkeletonEditoria
 import {IconArrowRight, IconEye} from "../../ui/icons";
 import {useCardTilt, useInViewOnce} from "../../ui/motion";
 import {BASE_URL} from "../../utills/constant";
-import {formatDate, isoDate, pick, useLang} from "../../utills/lang";
+import {formatDate, isoDate, pick, pickAnons, useLang} from "../../utills/lang";
 import {useFetch} from "../../utills/useFetch";
 import {useNearViewport} from "../../utills/useNearViewport";
 import {Photo} from "../../ui/Photo";
@@ -52,7 +52,7 @@ function FeatureCard({item, lang, feature = false}) {
     const {t} = useTranslation();
     const tilt = useCardTilt();
     const titleId = useId();
-    const anons = feature ? pick(item, "anons", lang) : "";
+    const anons = feature ? pickAnons(item, lang) : "";
 
     // Butun kartochka — bitta havola (nomi faqat sarlavha); ichki qatlamlar translateZ bilan «suzadi»
     return (

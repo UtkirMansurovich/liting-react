@@ -87,6 +87,9 @@ export default function History() {
     const listRef = useRef(null);
     const progressRef = useRef(null);
     const frame = useRef(0);
+    // Chip bosilgan yil: silliq aylanish davomida (va oxirgi yillar ro'yxat tepasiga yeta olmasa ham) shu chip faol
+    // turadi — oraliq yillarga sakramaydi. Foydalanuvchi ro'yxatni o'zi aylantirsa, qulf yechiladi.
+    const lockedYear = useRef(null);
     const inView = useInViewOnce(stageRef);
     const headInView = useInViewOnce(headRef);
     const tilt = useCardTilt();
@@ -112,6 +115,7 @@ export default function History() {
     const selectPeriod = (index, focus = false) => {
         setActive(index);
         setCurrentYear(PERIODS[index].years[0]);
+        lockedYear.current = null;
         progressRef.current?.style.setProperty("--p", "0");
         if (focus) tabRefs.current[index]?.focus();
     };
@@ -135,8 +139,13 @@ export default function History() {
         const list = listRef.current;
         const block = blockOf(year);
         if (!list || !block) return;
+        lockedYear.current = year;
         setCurrentYear(year);
         list.scrollTo({top: block.offsetTop, behavior: motionDisabled() ? "auto" : "smooth"});
+    };
+
+    const unlockYear = () => {
+        lockedYear.current = null;
     };
 
     // Aylantirilganda: joriy yil (yuqori chetdan o'tgan oxirgi blok) va o'qish chizig'i (--p 0…1), kadrda bir marta
@@ -146,13 +155,15 @@ export default function History() {
             frame.current = 0;
             const list = listRef.current;
             if (!list) return;
+            const max = list.scrollHeight - list.clientHeight;
             let year = period.years[0];
             period.years.forEach((y) => {
                 const block = blockOf(y);
                 if (block && block.offsetTop <= list.scrollTop + 8) year = y;
             });
-            setCurrentYear(year);
-            const max = list.scrollHeight - list.clientHeight;
+            // Ro'yxat oxiriga yetganda oxirgi yil (uning bloki tepaga chiqa olmaydi)
+            if (max > 0 && list.scrollTop >= max - 2) year = period.years[period.years.length - 1];
+            setCurrentYear(lockedYear.current ?? year);
             progressRef.current?.style.setProperty("--p", max > 0 ? (list.scrollTop / max).toFixed(3) : "0");
         });
     };
@@ -258,7 +269,8 @@ export default function History() {
                         </div>
                         <div className={styles.listWrap}>
                             <div key={active} ref={listRef} className={styles.years} tabIndex={0}
-                                 onScroll={onListScroll} aria-label={period.label}>
+                                 onScroll={onListScroll} onWheel={unlockYear} onTouchStart={unlockYear}
+                                 onPointerDown={unlockYear} onKeyDown={unlockYear} aria-label={period.label}>
                                 {period.years.map((year) => {
                                     const count = byYear[year].length;
                                     const share = periodTotal ? count / periodTotal : 0;

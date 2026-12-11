@@ -1098,6 +1098,290 @@
   }
 }
 
+/* ---------- Rahbariyat kartochkalari: admin HTML'i <div class="leaders"><div class="leader">… (JS: markLeaders) ---------- */
+/* Birinchisi (rais) ≥768px keng va to'q: rasm chapda, matn o'ngda; qolganlari 2 ustunli to'r (576px dan) */
+.content :global(.leaders) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: none;
+  margin-block: var(--space-4) var(--space-10);
+  counter-reset: leader;
+}
+
+@media (min-width: 576px) {
+  .content :global(.leaders) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.content :global(.leader) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  counter-increment: leader;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .content :global(.leader):hover {
+    border-color: color-mix(in srgb, var(--color-accent-vivid) 40%, var(--color-border));
+    box-shadow: var(--shadow-depth);
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+/* Tartib raqami — rasm ustida shisha chip */
+.content :global(.leader)::before {
+  content: counter(leader, decimal-leading-zero);
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  padding: 0.2em 0.65em;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg-inverse) 55%, transparent);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-numeric);
+  font-size: var(--text-xs);
+  font-variant-numeric: var(--numeric);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .content :global(.leader)::before {
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+/* Rasm: 4:3, yuz tepada bo'lgani uchun markazdan biroz yuqori; hover'da sekin yaqinlashadi */
+.content :global([data-leader-photo]) {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-muted);
+}
+
+.content :global([data-leader-photo])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-bg-inverse) 35%, transparent), transparent 45%);
+  pointer-events: none;
+}
+
+.content :global([data-leader-photo] img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .content :global(.leader:hover [data-leader-photo] img) {
+    box-shadow: none;
+    transform: none;
+    scale: calc(2 - var(--depth-scale));
+  }
+}
+
+.content :global([data-leader-photo] img):focus-visible {
+  box-shadow: none;
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+/* Rasm yo'q: to'q fonda bosh harflar va nozik nuqtali to'r */
+.content :global([data-leader-photo][data-initials]) {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 1px 1px, var(--color-border-on-dark) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    linear-gradient(135deg, var(--color-bg-inverse-raised), var(--color-bg-inverse));
+}
+
+.content :global([data-leader-photo][data-initials])::before {
+  content: attr(data-initials);
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-full);
+  background: var(--color-fill-on-dark);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 0 10px var(--color-fill-on-dark);
+}
+
+/* Matn: ism, lavozim, pastda telefonlar */
+.content :global([data-leader-body]) {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.content :global([data-leader-body])::before {
+  content: "";
+  width: 2.25rem;
+  height: 3px;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-full);
+  background: linear-gradient(to right, var(--color-accent-vivid), var(--color-wordmark-end));
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .content :global(.leader:hover [data-leader-body])::before {
+    transform: scaleX(1.6);
+  }
+}
+
+.content :global([data-leader-body] :is(h1, h2, h3, h4, h5, h6)) {
+  max-width: none;
+  margin: 0;
+  color: var(--color-text-heading);
+  font-family: var(--font-heading);
+  font-size: 1.05em;
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+}
+
+.content :global([data-leader-body] p) {
+  max-width: none;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.86em;
+  line-height: 1.6;
+}
+
+.content :global([data-leader-body] [data-brand]) {
+  background: none;
+  color: inherit;
+  font-weight: var(--weight-semibold);
+}
+
+.content :global([data-leader-phones]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.content :global([data-leader-phones] a[href]:not([data-chip]):not(p[data-doc] a)) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35em 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+  color: var(--color-text-heading);
+  font-family: var(--font-numeric);
+  font-size: 0.8em;
+  font-variant-numeric: var(--numeric);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.content :global([data-leader-phones] a[href]:not([data-chip]):not(p[data-doc] a))::before {
+  color: var(--color-accent-vivid);
+}
+
+@media (hover: hover) {
+  .content :global([data-leader-phones] a[href]:not([data-chip]):not(p[data-doc] a)):hover {
+    border-color: var(--color-accent-primary);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-on-soft);
+  }
+}
+
+.content :global([data-leader-phones] a[href]:not([data-chip]):not(p[data-doc] a)):active {
+  transform: scale(var(--press-scale));
+}
+
+/* Birinchi kartochka (rais): keng, to'q, rasm chapda */
+@media (min-width: 768px) {
+  .content :global(.leader:first-child) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    border-color: var(--color-border-on-dark);
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--color-accent-vivid) 22%, transparent), transparent 55%),
+      linear-gradient(135deg, var(--color-bg-inverse-raised), var(--color-bg-inverse));
+    color: var(--color-text-on-dark);
+  }
+
+  .content :global(.leader:first-child [data-leader-photo]) {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+
+  .content :global(.leader:first-child [data-leader-photo])::after {
+    background: linear-gradient(to left, color-mix(in srgb, var(--color-bg-inverse) 45%, transparent), transparent 40%);
+  }
+
+  .content :global(.leader:first-child [data-leader-body]) {
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-8);
+  }
+
+  .content :global(.leader:first-child [data-leader-body] :is(h1, h2, h3, h4, h5, h6)) {
+    color: var(--color-text-on-dark);
+    font-size: 1.35em;
+  }
+
+  .content :global(.leader:first-child [data-leader-body] p) {
+    color: var(--color-text-on-dark-muted);
+    font-size: 0.95em;
+  }
+
+  .content :global(.leader:first-child [data-leader-phones]) {
+    margin-top: var(--space-2);
+  }
+
+  .content :global(.leader:first-child [data-leader-phones] a[href]:not([data-chip]):not(p[data-doc] a)) {
+    border-color: var(--color-border-on-dark);
+    background: var(--color-fill-on-dark);
+    color: var(--color-text-on-dark);
+  }
+
+  @media (hover: hover) {
+    .content :global(.leader:first-child [data-leader-phones] a[href]:not([data-chip]):not(p[data-doc] a)):hover {
+      border-color: var(--color-accent-vivid);
+      background: var(--color-fill-on-dark-hover);
+      color: var(--color-text-on-dark);
+    }
+  }
+}
+
 /* ---------- Maqola oxiri: ulashish kartochkasi ---------- */
 .endCard {
   position: relative;

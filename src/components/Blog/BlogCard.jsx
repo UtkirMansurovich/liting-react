@@ -3,7 +3,7 @@ import i18next from "i18next";
 import {useTranslation} from "react-i18next";
 import {Badge, Card} from "../../ui";
 import {IconEye} from "../../ui/icons";
-import {formatDate, isoDate, pick} from "../../utills/lang";
+import {formatDate, isoDate, pick, pickAnons} from "../../utills/lang";
 import {postPath} from "../../utills/slug";
 import styles from "./BlogCard.module.css";
 
@@ -29,7 +29,7 @@ export function BlogCard({item, lang, showCategory = false, headingAs = "h3", pr
             headingAs={headingAs}
             priority={priority}
             title={pick(item, "title", lang)}
-            excerpt={pick(item, "anons", lang)}
+            excerpt={pickAnons(item, lang)}
             meta={(date || category || item?.view_count != null) && (
                 <>
                     {date && <Badge as="time" dateTime={isoDate(item.publishDate)}>{date}</Badge>}

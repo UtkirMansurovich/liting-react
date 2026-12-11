@@ -4,7 +4,7 @@ import {useTranslation} from "react-i18next";
 import {IconArrowRight, IconEye} from "../../ui/icons";
 import {useCardTilt} from "../../ui/motion";
 import {dateParts, fullDate} from "../../utills/dateParts";
-import {formatDate, isoDate, pick} from "../../utills/lang";
+import {formatDate, isoDate, pick, pickAnons} from "../../utills/lang";
 import {LOGO_SRC} from "../Header/siteInfo";
 import {Photo} from "../../ui/Photo";
 import {blogHref} from "./BlogCard";
@@ -35,8 +35,7 @@ export function NewsCard({item, lang, variant = "grid", headingAs: Heading = "h2
     const tilt = useCardTilt();
     const image = item?.mainImage?.hashId ? item.mainImage : null;
     const title = pick(item, "title", lang);
-    const anons = pick(item, "anons", lang);
-    const showExcerpt = variant !== "grid" || anons !== title;
+    const anons = pickAnons(item, lang);
     const lazy = !priority;
 
     return (
@@ -57,7 +56,7 @@ export function NewsCard({item, lang, variant = "grid", headingAs: Heading = "h2
                     <time className={styles.rowDate} dateTime={isoDate(item.publishDate)}>{formatDate(item.publishDate, lang)}</time>
                 )}
                 <Heading id={titleId} className={styles.title}>{title}</Heading>
-                {showExcerpt && anons && <span className={styles.excerpt}>{anons}</span>}
+                {anons && <span className={styles.excerpt}>{anons}</span>}
                 <span className={styles.foot}>
                     {item?.view_count != null && (
                         <span className={styles.views} title={t("Common.views")}>
